@@ -1,0 +1,116 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+@import "shadcn/tailwind.css";
+
+/* Class-based dark variant so shadcn `dark:` utilities never follow the OS
+   setting. No dark palette is defined yet (see CLAUDE.md). */
+@custom-variant dark (&:is(.dark *));
+
+/*
+ * Wado Tax design tokens.
+ * Brand values come from the existing wadotax.ca identity; see CLAUDE.md.
+ * shadcn/ui semantic tokens are mapped onto the brand palette below.
+ * Components use semantic tokens (bg-primary, text-muted-foreground, ...),
+ * never raw HEX values.
+ */
+:root {
+  /* Brand palette */
+  --brand-navy: #0c1b38;
+  --brand-yellow: #ffcc00;
+  --brand-yellow-light: #ffd41d;
+  --brand-gold: #c4a630;
+  --brand-white: #ffffff;
+  --brand-surface-light: #f4f6fb;
+  --brand-surface-muted: #e9ecf5;
+
+  /* Surfaces and text */
+  --background: var(--brand-white);
+  --background-secondary: var(--brand-surface-light);
+  --background-alt: var(--brand-surface-muted);
+  --foreground: var(--brand-navy);
+  /* Derived from navy (no new hue); ~6.3:1 contrast on white. */
+  --muted-foreground: color-mix(in srgb, var(--brand-navy) 70%, white);
+
+  --card: var(--brand-white);
+  --card-foreground: var(--brand-navy);
+  --popover: var(--brand-white);
+  --popover-foreground: var(--brand-navy);
+  --secondary: var(--brand-surface-light);
+  --secondary-foreground: var(--brand-navy);
+  --muted: var(--brand-surface-light);
+
+  /* Primary: navy */
+  --primary: var(--brand-navy);
+  --primary-foreground: var(--brand-white);
+  /* Derived from navy for hover feedback on navy surfaces. */
+  --primary-hover: color-mix(in srgb, var(--brand-navy) 88%, white);
+
+  /* Accent: yellow, always paired with navy text for WCAG AA contrast. */
+  --accent: var(--brand-yellow);
+  --accent-foreground: var(--brand-navy);
+  --accent-hover: var(--brand-gold);
+  --accent-subtle-hover: var(--brand-yellow-light);
+
+  /* Lines and focus (derived from navy) */
+  --border: color-mix(in srgb, var(--brand-navy) 14%, white);
+  --input: color-mix(in srgb, var(--brand-navy) 20%, white);
+  --ring: color-mix(in srgb, var(--brand-navy) 45%, white);
+
+  /* Functional error colour (shadcn default; not a brand colour). */
+  --destructive: oklch(0.577 0.245 27.325);
+
+  --radius: 0.625rem;
+}
+
+@theme inline {
+  /* Lexend is the sole site font, loaded in src/app/layout.js. */
+  --font-sans: var(--font-lexend), ui-sans-serif, system-ui, sans-serif;
+  --font-heading: var(--font-sans);
+
+  --color-background: var(--background);
+  --color-background-secondary: var(--background-secondary);
+  --color-background-alt: var(--background-alt);
+  --color-foreground: var(--foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-primary-hover: var(--primary-hover);
+
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-accent-hover: var(--accent-hover);
+  --color-accent-subtle-hover: var(--accent-subtle-hover);
+
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-destructive: var(--destructive);
+
+  --radius-sm: calc(var(--radius) * 0.6);
+  --radius-md: calc(var(--radius) * 0.8);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) * 1.4);
+  --radius-2xl: calc(var(--radius) * 1.8);
+  --radius-3xl: calc(var(--radius) * 2.2);
+  --radius-4xl: calc(var(--radius) * 2.6);
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+  html {
+    @apply font-sans;
+  }
+  body {
+    @apply bg-background text-foreground;
+  }
+}
