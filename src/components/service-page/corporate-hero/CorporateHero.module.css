@@ -1,0 +1,118 @@
+.figure {
+  width: 100%;
+  height: 400px;
+  margin: 0 auto;
+}
+
+.art {
+  display: block;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.province {
+  fill: var(--background-alt);
+  stroke: color-mix(in srgb, var(--primary) 50%, var(--background));
+  stroke-width: 0.9;
+}
+
+.ontario {
+  fill: var(--accent);
+  stroke: var(--primary);
+  stroke-width: 1.1;
+}
+
+.paper {
+  fill: var(--background);
+  stroke: var(--primary);
+  stroke-width: 2;
+}
+
+.paperBack {
+  fill: var(--background-alt);
+  stroke: var(--primary);
+  stroke-width: 1.5;
+}
+
+.yellow {
+  fill: var(--accent);
+}
+
+.ink,
+.fineInk,
+.route {
+  fill: none;
+  stroke: var(--primary);
+}
+
+.ink {
+  stroke-width: 2;
+}
+
+.fineInk {
+  stroke: var(--muted-foreground);
+  stroke-width: 1.5;
+}
+
+.route {
+  stroke-width: 1.2;
+  stroke-dasharray: 3 7;
+  opacity: 0.4;
+}
+
+.pinHalo {
+  fill: none;
+  stroke: var(--primary);
+  stroke-width: 1;
+  opacity: 0.35;
+}
+
+.pin {
+  fill: var(--primary);
+  stroke: var(--background);
+  stroke-width: 2.5;
+}
+
+.title,
+.label,
+.smallLabel {
+  fill: var(--foreground);
+  font-family: var(--font-lexend), sans-serif;
+}
+
+.title {
+  font-size: 42px;
+  font-weight: 500;
+  letter-spacing: -0.06em;
+}
+
+.label {
+  font-size: 15px;
+  font-weight: 400;
+  letter-spacing: -0.025em;
+}
+
+.smallLabel {
+  font-size: 10px;
+  font-weight: 500;
+  letter-spacing: 0.09em;
+}
+
+.slip {
+  opacity: 0;
+}
+
+@media (max-width: 1023px) {
+  .figure {
+    height: 340px;
+  }
+}
+
+@media (max-width: 767px) {
+  .figure {
+    height: 280px;
+  }
+}

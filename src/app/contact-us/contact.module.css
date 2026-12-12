@@ -1,0 +1,218 @@
+.page {
+  color: var(--primary);
+  flex: 1;
+  overflow-x: clip;
+}
+.wrap {
+  max-width: 1240px;
+  padding-inline: 48px;
+  margin: auto;
+}
+.hero {
+  background:
+    linear-gradient(transparent 55%, var(--background-secondary)),
+    radial-gradient(
+        circle,
+        color-mix(in srgb, var(--primary) 11%, transparent) 1px,
+        transparent 1.5px
+      )
+      0 0/22px 22px,
+    var(--background-secondary);
+  padding: 56px 0 88px;
+}
+.crumbs {
+  display: flex;
+  gap: 10px;
+  font-size: 14px;
+  color: var(--muted-foreground);
+  margin-bottom: 36px;
+}
+.crumbs a,
+.directions {
+  color: var(--primary);
+  text-decoration: underline 2px var(--accent);
+  text-underline-offset: 5px;
+}
+.grid {
+  display: grid;
+  grid-template-columns: minmax(0, 0.92fr) minmax(0, 1.08fr);
+  align-items: center;
+  gap: clamp(48px, 7vw, 110px);
+}
+.page h1 {
+  font-size: clamp(40px, 4.6vw, 60px);
+  font-weight: 700;
+  letter-spacing: -0.045em;
+  line-height: 1.02;
+  text-transform: uppercase;
+}
+.page h1 span {
+  background: linear-gradient(transparent 80%, var(--accent) 80% 94%, transparent 94%);
+}
+.lead {
+  font-size: 18px;
+  line-height: 1.65;
+  color: var(--muted-foreground);
+  margin: 24px 0;
+}
+.links {
+  max-width: 430px;
+  margin-bottom: 32px;
+}
+.links a,
+.hours div {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  padding: 14px 0;
+  border-bottom: 1px solid color-mix(in srgb, var(--primary) 17%, transparent);
+}
+.links a {
+  font-size: 18px;
+  letter-spacing: -0.02em;
+}
+.links a > svg {
+  margin-left: auto;
+}
+.page small {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  text-transform: uppercase;
+  font-weight: 500;
+  letter-spacing: 0.1em;
+  color: var(--muted-foreground);
+  font-size: 12px;
+}
+.icon {
+  display: grid;
+  place-items: center;
+  width: 46px;
+  height: 46px;
+  background: white;
+  border: 2px solid var(--primary);
+  box-shadow: 3px 3px var(--primary);
+  transition: background 0.2s;
+}
+.links a:is(:hover, :focus-visible) .icon {
+  background: var(--accent);
+}
+.book,
+.directions {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+}
+.book {
+  font-size: 14px;
+  font-weight: 700;
+  letter-spacing: 0.035em;
+  text-transform: uppercase;
+  padding: 14px 21px;
+  background: var(--accent);
+  border: 3px solid;
+  box-shadow: 5px 5px var(--primary);
+}
+.book:hover {
+  box-shadow: 2px 2px var(--primary);
+}
+.visit {
+  padding: 80px 0;
+}
+.visit .grid {
+  row-gap: 36px;
+}
+@media (min-width: 961px) {
+  .visit .grid {
+    grid-template-columns: minmax(0, 1.14fr) minmax(0, 0.86fr);
+  }
+}
+.visit h2 {
+  font-size: clamp(32px, 3.2vw, 48px);
+  line-height: 1.12;
+  letter-spacing: -0.045em;
+  margin: 18px 0;
+}
+.visit address {
+  font-size: 18px;
+  font-style: normal;
+  line-height: 1.65;
+  margin-bottom: 24px;
+}
+.directions {
+  font-weight: 500;
+}
+.hours div {
+  justify-content: space-between;
+}
+.hours dd {
+  font-weight: 500;
+  white-space: nowrap;
+}
+.visit p {
+  font-size: 14px;
+  color: var(--muted-foreground);
+  margin-top: 18px;
+}
+.page :focus-visible {
+  outline: 3px solid var(--primary);
+  outline-offset: 4px;
+}
+@media (max-width: 960px) {
+  .grid {
+    grid-template-columns: 1fr;
+    gap: 48px;
+  }
+  .wrap {
+    max-width: 740px;
+  }
+  .links {
+    max-width: none;
+  }
+}
+@media (max-width: 767px) {
+  .wrap {
+    padding-inline: 20px;
+  }
+  .hero {
+    padding: 28px 0 56px;
+  }
+  .crumbs {
+    margin-bottom: 24px;
+  }
+  .page h1 {
+    font-size: 36px;
+  }
+  .lead,
+  .links a,
+  .visit address {
+    font-size: 16px;
+  }
+  .lead {
+    margin: 18px 0;
+  }
+  .book {
+    font-size: 12px;
+  }
+  .visit {
+    padding: 48px 0;
+  }
+  .visit h2 {
+    font-size: 30px;
+  }
+  .hours {
+    font-size: 14px;
+  }
+  .page small {
+    font-size: 11px;
+  }
+  .icon {
+    width: 40px;
+    height: 40px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .icon {
+    transition: none;
+  }
+}

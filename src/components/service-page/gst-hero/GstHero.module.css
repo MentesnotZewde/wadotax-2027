@@ -1,0 +1,161 @@
+.figure {
+  width: 100%;
+  height: 400px;
+  margin: 0 auto;
+}
+
+.scene {
+  display: block;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+  font-family: inherit;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.paper,
+.paperBack,
+.machine,
+.bevel,
+.calendar {
+  stroke: var(--primary);
+  stroke-width: 2;
+}
+
+.paper,
+.machine,
+.calendar {
+  fill: var(--background);
+}
+
+.paperBack,
+.bevel {
+  fill: var(--background-alt);
+}
+
+.yellow,
+.screen {
+  fill: var(--accent);
+}
+
+.screen {
+  stroke: var(--primary);
+  stroke-width: 1.6;
+}
+
+.slot,
+.key,
+.calendarDot {
+  fill: var(--primary);
+}
+
+.calendarDot {
+  opacity: 0.23;
+}
+
+.key {
+  stroke: var(--primary);
+  stroke-width: 1.5;
+}
+
+.equals {
+  fill: var(--accent);
+}
+
+.ink,
+.rule,
+.check,
+.trail {
+  fill: none;
+  stroke: var(--primary);
+  stroke-width: 2;
+}
+
+.rule {
+  stroke: color-mix(in srgb, var(--primary) 40%, var(--background));
+  stroke-width: 1.3;
+}
+
+.trail {
+  stroke: color-mix(in srgb, var(--primary) 25%, transparent);
+  stroke-width: 1.3;
+  stroke-dasharray: 3 7;
+}
+
+.shadow {
+  fill: var(--primary);
+  opacity: 0.06;
+}
+
+.title,
+.label,
+.micro,
+.amount,
+.readout,
+.keyLabel {
+  fill: var(--foreground);
+}
+
+.title {
+  font-size: 24px;
+  font-weight: 500;
+  letter-spacing: -0.045em;
+}
+
+.label {
+  font-size: 12px;
+  font-weight: 400;
+  letter-spacing: -0.025em;
+}
+
+.micro {
+  font-size: 8.5px;
+  font-weight: 500;
+  letter-spacing: 0.05em;
+}
+
+.amount {
+  font-size: 13px;
+  font-weight: 500;
+  font-variant-numeric: tabular-nums;
+}
+
+.readout {
+  font-size: 31px;
+  font-weight: 400;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: -0.04em;
+}
+
+.keyLabel {
+  fill: var(--primary-foreground);
+  font-size: 15px;
+  font-weight: 400;
+}
+
+.equalsLabel {
+  fill: var(--accent-foreground);
+  font-size: 23px;
+}
+
+.paperWindow {
+  isolation: isolate;
+}
+
+.slip,
+.alternate {
+  opacity: 0;
+}
+
+@media (max-width: 1023px) {
+  .figure {
+    height: 340px;
+  }
+}
+
+@media (max-width: 767px) {
+  .figure {
+    height: 300px;
+  }
+}

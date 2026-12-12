@@ -1,0 +1,666 @@
+/* "Is it right for you" torn-photo story (FitScroll.jsx).
+   Default: plain cards (phone swipe row, tablet grid, no-JS, reduced motion).
+   [data-enhanced] (desktop with motion): pinned three-column story. */
+
+.root {
+  --torn-photo: polygon(
+    0% 0%,
+    7.1% 2.9%,
+    14.3% 0.9%,
+    21.4% 0.7%,
+    28.6% 2.3%,
+    35.7% 1.7%,
+    42.9% 1.1%,
+    50% 2.4%,
+    57.1% 2.4%,
+    64.3% 1.7%,
+    71.4% 2.2%,
+    78.6% 2%,
+    85.7% 2.6%,
+    92.9% 0.8%,
+    100% 1.2%,
+    99% 14.3%,
+    99.9% 21.4%,
+    99% 28.6%,
+    98.7% 42.9%,
+    99.8% 57.1%,
+    98.7% 71.4%,
+    99.1% 85.7%,
+    98.7% 100%,
+    92.9% 97.1%,
+    85.7% 98.8%,
+    78.6% 98.9%,
+    71.4% 97.3%,
+    64.3% 98.9%,
+    57.1% 99.5%,
+    50% 99%,
+    42.9% 98.6%,
+    35.7% 99.1%,
+    28.6% 97%,
+    21.4% 98.2%,
+    14.3% 97.7%,
+    7.1% 97.2%,
+    0% 99.8%,
+    0.8% 85.7%,
+    0.6% 71.4%,
+    1.3% 57.1%,
+    0.1% 50%,
+    0.5% 35.7%,
+    1.3% 21.4%,
+    0.2% 7.1%
+  );
+  --torn-paper: polygon(
+    0% 1.8%,
+    8.3% 1.3%,
+    16.7% 1.6%,
+    25% 1.9%,
+    33.3% 1.5%,
+    41.7% 2.4%,
+    50% 2.8%,
+    58.3% 1%,
+    66.7% 4.1%,
+    75% 2.1%,
+    83.3% 3.9%,
+    91.7% 2.9%,
+    100% 2.9%,
+    98.7% 16.7%,
+    97.6% 33.3%,
+    99% 41.7%,
+    98.2% 50%,
+    99.3% 58.3%,
+    98.5% 66.7%,
+    99.1% 83.3%,
+    97.9% 100%,
+    91.7% 96.1%,
+    83.3% 99.5%,
+    75% 96.3%,
+    66.7% 99.7%,
+    58.3% 98.2%,
+    50% 99.3%,
+    41.7% 99.6%,
+    33.3% 95.5%,
+    25% 99%,
+    16.7% 97.2%,
+    8.3% 99.4%,
+    0% 97.9%,
+    1.5% 91.7%,
+    2.4% 75%,
+    2.3% 58.3%,
+    2.4% 41.7%,
+    0.7% 25%,
+    0% 16.7%
+  );
+  --ease: cubic-bezier(0.7, 0, 0.2, 1);
+}
+
+/* ---------- Default: cards ---------- */
+
+.items {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 24px;
+}
+.item {
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  border: 2px solid var(--primary);
+  border-radius: 20px;
+  background: var(--background);
+  box-shadow: 6px 6px 0 color-mix(in srgb, var(--primary) 85%, transparent);
+}
+.visual {
+  position: relative;
+}
+.paper,
+.caption {
+  display: none;
+}
+.photo {
+  position: relative;
+  aspect-ratio: 4 / 3;
+  border-bottom: 2px solid var(--primary);
+}
+.photoInner {
+  position: absolute;
+  inset: 0;
+  display: block;
+  overflow: hidden;
+  background: var(--primary);
+}
+.photoInner img {
+  object-fit: cover;
+  object-position: 50% 18%;
+}
+.placeholder {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  color: var(--accent);
+  background:
+    radial-gradient(
+      circle at 30% 25%,
+      color-mix(in srgb, var(--background) 12%, transparent),
+      transparent 55%
+    ),
+    var(--primary);
+}
+.placeholder svg {
+  width: 34%;
+  height: auto;
+  max-width: 120px;
+}
+.copy {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: 10px;
+  padding: 22px 24px 26px;
+}
+.copyHead,
+.copyBody {
+  display: flex;
+  flex-direction: column;
+  gap: inherit;
+}
+.step {
+  font-size: 12px;
+  font-weight: 500;
+  letter-spacing: 0.1em;
+  color: var(--muted-foreground);
+}
+.title {
+  font-size: 18px;
+  font-weight: 500;
+  letter-spacing: -0.02em;
+  line-height: 1.25;
+}
+.textInline {
+  font-size: 14px;
+  font-weight: 500;
+  line-height: 1.45;
+}
+.body {
+  font-size: 14px;
+  line-height: 1.6;
+  color: var(--muted-foreground);
+}
+.points {
+  display: grid;
+  gap: 8px;
+  margin-top: 4px;
+  font-size: 13px;
+  font-weight: 500;
+  line-height: 1.4;
+}
+.points li {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+}
+.tick {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  background: var(--accent);
+  color: var(--accent-foreground);
+}
+.tick svg {
+  width: 12px;
+  height: 12px;
+}
+
+@media (max-width: 1023px) {
+  .items {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+/* Tablet: shorter photos keep the two-column cards compact. */
+@media (max-width: 1023px) {
+  .photo {
+    aspect-ratio: 16 / 10;
+  }
+}
+
+/* Phone: a compact horizontal swipe row; the next card peeks in. */
+@media (max-width: 767px) {
+  .items {
+    display: flex;
+    gap: 12px;
+    margin-inline: -20px;
+    padding: 2px 20px 12px;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    scroll-padding-inline: 20px;
+    overscroll-behavior-x: contain;
+    scrollbar-width: none;
+  }
+  .items::-webkit-scrollbar {
+    display: none;
+  }
+  .item {
+    flex: 0 0 min(86%, 320px);
+    border-radius: 16px;
+    scroll-snap-align: start;
+    box-shadow: 4px 4px 0 color-mix(in srgb, var(--primary) 85%, transparent);
+  }
+  .photo {
+    aspect-ratio: 3 / 2;
+  }
+  .placeholder svg {
+    width: 26%;
+  }
+  .copy {
+    gap: 6px;
+    padding: 14px 14px 16px;
+  }
+  .step {
+    font-size: 10px;
+  }
+  .title {
+    font-size: 15px;
+  }
+  .textInline {
+    font-size: 12px;
+  }
+  .body {
+    font-size: 12.5px;
+    line-height: 1.55;
+  }
+  .points {
+    gap: 6px;
+    font-size: 12px;
+  }
+  .points li {
+    gap: 8px;
+  }
+  .tick {
+    width: 18px;
+    height: 18px;
+  }
+  .tick svg {
+    width: 11px;
+    height: 11px;
+  }
+}
+
+/* ---------- Enhanced: pinned story (every size, with motion) ---------- */
+
+/* The heading and the story pin together (only as tall as their content);
+   the spacer after them sets the scroll distance, so the next section
+   follows straight after the last step. */
+.root[data-enhanced] {
+  --story-h: min(480px, calc(100svh - 250px));
+}
+.spacer {
+  height: calc(var(--count) * 38svh);
+}
+.root[data-enhanced] .pin {
+  position: sticky;
+  top: var(--pin-top, 0px);
+  display: flex;
+  flex-direction: column;
+  padding-top: clamp(32px, 7svh, 72px);
+}
+.root[data-enhanced] .stage {
+  display: grid;
+  grid-template-columns: minmax(200px, 0.8fr) minmax(300px, 1fr) minmax(0, 1fr);
+  grid-template-rows: 1fr auto;
+  column-gap: clamp(32px, 4vw, 64px);
+  align-items: center;
+  height: var(--story-h);
+}
+
+/* Left: the list of names. */
+.list {
+  grid-column: 1;
+  grid-row: 1 / 3;
+  display: grid;
+  gap: 4px;
+  align-self: center;
+}
+.listItem {
+  display: flex;
+  align-items: baseline;
+  gap: 12px;
+  width: 100%;
+  min-height: 44px;
+  padding: 8px 0;
+  font: inherit;
+  font-size: 14px;
+  line-height: 1.35;
+  text-align: left;
+  color: color-mix(in srgb, var(--muted-foreground) 70%, var(--background));
+  background: none;
+  border: 0;
+  cursor: pointer;
+  transition: color 0.3s ease;
+}
+.listItem:hover {
+  color: var(--foreground);
+}
+.listItem[aria-current] {
+  color: var(--foreground);
+  font-weight: 500;
+}
+.listNum {
+  position: relative;
+  isolation: isolate;
+  flex: none;
+  font-size: 12px;
+  font-weight: 500;
+  letter-spacing: 0.06em;
+}
+.listItem[aria-current] .listNum::after {
+  content: "";
+  position: absolute;
+  inset: 55% -3px 0;
+  z-index: -1;
+  background: var(--accent);
+}
+
+/* Centre and right: every item stacks in the same cells. */
+.root[data-enhanced] .items {
+  grid-column: 2 / 4;
+  grid-row: 1;
+  display: grid;
+  grid-template-columns: subgrid;
+  align-items: center;
+}
+.root[data-enhanced] .item {
+  grid-area: 1 / 1 / 2 / 3;
+  display: grid;
+  grid-template-columns: subgrid;
+  align-items: center;
+  overflow: visible;
+  border: 0;
+  border-radius: 0;
+  background: none;
+  box-shadow: none;
+  pointer-events: none;
+  visibility: hidden;
+  transition: visibility 0s linear 0.8s;
+}
+.root[data-enhanced] .item[data-state="on"] {
+  pointer-events: auto;
+  visibility: visible;
+  transition-delay: 0s;
+}
+
+.root[data-enhanced] .visual {
+  grid-column: 1;
+  justify-self: center;
+  width: clamp(200px, min(21vw, calc((var(--story-h) - 110px) * 0.8)), 300px);
+}
+.root[data-enhanced] .paper {
+  position: absolute;
+  inset: -7% -9%;
+  display: block;
+  clip-path: var(--torn-paper);
+  background: var(--accent);
+  opacity: 0;
+  transform: translateY(40px) rotate(6deg) scale(0.94);
+  transition:
+    transform 0.9s var(--ease),
+    opacity 0.5s ease;
+}
+.root[data-enhanced] .item[data-tone="1"] .paper {
+  background: color-mix(in srgb, var(--accent) 40%, var(--background));
+}
+.root[data-enhanced] .item[data-tone="2"] .paper {
+  background: var(--background-alt);
+}
+.root[data-enhanced] .photo {
+  aspect-ratio: 4 / 5;
+  border: 0;
+  clip-path: var(--torn-photo);
+  transform: rotate(1.5deg);
+}
+.root[data-enhanced] .photoInner {
+  clip-path: inset(100% 0 0 0);
+  transition: clip-path 0.9s var(--ease);
+}
+.root[data-enhanced] .item[data-state="past"] .photoInner {
+  clip-path: inset(0 0 100% 0);
+}
+.root[data-enhanced] .caption {
+  position: absolute;
+  left: -14%;
+  bottom: -5%;
+  display: block;
+  max-width: 78%;
+  padding: 10px 14px;
+  border: 2px solid var(--primary);
+  border-radius: 14px;
+  background: var(--background);
+  box-shadow: 4px 4px 0 var(--primary);
+  font-size: 13px;
+  font-weight: 500;
+  line-height: 1.4;
+  opacity: 0;
+  transform: translateY(24px) rotate(-3deg);
+  transition:
+    transform 0.6s var(--ease),
+    opacity 0.4s ease;
+}
+
+.root[data-enhanced] .copy {
+  grid-column: 2;
+  max-width: 420px;
+  padding: 0;
+  gap: 10px;
+  opacity: 0;
+  transform: translateY(28px);
+  transition:
+    transform 0.7s var(--ease),
+    opacity 0.4s ease;
+}
+.root[data-enhanced] .item[data-state="past"] .copy {
+  transform: translateY(-28px);
+}
+.root[data-enhanced] .textInline {
+  display: none;
+}
+.root[data-enhanced] .title {
+  font-size: 20px;
+  font-weight: 400;
+  letter-spacing: -0.04em;
+  line-height: 1.15;
+}
+.root[data-enhanced] .body {
+  font-size: 15px;
+  line-height: 1.6;
+}
+.root[data-enhanced] .points {
+  font-size: 14px;
+}
+
+/* Active item. */
+.root[data-enhanced] .item[data-state="on"] .paper {
+  opacity: 1;
+  transform: translateY(0) rotate(-5deg) scale(1);
+}
+.root[data-enhanced] .item[data-state="on"] .photoInner {
+  clip-path: inset(0 0 0 0);
+  transition-delay: 0.1s;
+}
+.root[data-enhanced] .item[data-state="on"] .caption {
+  opacity: 1;
+  transform: translateY(0) rotate(-3deg);
+  transition-delay: 0.45s;
+}
+.root[data-enhanced] .item[data-state="on"] .copy {
+  opacity: 1;
+  transform: translateY(0);
+  transition-delay: 0.25s;
+}
+
+/* Progress dashes. */
+.dashes {
+  grid-column: 2 / 4;
+  grid-row: 2;
+  display: flex;
+  justify-content: center;
+  gap: 8px;
+  padding-top: 16px;
+}
+.dashes span {
+  width: 22px;
+  height: 4px;
+  border-radius: 2px;
+  background: color-mix(in srgb, var(--primary) 18%, transparent);
+  transition:
+    width 0.4s var(--ease),
+    background-color 0.4s ease;
+}
+.dashes span[data-on] {
+  width: 44px;
+  background: var(--primary);
+}
+
+/* Tablet: photo left, description right; the name list is dropped. */
+@media (max-width: 1023px) {
+  .root[data-enhanced] .list {
+    display: none;
+  }
+  .root[data-enhanced] .stage {
+    grid-template-columns: minmax(0, 0.85fr) minmax(0, 1fr);
+    column-gap: clamp(28px, 5vw, 48px);
+  }
+  .root[data-enhanced] .items,
+  .root[data-enhanced] .dashes {
+    grid-column: 1 / 3;
+  }
+  .root[data-enhanced] .visual {
+    width: clamp(180px, 30vw, 280px);
+  }
+}
+
+/* Phone: a smaller torn photo beside the title, description below. The
+   block is only as tall as its content and pins under the sticky header. */
+@media (max-width: 767px) {
+  .root[data-enhanced] .pin {
+    padding-top: 20px;
+    padding-bottom: 8px;
+  }
+  .root[data-enhanced] .stage {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: auto auto;
+    height: auto;
+  }
+  .root[data-enhanced] .items {
+    grid-column: 1;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    margin: 0;
+    padding: 0;
+    overflow: visible;
+    scroll-snap-type: none;
+  }
+  .root[data-enhanced] .item {
+    grid-area: 1 / 1 / 2 / 2;
+    grid-template-columns: minmax(0, 0.44fr) minmax(0, 0.56fr);
+    column-gap: 20px;
+    row-gap: 18px;
+    align-items: center;
+  }
+  .root[data-enhanced] .visual {
+    grid-column: 1;
+    grid-row: 1;
+    width: 100%;
+    max-width: 170px;
+    justify-self: start;
+    margin-left: 8px;
+  }
+  .root[data-enhanced] .caption {
+    display: none;
+  }
+  /* The copy splits into the title beside the photo and the text below. */
+  .root[data-enhanced] .copy {
+    display: contents;
+  }
+  .root[data-enhanced] .copyHead,
+  .root[data-enhanced] .copyBody {
+    opacity: 0;
+    transform: translateY(20px);
+    transition:
+      transform 0.7s var(--ease),
+      opacity 0.4s ease;
+  }
+  .root[data-enhanced] .copyHead {
+    grid-column: 2;
+    grid-row: 1;
+    gap: 6px;
+  }
+  .root[data-enhanced] .copyBody {
+    grid-column: 1 / 3;
+    grid-row: 2;
+    gap: 12px;
+    align-self: start;
+  }
+  .root[data-enhanced] .item[data-state="past"] .copyHead,
+  .root[data-enhanced] .item[data-state="past"] .copyBody {
+    transform: translateY(-20px);
+  }
+  .root[data-enhanced] .item[data-state="on"] .copyHead {
+    opacity: 1;
+    transform: translateY(0);
+    transition-delay: 0.2s;
+  }
+  .root[data-enhanced] .item[data-state="on"] .copyBody {
+    opacity: 1;
+    transform: translateY(0);
+    transition-delay: 0.3s;
+  }
+  .root[data-enhanced] .step {
+    font-size: 10px;
+  }
+  .root[data-enhanced] .title {
+    font-size: 17px;
+    letter-spacing: -0.03em;
+  }
+  .root[data-enhanced] .textInline {
+    display: block;
+    font-size: 12px;
+    color: var(--muted-foreground);
+  }
+  .root[data-enhanced] .body {
+    font-size: 13px;
+    line-height: 1.55;
+  }
+  .root[data-enhanced] .points {
+    gap: 6px;
+    margin-top: 0;
+    font-size: 12px;
+  }
+  .root[data-enhanced] .dashes {
+    grid-column: 1;
+    grid-row: 2;
+    gap: 6px;
+    padding-top: 14px;
+  }
+  .root[data-enhanced] .dashes span {
+    width: 16px;
+  }
+  .root[data-enhanced] .dashes span[data-on] {
+    width: 32px;
+  }
+}
+
+/* Short phones: a smaller photo keeps more of the heading in view. */
+@media (max-width: 767px) and (max-height: 700px) {
+  .root[data-enhanced] .pin {
+    padding-top: 12px;
+  }
+  .root[data-enhanced] .visual {
+    max-width: 132px;
+  }
+  .root[data-enhanced] .item {
+    row-gap: 14px;
+  }
+}

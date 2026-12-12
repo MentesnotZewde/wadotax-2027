@@ -114,3 +114,15 @@
     @apply bg-background text-foreground;
   }
 }
+
+/* Site loader: hidden for reduced-motion users before hydration (no flash).
+   The JS-disabled case is handled in layout.js. */
+@media (prefers-reduced-motion: reduce) {
+  [data-site-loader] {
+    display: none;
+  }
+}
+/* The intro plays once per visit; later pages in the same tab skip it. */
+html[data-intro-seen] [data-site-loader] {
+  display: none;
+}

@@ -8,13 +8,15 @@
     "start": "next start",
     "lint": "eslint",
     "format": "prettier --write .",
-    "format:check": "prettier --check ."
+    "format:check": "prettier --check .",
+    "blurs": "node scripts/make-image-blurs.mjs"
   },
   "dependencies": {
     "@base-ui/react": "^1.9.0",
     "@gsap/react": "^2.1.2",
     "class-variance-authority": "^0.7.1",
     "cn": "^0.5.2",
+    "framer-motion": "^15.0.2",
     "gsap": "^3.15.1",
     "lenis": "^1.3.30",
     "lucide-react": "^1.89.0",

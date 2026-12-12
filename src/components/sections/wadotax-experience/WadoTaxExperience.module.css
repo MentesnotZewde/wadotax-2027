@@ -1,0 +1,412 @@
+/* The WadoTax experience: brand tokens, Lexend and the site's boxy controls. */
+.section {
+  --wtx-ease: cubic-bezier(0.16, 1, 0.3, 1);
+  overflow-x: clip;
+  background: var(--background-secondary);
+  color: var(--primary);
+  padding: 72px 0 80px;
+}
+.wrapper {
+  max-width: 1200px;
+  margin-inline: auto;
+  padding-inline: 48px;
+}
+
+/* Heading left, description right */
+.head {
+  display: grid;
+  grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr);
+  gap: 24px 56px;
+  align-items: end;
+  margin-bottom: 36px;
+}
+.eyebrow {
+  margin-bottom: 12px;
+  font-size: 12px;
+  font-weight: 500;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--muted-foreground);
+}
+.heading {
+  font-size: clamp(32px, 3.2vw, 48px);
+  font-weight: 400;
+  letter-spacing: -0.045em;
+  line-height: 1.12;
+  text-wrap: balance;
+}
+.headingAccent {
+  position: relative;
+  isolation: isolate;
+  white-space: nowrap;
+}
+/* Yellow is decoration only: a highlighter stroke behind navy text. */
+.headingMark {
+  position: absolute;
+  z-index: -1;
+  left: -0.06em;
+  right: -0.04em;
+  bottom: 0.06em;
+  height: 0.3em;
+  border-radius: 999px 40% 999px 60%;
+  background: var(--accent);
+  transform: rotate(-1deg);
+}
+.description {
+  max-width: 30rem;
+  font-size: 16px;
+  line-height: 1.6;
+  color: var(--muted-foreground);
+}
+
+/* Story: illustration left, caption and actions right. */
+.story {
+  display: grid;
+  grid-template-columns: minmax(0, 1.4fr) minmax(280px, 0.85fr);
+  gap: 40px;
+  align-items: center;
+}
+.stageWrap {
+  min-width: 0;
+}
+.stage {
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  border: 2px solid var(--primary);
+  border-radius: 24px;
+  background: var(--background);
+  box-shadow: 8px 8px 0 var(--primary);
+  touch-action: pan-y;
+}
+.stage:focus-visible {
+  outline: 2px solid var(--primary);
+  outline-offset: 5px;
+}
+.stageBar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  height: 46px;
+  padding: 0 18px;
+  border-bottom: 1.5px solid var(--border);
+  font-size: 12px;
+  font-weight: 500;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+.stageScene {
+  display: inline-flex;
+  white-space: nowrap;
+  align-items: center;
+  gap: 8px;
+}
+.stageScene::before {
+  content: "";
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--accent);
+  box-shadow: 0 0 0 1.5px var(--primary);
+}
+.stageTag {
+  padding: 3px 10px;
+  border-radius: 999px;
+  background: var(--background-alt);
+  color: var(--muted-foreground);
+  font-size: 11px;
+}
+.art {
+  position: relative;
+  aspect-ratio: 640 / 460;
+  background-color: var(--background);
+  background-image: radial-gradient(
+    color-mix(in srgb, var(--primary) 10%, transparent) 1px,
+    transparent 1.2px
+  );
+  background-size: 22px 22px;
+}
+.layer {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  visibility: hidden;
+  transform: scale(0.985);
+  transition:
+    opacity 0.45s ease,
+    transform 0.6s var(--wtx-ease),
+    visibility 0s linear 0.45s;
+}
+.layer[data-active] {
+  opacity: 1;
+  visibility: visible;
+  transform: none;
+  transition:
+    opacity 0.45s ease 0.1s,
+    transform 0.6s var(--wtx-ease) 0.1s,
+    visibility 0s;
+}
+
+/* Compact scene browsing, without a numbered list or arrow toolbar. */
+.scenePicker {
+  display: flex;
+  justify-content: center;
+  gap: 2px;
+  margin-top: 12px;
+}
+.sceneDot {
+  display: grid;
+  width: 44px;
+  height: 44px;
+  flex: 0 0 44px;
+  place-items: center;
+  border: 0;
+  border-radius: 50%;
+  background: transparent;
+  cursor: pointer;
+}
+.sceneDot::before {
+  content: "";
+  width: 7px;
+  height: 7px;
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--primary) 25%, var(--background));
+  transition:
+    width 0.2s ease,
+    background-color 0.2s ease;
+}
+.sceneDot[aria-pressed="true"]::before {
+  width: 20px;
+  background: var(--primary);
+}
+.panel {
+  display: flex;
+  min-width: 0;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.detail {
+  min-height: 9em;
+}
+.detailTitle {
+  margin-bottom: 8px;
+  font-size: 20px;
+  font-weight: 500;
+  letter-spacing: -0.03em;
+  line-height: 1.2;
+}
+.detailText {
+  font-size: 16px;
+  line-height: 1.625;
+  color: var(--muted-foreground);
+}
+
+.controls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: flex-start;
+  gap: 12px;
+}
+.play {
+  display: inline-flex;
+  min-height: 48px;
+  align-items: center;
+  gap: 10px;
+  padding: 0 18px;
+  border: 2px solid var(--primary);
+  background: var(--background);
+  box-shadow: 4px 4px 0 var(--primary);
+  color: var(--primary);
+  font: inherit;
+  font-size: 13px;
+  font-weight: 500;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition:
+    background-color 0.2s ease,
+    transform 0.18s var(--wtx-ease),
+    box-shadow 0.18s var(--wtx-ease);
+}
+.play:hover {
+  background: var(--accent);
+  transform: translate(-1px, -1px);
+  box-shadow: 5px 5px 0 var(--primary);
+}
+.play:active {
+  transform: translate(3px, 3px);
+  box-shadow: 1px 1px 0 var(--primary);
+}
+.controlIcon {
+  width: 18px;
+  height: 18px;
+}
+.cta {
+  position: relative;
+  display: inline-flex;
+  min-height: 48px;
+  min-width: max-content;
+  flex: 1;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  isolation: isolate;
+  border: 2px solid var(--primary);
+  background: var(--accent);
+  box-shadow: 5px 5px 0 var(--primary);
+  color: var(--accent-foreground);
+  font-size: 14px;
+  font-weight: 500;
+  letter-spacing: 0.06em;
+  text-decoration: none;
+  text-transform: uppercase;
+  transition:
+    transform 0.18s var(--wtx-ease),
+    box-shadow 0.18s var(--wtx-ease),
+    color 0.3s ease;
+}
+.ctaFill {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: var(--primary);
+  transform: translateY(101%);
+  transition: transform 0.45s var(--wtx-ease);
+}
+.ctaLabel {
+  padding: 0 22px;
+}
+.cta:hover,
+.cta:focus-visible {
+  color: var(--primary-foreground);
+  transform: translate(-1px, -1px);
+  box-shadow: 6px 6px 0 var(--primary);
+}
+.cta:hover .ctaFill,
+.cta:focus-visible .ctaFill {
+  transform: none;
+}
+.cta:active {
+  transform: translate(3px, 3px);
+  box-shadow: 2px 2px 0 var(--primary);
+}
+
+.section :is(button, a):focus-visible {
+  outline: 2px solid var(--primary);
+  outline-offset: 4px;
+}
+
+.note {
+  max-width: 52rem;
+  margin-top: 28px;
+  font-size: 13px;
+  line-height: 1.6;
+  color: var(--muted-foreground);
+}
+
+/* Tablet: illustration above its caption and actions. */
+@media (max-width: 1023px) {
+  .head {
+    grid-template-columns: minmax(0, 1fr);
+    margin-bottom: 32px;
+  }
+  .story {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 24px;
+  }
+  .detail {
+    min-height: 120px;
+  }
+}
+
+/* Phone: compact typography, square artwork and a single scene-dot row. */
+@media (max-width: 767px) {
+  .section {
+    padding: 48px 0 56px;
+  }
+  .wrapper {
+    padding-inline: 20px;
+  }
+  .head {
+    gap: 14px;
+    margin-bottom: 24px;
+  }
+  .eyebrow {
+    margin-bottom: 10px;
+    font-size: 11px;
+  }
+  .heading {
+    font-size: clamp(26px, 6.7vw, 32px);
+  }
+  .description {
+    font-size: 14px;
+  }
+  .story {
+    gap: 20px;
+  }
+  .stage {
+    border-radius: 18px;
+    box-shadow: 5px 5px 0 var(--primary);
+  }
+  .stageBar {
+    height: 40px;
+    padding: 0 12px;
+    font-size: 10px;
+    letter-spacing: 0.04em;
+  }
+  .stageTag {
+    padding: 2px 8px;
+    font-size: 10px;
+  }
+  .art {
+    aspect-ratio: 1 / 1;
+  }
+  .panel {
+    gap: 16px;
+  }
+  .detailTitle {
+    font-size: 18px;
+  }
+  .detailText {
+    font-size: 14px;
+    line-height: 1.55;
+  }
+  .play {
+    min-height: 44px;
+    gap: 8px;
+    padding: 0 12px;
+    font-size: 12px;
+  }
+  .controlIcon {
+    width: 16px;
+    height: 16px;
+  }
+  .cta {
+    min-height: 44px;
+    font-size: 12px;
+  }
+  .ctaLabel {
+    padding-inline: 16px;
+  }
+  .note {
+    margin-top: 24px;
+    font-size: 12px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .layer,
+  .layer[data-active],
+  .sceneDot::before,
+  .play,
+  .cta,
+  .ctaFill {
+    transition: none;
+  }
+  .layer {
+    transform: none;
+  }
+}

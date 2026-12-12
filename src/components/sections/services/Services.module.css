@@ -1,0 +1,393 @@
+.section {
+  --services-rule: color-mix(in srgb, var(--primary) 26%, transparent);
+  --services-ease: cubic-bezier(0.34, 1.56, 0.64, 1);
+  overflow: clip;
+  /* Top edge blends out of the hero's light surface (no hard seam). */
+  background: linear-gradient(
+    var(--background-secondary),
+    var(--background) clamp(160px, 16vw, 260px)
+  );
+  color: var(--primary);
+  padding: 72px 0 120px;
+}
+.wrapper {
+  max-width: 1200px;
+  margin-inline: auto;
+  padding-inline: 48px;
+}
+
+/* Heading left, intro right */
+.head {
+  display: grid;
+  grid-template-columns: minmax(0, 1.45fr) minmax(0, 1fr);
+  gap: 24px 56px;
+  align-items: end;
+}
+.eyebrow {
+  margin-bottom: 18px;
+  font-size: 14px;
+  font-weight: 500;
+  text-transform: uppercase;
+}
+.heading {
+  font-size: clamp(28px, 3vw, 40px);
+  font-weight: 700;
+  letter-spacing: -0.045em;
+  line-height: 1.05;
+  text-transform: uppercase;
+  text-wrap: balance;
+}
+.lead {
+  margin-bottom: 16px;
+  font-size: clamp(24px, 2.4vw, 32px);
+  font-weight: 200;
+  letter-spacing: -0.025em;
+  line-height: 1.2;
+}
+.leadText {
+  position: relative;
+  white-space: nowrap;
+  isolation: isolate;
+}
+/* Yellow is decoration only: a highlighter stroke behind navy text. */
+.leadMark,
+.titleMark {
+  position: absolute;
+  z-index: -1;
+  background: var(--accent);
+  transform-origin: left center;
+}
+.leadMark {
+  left: -0.1em;
+  right: -0.1em;
+  bottom: 0.02em;
+  height: 0.3em;
+  border-radius: 999px 40% 999px 60%;
+  transform: rotate(-1deg);
+}
+.body {
+  max-width: 34rem;
+  font-size: 16px;
+  line-height: 1.625;
+  color: var(--muted-foreground);
+}
+
+/* Service grid with dashed rules between cells */
+.grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  margin: 64px 0 0;
+  padding: 0;
+  list-style: none;
+}
+.card {
+  display: flex;
+  min-width: 0;
+  flex-direction: column;
+  align-items: flex-start;
+  padding: 32px 36px 36px;
+  border-top: 2px dashed var(--services-rule);
+  border-left: 2px dashed var(--services-rule);
+}
+.card:nth-child(3n + 1) {
+  border-left: 0;
+  padding-left: 0;
+}
+.card:nth-child(-n + 3) {
+  border-top: 0;
+  padding-top: 0;
+}
+.card:nth-child(3n) {
+  padding-right: 0;
+}
+
+.icon {
+  position: relative;
+  display: grid;
+  width: 72px;
+  height: 72px;
+  margin-bottom: 20px;
+  place-items: center;
+  transition: transform 320ms var(--services-ease);
+}
+.iconBlock {
+  position: absolute;
+  right: 2px;
+  bottom: 4px;
+  width: 40px;
+  height: 34px;
+  border-radius: 4px 6px 3px 7px;
+  background: var(--accent);
+  transform: rotate(-6deg);
+}
+.iconGlyph {
+  position: relative;
+  width: 56px;
+  height: 56px;
+  color: var(--primary);
+}
+
+.title {
+  position: relative;
+  isolation: isolate;
+  margin-bottom: 10px;
+  font-size: 19px;
+  font-weight: 700;
+  letter-spacing: -0.025em;
+  line-height: 1.2;
+  text-transform: uppercase;
+}
+.titleMark {
+  left: -4px;
+  bottom: -3px;
+  width: 56px;
+  height: 8px;
+  border-radius: 999px 30% 999px 50%;
+  transform: rotate(-2deg);
+}
+.text {
+  flex: 1;
+  font-size: 15px;
+  line-height: 1.625;
+  color: var(--muted-foreground);
+}
+.more {
+  display: inline-flex;
+  min-height: 44px;
+  align-items: center;
+  gap: 6px;
+  margin-top: 8px;
+  font-size: 14px;
+  font-weight: 500;
+  text-decoration: underline;
+  text-decoration-color: transparent;
+  text-decoration-thickness: 2px;
+  text-underline-offset: 6px;
+  transition: text-decoration-color 0.2s;
+}
+.moreIcon {
+  width: 16px;
+  height: 16px;
+  transition: transform 0.25s var(--services-ease);
+}
+.more:hover,
+.more:focus-visible {
+  text-decoration-color: var(--primary);
+}
+
+/* Tilted yellow callout with a navy offset layer */
+.callout {
+  position: relative;
+  isolation: isolate;
+  display: flex;
+  max-width: 820px;
+  flex-direction: column;
+  align-items: center;
+  gap: 24px;
+  margin: 88px auto 0;
+  padding: 52px 72px 56px;
+  text-align: center;
+  color: var(--accent-foreground);
+  transform: rotate(-1deg);
+}
+.callout::before,
+.callout::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+}
+.callout::before {
+  background: var(--primary);
+  clip-path: polygon(1% 4%, 99.5% 0, 98.5% 100%, 0 96%);
+  transform: translate(-12px, 14px) rotate(1.2deg);
+}
+.callout::after {
+  background: var(--accent);
+  clip-path: polygon(0 6%, 100% 0, 99% 97%, 1.5% 100%);
+}
+.calloutText {
+  max-width: 34rem;
+  font-size: clamp(18px, 1.9vw, 22px);
+  font-weight: 400;
+  line-height: 1.45;
+  text-wrap: balance;
+}
+.cta {
+  display: inline-flex;
+  min-height: 52px;
+  align-items: center;
+  justify-content: center;
+  padding: 12px 28px;
+  border: 2px solid var(--primary);
+  background: var(--background);
+  color: var(--primary);
+  font-size: 15px;
+  font-weight: 500;
+  letter-spacing: 0.05em;
+  text-decoration: none;
+  text-transform: uppercase;
+  box-shadow: -6px 6px 0 var(--primary);
+  transition:
+    transform 0.18s cubic-bezier(0.16, 1, 0.3, 1),
+    box-shadow 0.18s cubic-bezier(0.16, 1, 0.3, 1);
+}
+.cta:hover,
+.cta:focus-visible {
+  transform: translate(2px, -2px);
+  box-shadow: -8px 8px 0 var(--primary);
+}
+.cta:active {
+  transform: translate(-3px, 3px);
+  box-shadow: -3px 3px 0 var(--primary);
+}
+
+.moreLine {
+  max-width: 720px;
+  margin: 40px auto 0;
+  font-size: 16px;
+  line-height: 1.75;
+  text-align: center;
+  color: var(--muted-foreground);
+}
+.moreLine a {
+  color: var(--primary);
+  font-weight: 500;
+  text-decoration: underline wavy var(--accent);
+  text-decoration-thickness: 2px;
+  text-underline-offset: 6px;
+  transition: text-decoration-color 0.2s;
+}
+.moreLine a:hover,
+.moreLine a:focus-visible {
+  text-decoration-color: var(--primary);
+}
+
+.section a:focus-visible {
+  outline: 2px solid var(--primary);
+  outline-offset: 4px;
+}
+
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .card:hover .icon {
+    transform: rotate(-4deg) scale(1.08);
+  }
+  .more:hover .moreIcon {
+    transform: translate(2px, -2px);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .cta,
+  .icon,
+  .moreIcon {
+    transition: none;
+  }
+  .cta:hover,
+  .cta:focus-visible,
+  .cta:active {
+    transform: none;
+  }
+}
+
+/* Tablet: two columns */
+@media (max-width: 991px) {
+  .head {
+    grid-template-columns: 1fr;
+    gap: 20px;
+  }
+  .grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .card:nth-child(n) {
+    padding: 28px 28px 30px;
+    border-top: 2px dashed var(--services-rule);
+    border-left: 2px dashed var(--services-rule);
+  }
+  .card:nth-child(2n + 1) {
+    border-left: 0;
+    padding-left: 0;
+  }
+  .card:nth-child(-n + 2) {
+    border-top: 0;
+    padding-top: 0;
+  }
+  .card:nth-child(2n) {
+    padding-right: 0;
+  }
+}
+
+/* Phone: two compact columns, with icons above the copy. */
+@media (max-width: 767px) {
+  .section {
+    padding: 48px 0 88px;
+  }
+  .wrapper {
+    padding-inline: 20px;
+  }
+  .grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    margin-top: 40px;
+  }
+  .card:nth-child(n) {
+    display: flex;
+    flex-direction: column;
+    gap: 0;
+    align-items: flex-start;
+    padding: 24px 14px 20px;
+    border-left: 2px dashed var(--services-rule);
+    border-top: 2px dashed var(--services-rule);
+  }
+  .card:nth-child(2n + 1) {
+    border-left: 0;
+    padding-left: 0;
+  }
+  .card:nth-child(2n) {
+    padding-right: 0;
+  }
+  .card:nth-child(-n + 2) {
+    border-top: 0;
+    padding-top: 0;
+  }
+  .icon {
+    width: 48px;
+    height: 48px;
+    margin: 0 0 16px;
+  }
+  .iconGlyph {
+    width: 40px;
+    height: 40px;
+  }
+  .iconBlock {
+    width: 26px;
+    height: 23px;
+    right: 4px;
+    bottom: 6px;
+  }
+  .title {
+    font-size: clamp(14px, 3.8vw, 17px);
+    line-height: 1.25;
+  }
+  .text {
+    font-size: 14px;
+    line-height: 1.55;
+  }
+  .more {
+    margin-top: 8px;
+  }
+  .callout {
+    margin-top: 56px;
+    padding: 48px 28px 56px;
+    transform: none;
+  }
+  .callout::before {
+    transform: translate(-8px, 10px) rotate(1deg);
+  }
+  .cta {
+    width: 100%;
+    max-width: 300px;
+  }
+  .moreLine {
+    margin-top: 32px;
+    font-size: 15px;
+  }
+}

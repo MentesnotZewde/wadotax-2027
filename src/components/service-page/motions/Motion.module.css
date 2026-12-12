@@ -1,0 +1,169 @@
+/* Service motion graphics: brand tokens and Lexend only. */
+.frame {
+  position: relative;
+  overflow: hidden;
+  border: 2px solid var(--primary);
+  border-radius: 24px;
+  background-color: var(--background);
+  background-image: radial-gradient(
+    circle,
+    color-mix(in srgb, var(--primary) 12%, transparent) 1px,
+    transparent 1.4px
+  );
+  background-size: 20px 20px;
+  box-shadow: 8px 8px 0 var(--primary);
+  color: var(--foreground);
+}
+.bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 10px 16px;
+  border-bottom: 2px solid var(--primary);
+  font-size: 12px;
+  font-weight: 500;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+.dots {
+  display: inline-flex;
+  gap: 6px;
+}
+.dots span {
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  border: 1.5px solid currentColor;
+}
+.dots span:first-child {
+  background: var(--accent);
+}
+.svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  font-family: inherit;
+}
+
+.paper {
+  fill: var(--background);
+  stroke: var(--primary);
+  stroke-width: 2;
+}
+.navy {
+  fill: var(--primary);
+}
+.navySoft {
+  fill: color-mix(in srgb, var(--primary) 70%, var(--background));
+}
+.yel {
+  fill: var(--accent);
+}
+.soft {
+  fill: color-mix(in srgb, var(--primary) 14%, var(--background));
+}
+.tickPath {
+  fill: none;
+  stroke: var(--primary);
+  stroke-width: 2.5;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.title,
+.titleLight {
+  font-size: 18px;
+  font-weight: 700;
+  fill: var(--primary);
+}
+.titleLight {
+  fill: var(--primary-foreground);
+}
+.label,
+.labelLight {
+  font-size: 12.5px;
+  font-weight: 500;
+  fill: var(--primary);
+}
+.labelLight {
+  fill: var(--primary-foreground);
+}
+.small,
+.smallLight {
+  font-size: 11px;
+  fill: var(--muted-foreground);
+}
+.smallLight {
+  fill: color-mix(in srgb, var(--background-secondary) 80%, transparent);
+}
+.stamp {
+  fill: var(--accent);
+  stroke: var(--primary);
+  stroke-width: 3;
+}
+.stampText {
+  font-size: 18px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  fill: var(--primary);
+}
+.wire,
+.wireStrong,
+.axis,
+.arrowLight,
+.lensHandle {
+  fill: none;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.wire {
+  stroke: color-mix(in srgb, var(--primary) 22%, transparent);
+  stroke-width: 2;
+}
+.wireStrong {
+  stroke: var(--primary);
+  stroke-width: 2;
+}
+.axis {
+  stroke: var(--primary);
+  stroke-width: 2;
+}
+.arrowLight {
+  stroke: var(--accent);
+  stroke-width: 3;
+}
+.highlight {
+  fill: var(--accent);
+}
+.envelope {
+  fill: var(--background-secondary);
+  stroke: var(--primary);
+  stroke-width: 2;
+}
+.lens {
+  fill: color-mix(in srgb, var(--background) 35%, transparent);
+  stroke: var(--primary);
+  stroke-width: 4;
+}
+.lensHandle {
+  stroke: var(--primary);
+  stroke-width: 7;
+}
+
+/* Phone: a lighter frame, centred at a comfortable width. */
+@media (max-width: 767px) {
+  .frame {
+    max-width: 360px;
+    margin-inline: auto;
+    border-radius: 18px;
+    box-shadow: 5px 5px 0 var(--primary);
+  }
+  .bar {
+    padding: 8px 12px;
+    font-size: 10px;
+  }
+  .dots span {
+    width: 8px;
+    height: 8px;
+  }
+}

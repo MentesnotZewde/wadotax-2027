@@ -1,10 +1,23 @@
-// Temporary foundation preview. Not the final homepage or loading animation.
+import Hero from "@/components/sections/hero/Hero";
+import HowWeWork from "@/components/sections/how-we-work/HowWeWork";
+import Services from "@/components/sections/services/Services";
+import WadoTaxExperience from "@/components/sections/wadotax-experience/WadoTaxExperience";
+import WadoTaxEcosystem from "@/components/sections/ecosystem/WadoTaxEcosystem";
+import WhoWeHelp from "@/components/sections/who-we-help/WhoWeHelp";
+import Testimonials from "@/components/home/Testimonials";
+import Faq from "@/components/home/Faq";
+
 export default function Home() {
   return (
-    <main className="flex flex-1 flex-col items-center justify-center bg-primary px-6 text-primary-foreground">
-      <h1 className="text-center text-5xl leading-none font-thin tracking-tight sm:text-7xl lg:text-8xl">
-        WADO TAX <span className="text-accent">2027</span>
-      </h1>
+    <main className="flex-1">
+      <Hero />
+      <Services />
+      <WhoWeHelp />
+      <HowWeWork />
+      <WadoTaxExperience />
+      <WadoTaxEcosystem />
+      <Testimonials />
+      <Faq />
     </main>
   );
 }

@@ -1,0 +1,19 @@
+Wado Tax advisor team illustration
+Date: 2026-12-09
+Tool: built-in image_gen, reference-based generation, transparent background.
+Saved asset: public/illustrations/who-we-help-team.png
+Dimensions: 1672 x 941 pixels; RGBA PNG with transparent background.
+
+Inputs: the owner's inline three-person desk illustration (composition), the owner's inline portrait of the tax advisor (facial likeness), and public/illustrations/wado-people-v3.png (hero style and approved palette).
+Status: rendered in the Who we help section header through next/image.
+
+Final generation prompt
+=======================
+Use case: illustration-story / portrait-to-illustration.
+Asset type: an original transparent tax-advice team illustration for the Wado Tax website.
+INPUT ROLES: Image 1 (the three people around a desk and yellow chart) is a COMPOSITION reference only. Image 2 (the real man's headshot) is the IDENTITY reference for the central tax advisor: his likeness is the main requirement. Image 3 (the existing four-person Wado hero illustration) is the STYLE and PALETTE reference only. Do not use a face from image 3 instead of the photographed man's face.
+Create a friendly, polished editorial pen-and-ink illustration of THREE adults around a tax-preparation desk, with the photographed man as the central tax professional. Translate HIS recognizable facial structure into the hero's illustrated style: the same face shape, short tightly coiled high-top hair with tapered sides, eyebrows, rounded nose, lips, neatly trimmed beard and mustache, and calm approachable expression. His face must look like the man in image 2, drawn in ink rather than pasted in as a photograph. Give him a navy suit, light shirt and a restrained yellow tie.
+Composition: a compact, wide group similar in spirit to image 1. The central advisor explains a simple upward bar chart with yellow bars to two clients: a young woman at an open laptop on one side and an older man with glasses holding a checked document on the other. Keep the central advisor's face clearly visible and prominent. Relaxed engaged poses, friendly natural expressions, believable hands and fingers. A few tax documents, a small calculator, pen and mug sit along the shared desk; keep the arrangement clean and uncluttered. A small yellow insight sparkle above the chart is enough decoration. No background office or furniture beyond the shared desk.
+Match image 3's fine hand-drawn deep navy outlines, natural human proportions, clean light faces, restrained navy hatching and flat navy/yellow clothing. Keep the clients in the same illustration family. Do not use the exaggerated googly eyes or stick-figure faces of image 1. The main man's hair and beard should remain distinctive and recognizable.
+Strict established palette: navy #0C1B38, yellow #FFCC00, white #FFFFFF and very light cool surfaces #F4F6FB / #E9ECF5. Translate faces into the same white/light line-art treatment as image 3; preserve facial likeness through the drawing. No additional hues or photoreal shading.
+Output: wide approximately 16:9 illustration with minimal transparent margins, all three heads, hands, desk items and outer edges fully in frame. Genuine transparent alpha background, suitable over white or pale blue. No solid background rectangle, no words, no numbers, no logos, no maple-leaf emblem from the headshot, no watermark. This is a NEW illustration, not a replacement of the existing four-person hero.

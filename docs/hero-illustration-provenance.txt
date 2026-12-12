@@ -1,0 +1,94 @@
+Wado Tax hero illustration: source and edit record
+Current asset: public/illustrations/wado-people-v3.png
+Original and intermediate assets: public/illustrations/wado-people-v1.png, public/illustrations/wado-people-v2.png
+
+Generated and edited with the built-in image_gen tool. The prompts, masks and pixel verification below are retained for the illustration used by the site. Temporary previews and working scripts were removed on 2026-12-09. Verification filenames mentioned inside the original notes refer to the records embedded below.
+
+Composition: only generated pixels inside each local SVG mask were applied to its source image. The face edit retained original alpha throughout. The hair edit allowed alpha changes inside the hair silhouette only. Outside the edited regions, source pixels were preserved exactly.
+
+Original illustration prompt
+============================
+Tool: built-in image_gen (transparent background)
+Generated asset: public/illustrations/wado-people-v1.png
+Date: 2026-12-08
+
+Use case: illustration-story.
+Asset type: transparent illustration for a premium tax-services website hero.
+Create an original, polished, friendly editorial pen-and-ink illustration of FOUR people standing shoulder to shoulder in a single compact row, shown from the waist up. A younger man with short dark hair wearing a yellow jacket over a white shirt, a younger woman with tied-back dark hair wearing a navy waistcoat and white blouse, an older woman with a softly waved light bob wearing yellow, and an older man with light hair, glasses and a navy knit vest over a white shirt. Different natural, thoughtfully relaxed poses: one hand resting under chin, another person with loosely folded arms. Friendly, calm, competent expressions. Natural elegant hands, consistent thin dark navy hand-drawn outlines, simple white/light faces, flat areas of yellow and navy clothing. Charming human illustration, not geometric paper-cut people, not 3D, not anime, not corporate clip-art stock, not photoreal.
+Composition: landscape 3:1, tightly framed around the complete four-person group, minimal transparent margins, all four faces and arms fully visible, no extra people, no legs, no buildings, no desks, no lettering. The four figures form one cohesive silhouette at a shared waist-height baseline. Keep heads of similar size with small variations in height. Smooth clean edges suitable for scaling down to a 350px wide mobile illustration.
+Strict brand palette: outlines and dark hair #0C1B38, yellow #FFCC00, white #FFFFFF, light cool surfaces #F4F6FB and #E9ECF5. White/light unshaded faces. NO teal, mint, green, red, skin-tone peach or other hues. Restrained flat colour with very light navy hatching for clothing details only.
+Background: genuine transparent alpha. No white rectangular background, no ground shadow, no surrounding icons, no frames, no words, no logos, no watermark. This is the central people group only; floating financial icons will be added separately in the website.
+
+Face edit prompt
+================
+Tool: built-in image_gen, edit mode, transparent background.
+Date: 2026-12-09
+Source: public/illustrations/wado-people-v1.png
+Final asset: public/illustrations/wado-people-v2.png
+
+Use case: precise-object-edit.
+Asset type: existing transparent illustration for the Wado Tax website hero.
+Input image 1 is the EDIT TARGET. Make a very small, tightly localized edit: change ONLY the drawn facial features of the FIRST / LEFTMOST young man in the yellow jacket so he reads as a young Black African man. Use natural, respectfully drawn African facial proportions, a slightly broader nose and fuller lips, with the same warm, calm smile, same gaze and head angle. Keep the existing white face fill and fine navy line-art style, so the artwork remains consistent with the brand. Do not use exaggerated or caricatured features.
+STRICT INVARIANTS: preserve his exact existing hairstyle and hair silhouette, ears, chin position, neck, hands, pose, clothing and yellow jacket. Preserve the other three people completely, pixel for pixel if possible. Preserve all original line work and colours outside the first man's face. No changes to the canvas size, aspect ratio, framing, person placement, outlines, clothing, body proportions, shading, transparency, or any other detail. Do not add any objects, text, logos, new colours, or background. Output the same 2172 by 724 canvas with genuine transparent alpha. This is a face-only facial-feature edit, not a redesign.
+
+Preservation step: use only the generated facial features inside the local face mask. Retain every original pixel outside that mask and retain the original alpha channel everywhere. Pixel comparison is recorded in face-edit-verification.json. The original v1 asset is unchanged.
+
+Face edit verification (embedded JSON)
+======================================
+{
+  "source": "public/illustrations/wado-people-v1.png",
+  "generated": "C:/Users/ASUS/.codex/generated_images/01a255d3-cf60-7303-8269-d7a2ad30cd35/exec-f7ac8895-7d26-43d2-b4de-59d6b5d0492b.png",
+  "output": "public/illustrations/wado-people-v2.png",
+  "width": 2172,
+  "height": 724,
+  "changedPixels": 17332,
+  "changedBounds": {
+    "left": 428,
+    "top": 111,
+    "right": 581,
+    "bottom": 270
+  },
+  "changedPixelsOutsideFace": 0,
+  "changedAlphaPixels": 0
+}
+
+Face edit mask (embedded SVG)
+=============================
+<svg xmlns="http://www.w3.org/2000/svg" width="2172" height="724"><path fill="white" d="M439 115 C463 108 484 121 507 135 C529 139 555 140 574 153 C584 171 580 202 566 223 C550 247 536 262 519 270 C498 267 479 257 459 246 C439 230 431 214 429 193 C429 163 430 136 439 115Z"/></svg>
+
+Hair edit prompt
+================
+Tool: built-in image_gen, edit mode, transparent background.
+Date: 2026-12-09
+Source: public/illustrations/wado-people-v2.png
+Final asset: public/illustrations/wado-people-v3.png
+
+Use case: precise-object-edit.
+Asset type: existing transparent Wado Tax hero illustration.
+Input image 1 is the EDIT TARGET, not a style reference. Change ONLY the HAIR of the FIRST / LEFTMOST young man in the yellow jacket. Replace his long swept side-parted hair with a neat, short natural Afro hairstyle: tightly coiled, small textured curls and softly tapered sides. Depict natural Black African hair respectfully, with realistic understated proportions in this existing hand-drawn illustration style. Use the original deep navy hair colour and the same fine navy ink strokes and restrained highlights. Keep the new hair within the existing head/hair area, with similar head size and placement.
+LOCK EVERYTHING ELSE: preserve his already edited facial features, eyes, eyebrows, nose, lips, smile, forehead, ears, head angle, neck, hands, body, yellow jacket and pose. His face must be IDENTICAL to the input. Preserve all three other people, every garment, hand and line outside his hair exactly as in the input. Preserve the navy/yellow/white palette, complete 2172x724 canvas, framing, spacing and transparent background. No new people, props, text, logos or background. This is strictly a hair-only edit. Do not redraw or reinterpret any face or clothing.
+
+Preservation step: copy only the generated hair and its surrounding transparent silhouette inside the local hair mask. Retain all original pixels outside that mask, including the facial features. Pixel comparison is recorded in hair-edit-verification.json. The v1 and v2 assets are unchanged.
+
+Hair edit verification (embedded JSON)
+======================================
+{
+  "source": "public/illustrations/wado-people-v2.png",
+  "generated": "C:/Users/ASUS/.codex/generated_images/01a255d3-cf60-7303-8269-d7a2ad30cd35/exec-e06db9c2-58fd-459c-b9a6-d3d775e70299.png",
+  "output": "public/illustrations/wado-people-v3.png",
+  "width": 2172,
+  "height": 724,
+  "changedPixels": 28584,
+  "changedBounds": {
+    "left": 355,
+    "top": 9,
+    "right": 635,
+    "bottom": 219
+  },
+  "changedPixelsOutsideHair": 0,
+  "changedFacialFeaturePixels": 0
+}
+
+Hair edit mask (embedded SVG)
+=============================
+<svg xmlns="http://www.w3.org/2000/svg" width="2172" height="724"><path fill="white" d="M350 0H650V218H583V120H412V145H365V218H350Z"/></svg>

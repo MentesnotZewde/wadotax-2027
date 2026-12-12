@@ -1,0 +1,164 @@
+.stage {
+  position: absolute;
+  inset: 0;
+  overflow: clip;
+  isolation: isolate;
+}
+.peopleAnchor {
+  position: absolute;
+  top: 43%;
+  left: 50%;
+  width: min(64vw, 920px);
+  transform: translate(-50%, -50%);
+  pointer-events: none;
+}
+.peopleArtwork {
+  width: 100%;
+}
+.peopleArtwork img {
+  display: block;
+  width: 100%;
+  height: auto;
+  user-select: none;
+}
+.symbol {
+  position: absolute;
+  display: block;
+  width: 52px;
+  height: 52px;
+  pointer-events: none;
+  transform: rotate(var(--tilt, 0deg));
+}
+.symbolMotion,
+.symbolReveal {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+.symbol svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+.note {
+  left: 11%;
+  top: 15%;
+  --tilt: -15deg;
+}
+.purse {
+  left: 6%;
+  top: 43%;
+  --tilt: -8deg;
+}
+.receipt {
+  left: 16%;
+  top: 70%;
+  --tilt: 10deg;
+}
+.calculator {
+  right: 11%;
+  top: 18%;
+  --tilt: 12deg;
+}
+.coins {
+  right: 6%;
+  top: 48%;
+  --tilt: -6deg;
+}
+.growth {
+  right: 17%;
+  top: 72%;
+  --tilt: 5deg;
+}
+.pause {
+  position: absolute;
+  /* Top-right: the hero ribbon runs along the bottom of the scene. */
+  top: 18px;
+  right: 28px;
+  display: none;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  border: 1px solid var(--border);
+  border-radius: 50%;
+  background: var(--background-secondary);
+  color: var(--primary);
+  cursor: pointer;
+  transition: background-color 0.2s;
+}
+.stage[data-people-motion] .pause {
+  display: inline-flex;
+}
+.pause:hover {
+  background: var(--background-alt);
+}
+.pause:focus-visible {
+  outline: 2px solid var(--primary);
+  outline-offset: 4px;
+}
+.playIcon {
+  display: none;
+}
+.stage[data-people-paused] .pauseIcon {
+  display: none;
+}
+.stage[data-people-paused] .playIcon {
+  display: block;
+}
+@media (max-width: 1023px) {
+  .symbol {
+    width: 42px;
+    height: 42px;
+  }
+  .note {
+    top: 12%;
+  }
+  .calculator {
+    top: 14%;
+  }
+}
+@media (max-width: 767px) {
+  .peopleAnchor {
+    width: calc(100% - 44px);
+    top: 47%;
+  }
+  .symbol {
+    width: 30px;
+    height: 30px;
+  }
+  .note {
+    left: 9%;
+    top: 13%;
+  }
+  .purse {
+    left: 1%;
+    top: 43%;
+  }
+  .receipt {
+    left: 11%;
+    top: 76%;
+  }
+  .calculator {
+    right: 8%;
+    top: 13%;
+  }
+  .coins {
+    right: 1%;
+    top: 49%;
+  }
+  .growth {
+    right: 15%;
+    top: 77%;
+  }
+  .pause {
+    top: 6px;
+    right: 12px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .pause {
+    transition: none;
+  }
+}

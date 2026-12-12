@@ -1,0 +1,367 @@
+﻿.hero {
+  position: relative;
+  overflow: clip;
+  background: var(--background-secondary);
+  color: var(--primary);
+}
+.actions a {
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+}
+.actions a::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: var(--button-fill);
+  border-radius: 50% 50% 0 0;
+  transform: translateY(110%);
+  transition:
+    transform 0.45s cubic-bezier(0.2, 0.7, 0.2, 1),
+    border-radius 0.45s;
+}
+.buttonLabel {
+  display: grid;
+  height: 30px;
+  overflow: hidden;
+  line-height: 30px;
+}
+.buttonRow {
+  grid-area: 1 / 1;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  transition: transform 0.4s;
+}
+.buttonRow[aria-hidden] {
+  transform: translateY(130%);
+  color: var(--button-hover-text);
+}
+.buttonIcon {
+  display: grid;
+  place-items: center;
+  width: 30px;
+  height: 30px;
+  background: var(--primary);
+  color: var(--primary-foreground);
+}
+.buttonRow[aria-hidden] .buttonIcon {
+  background: var(--accent);
+  color: var(--accent-foreground);
+}
+.plainIcon {
+  display: grid;
+  place-items: center;
+  width: 18px;
+  height: 18px;
+}
+.actions a:hover::before,
+.actions a:focus-visible::before {
+  transform: translateY(0);
+  border-radius: 0;
+}
+.actions a:hover .buttonRow:first-child,
+.actions a:focus-visible .buttonRow:first-child {
+  transform: translateY(-130%);
+}
+.actions a:hover .buttonRow[aria-hidden],
+.actions a:focus-visible .buttonRow[aria-hidden] {
+  transform: translateY(0);
+}
+.intro {
+  position: relative;
+  z-index: 10;
+  padding: 88px 24px 0;
+  text-align: center;
+}
+.headlineWrap {
+  position: relative;
+  width: fit-content;
+  max-width: 100%;
+  margin-inline: auto;
+}
+.heading {
+  font-size: clamp(40px, 6.6vw, 100px);
+  font-weight: 700;
+  line-height: 0.9;
+  letter-spacing: -0.06em;
+  text-transform: uppercase;
+}
+.line {
+  display: block;
+  overflow: clip;
+  padding: 0.06em 0.03em 0.11em;
+  margin-bottom: -0.1em;
+}
+.line > span {
+  display: block;
+  white-space: nowrap;
+}
+.tags {
+  display: contents;
+}
+.tag {
+  position: absolute;
+  display: block;
+  padding: 9px 16px;
+  border-radius: 999px;
+  background: var(--primary);
+  color: var(--primary-foreground);
+  font-size: 12px;
+  line-height: 1.2;
+  white-space: nowrap;
+}
+.tagTax {
+  left: -6%;
+  top: 37%;
+  transform: rotate(-9deg);
+}
+.tagToronto {
+  right: 16%;
+  top: -18%;
+  transform: rotate(6deg);
+}
+.tagAreas {
+  right: -4%;
+  bottom: -3%;
+  transform: rotate(-5deg);
+}
+.description {
+  max-width: 600px;
+  margin: 32px auto 0;
+  font-size: 14px;
+  line-height: 1.65;
+  color: var(--muted-foreground);
+}
+.actions {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: 24px;
+}
+/* Boxy buttons matching the header CTA: navy border and offset shadow.
+   Hover keeps the hero's own rising fill and rolling label. */
+.actions a {
+  min-height: 52px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 8px 12px 8px 20px;
+  border: 3px solid var(--primary);
+  border-radius: 0;
+  box-shadow: 5px 5px 0 var(--primary);
+  font-size: 14px;
+  font-weight: 500;
+  letter-spacing: 0.04em;
+  text-decoration: none;
+  text-transform: uppercase;
+  --button-fill: var(--primary);
+  --button-hover-text: var(--primary-foreground);
+}
+.booking {
+  background: var(--accent);
+  color: var(--accent-foreground);
+}
+.whatsapp {
+  padding-right: 20px;
+  background: var(--background);
+  color: var(--primary);
+}
+.scene {
+  position: relative;
+  margin-top: 28px;
+}
+.sceneArt {
+  position: relative;
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 1440 / 530;
+}
+.band {
+  fill: none;
+  stroke: var(--primary);
+  stroke-width: 86;
+}
+.bandText {
+  font-family: var(--font-lexend), sans-serif;
+  font-size: 34px;
+  font-weight: 700;
+  fill: var(--accent);
+  letter-spacing: -0.02em;
+}
+.sceneMeta {
+  position: absolute;
+  bottom: 22px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: min(520px, calc(100% - 40px));
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 20px;
+  font-size: 11px;
+}
+.sceneMeta a {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 44px;
+  text-decoration: none;
+}
+.pause {
+  min-height: 44px;
+  padding: 0 12px;
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  background: var(--background-secondary);
+  font-size: 11px;
+  cursor: pointer;
+  visibility: hidden;
+}
+.hero[data-hero-motion] .pause {
+  visibility: visible;
+}
+.hero a:focus-visible,
+.hero summary:focus-visible,
+.pause:focus-visible {
+  outline: 2px solid var(--primary);
+  outline-offset: 5px;
+}
+.hero :global(.paper-body) {
+  animation: hero-bob 2.6s ease-in-out infinite alternate;
+  animation-play-state: paused;
+}
+.hero :global(.paper-leg-front),
+.hero :global(.paper-leg-back) {
+  transform-box: fill-box;
+  transform-origin: 50% 0;
+  animation: hero-step 1.6s ease-in-out infinite alternate;
+  animation-play-state: paused;
+}
+.hero :global(.paper-leg-back) {
+  animation-direction: alternate-reverse;
+}
+.hero[data-hero-running] :global(.paper-body),
+.hero[data-hero-running] :global(.paper-leg-front),
+.hero[data-hero-running] :global(.paper-leg-back) {
+  animation-play-state: running;
+}
+@keyframes hero-bob {
+  to {
+    transform: translateY(-3px);
+  }
+}
+@keyframes hero-step {
+  from {
+    transform: rotate(-7deg);
+  }
+  to {
+    transform: rotate(7deg);
+  }
+}
+@media (min-width: 1600px) {
+  .sceneArt {
+    max-height: 590px;
+  }
+}
+@media (max-width: 1023px) {
+  .tagTax {
+    left: 0;
+    top: 35%;
+    font-size: 10px;
+  }
+  .tagAreas {
+    right: 0;
+    font-size: 10px;
+  }
+}
+@media (max-width: 767px) {
+  .intro {
+    padding: 40px 20px 0;
+  }
+  .headlineWrap {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+  }
+  .tags {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 10px;
+    order: -1;
+    margin-bottom: 22px;
+  }
+  .tag {
+    position: static;
+    padding: 6px 10px;
+    font-size: 10px;
+  }
+  .tagTax {
+    transform: rotate(-5deg);
+  }
+  .tagToronto {
+    transform: rotate(4deg);
+  }
+  .tagAreas {
+    display: none;
+  }
+  .heading {
+    font-size: clamp(32px, 9.4vw, 66px);
+  }
+  .description {
+    margin-top: 24px;
+    max-width: 340px;
+    font-size: 13px;
+    line-height: 1.55;
+  }
+  .desktopBreak {
+    display: none;
+  }
+  .actions {
+    margin-top: 20px;
+    gap: 14px;
+  }
+  .actions a {
+    font-size: 12px;
+    padding-inline: 14px 10px;
+  }
+  .actions .whatsapp {
+    padding-right: 14px;
+  }
+  .buttonRow {
+    gap: 9px;
+  }
+  .scene {
+    margin-top: 24px;
+  }
+  .sceneArt {
+    height: 340px;
+  }
+  .bandText {
+    font-size: 28px;
+  }
+  .sceneMeta {
+    bottom: 10px;
+    font-size: 10px;
+    gap: 8px;
+  }
+  .pause {
+    font-size: 10px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .hero :global(.paper-body),
+  .hero :global(.paper-leg-front),
+  .hero :global(.paper-leg-back) {
+    animation: none;
+  }
+  .actions a::before,
+  .buttonRow {
+    transition: none;
+  }
+}

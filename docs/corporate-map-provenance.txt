@@ -1,0 +1,35 @@
+WadoTax corporate-tax hero — Canada map and T2 illustration
+Created 2026-12-10 for the owner's approved corporate hero redesign.
+
+Reference: https://www.shadcnmaps.com/maps/canada
+Used as the owner's direction for an SVG Canada map. No reference-site code,
+map geometry, typography, or proprietary artwork is copied. The T2 illustration,
+composition and animation are original and use the existing Lexend/brand tokens.
+No map library, network service, API key or runtime dependency is added.
+
+Geographic source: Natural Earth, 1:50m Admin 1 — States, Provinces.
+https://www.naturalearthdata.com/downloads/50m-cultural-vectors/50m-admin-1-states-provinces/
+Downloaded from the Natural Earth vector repository:
+https://raw.githubusercontent.com/nvkelso/natural-earth-vector/master/geojson/ne_50m_admin_1_states_provinces.geojson
+Public domain, including commercial modifications:
+https://www.naturalearthdata.com/about/terms-of-use/
+
+Preparation: filter the 13 features with adm0_a3=CAN. Project spherical Albers
+equal-area (standard parallels 50 and 70 degrees north, central meridian -96,
+latitude of origin 62). Fit into x=20..540, y=18..383 in a 560x460 SVG viewBox,
+preserving aspect ratio. Douglas-Peucker simplification tolerance 0.4 SVG units;
+discard islands below 0.8 square SVG units, retaining each region's largest
+polygon. Preserve interior rings with even-odd fill. Round to two decimals.
+All 13 province/territory paths are in corporate-hero/canada-map.js.
+
+Toronto marker: longitude -79.3832, latitude 43.6532, transformed with the same
+projection, at SVG coordinate (357.59, 361.05). It marks Toronto only; it does
+not claim multiple offices or provincial coverage. Ontario is the yellow region.
+The map is a decorative illustration, not a navigation or survey map.
+
+Server markup contains the complete map, T2 document and checks. A small GSAP
+animator waits for the loader, introduces the map once, then loops supporting
+papers and drawn checkmarks with a 1.8 second rest. It pauses offscreen and in
+hidden tabs. Reduced motion and no JavaScript retain the completed static art.
+The 400px desktop / 340px tablet / 280px phone figure replaces only the old
+corporate hero emblem. Existing hero copy, links and other sections are retained.

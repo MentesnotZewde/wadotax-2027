@@ -1,0 +1,204 @@
+/* Shared SVG styling for the experience scenes: brand tokens and Lexend only. */
+.svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+  font-family: inherit;
+}
+.svg text {
+  font-family: inherit;
+}
+.defs {
+  position: absolute;
+  width: 0;
+  height: 0;
+  overflow: hidden;
+}
+.shadowColor {
+  flood-color: var(--primary);
+  flood-opacity: 0.13;
+}
+
+.card {
+  fill: var(--background);
+  stroke: var(--primary);
+  stroke-width: 1.5;
+}
+.navy {
+  fill: var(--primary);
+}
+.deep {
+  fill: color-mix(in srgb, var(--primary) 82%, black);
+}
+.dash {
+  fill: color-mix(in srgb, var(--primary) 88%, var(--primary-foreground));
+}
+.white {
+  fill: var(--background);
+}
+.surface {
+  fill: var(--background-secondary);
+}
+.alt {
+  fill: var(--background-alt);
+}
+.yellow {
+  fill: var(--accent);
+}
+.faint {
+  fill: color-mix(in srgb, var(--primary) 12%, transparent);
+}
+.faintLight {
+  fill: color-mix(in srgb, var(--primary-foreground) 22%, transparent);
+}
+.hair {
+  fill: none;
+  stroke: color-mix(in srgb, var(--primary) 16%, transparent);
+  stroke-width: 1.5;
+}
+.border {
+  stroke: var(--primary);
+  stroke-width: 1.5;
+}
+.tick {
+  fill: none;
+  stroke: var(--primary);
+  stroke-width: 2.5;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.iconLine {
+  fill: none;
+  stroke: var(--primary);
+  stroke-width: 1.75;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.iconYellow {
+  fill: none;
+  stroke-width: 1.75;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke: var(--accent);
+}
+.iconLight {
+  fill: none;
+  stroke-width: 1.75;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke: var(--primary-foreground);
+}
+.orbit {
+  fill: none;
+  stroke: color-mix(in srgb, var(--primary) 12%, transparent);
+  stroke-width: 1;
+}
+.orbitDash {
+  fill: none;
+  stroke: color-mix(in srgb, var(--primary) 12%, transparent);
+  stroke-width: 1;
+  stroke-dasharray: 3 8;
+}
+
+/* Text */
+.t {
+  fill: var(--primary);
+  font-weight: 400;
+}
+.tb {
+  fill: var(--primary);
+  font-weight: 700;
+}
+.tm {
+  fill: var(--muted-foreground);
+  font-weight: 400;
+}
+.tw {
+  fill: var(--primary-foreground);
+  font-weight: 400;
+}
+.twb {
+  fill: var(--primary-foreground);
+  font-weight: 700;
+}
+.tl {
+  fill: color-mix(in srgb, var(--primary-foreground) 70%, var(--primary));
+  font-weight: 500;
+  letter-spacing: 0.08em;
+}
+.ty {
+  fill: var(--accent);
+  font-weight: 700;
+}
+
+/* Instrument cluster */
+.gaugeTick {
+  stroke: color-mix(in srgb, var(--primary-foreground) 70%, var(--primary));
+  stroke-width: 2;
+  stroke-linecap: round;
+}
+.gaugeTickMajor {
+  stroke-linecap: round;
+  stroke: var(--primary-foreground);
+  stroke-width: 3;
+}
+.gaugeRing {
+  fill: none;
+  stroke: color-mix(in srgb, var(--primary-foreground) 22%, transparent);
+  stroke-width: 2;
+}
+.gaugeArc {
+  fill: none;
+  stroke: var(--accent);
+  stroke-width: 4;
+  stroke-linecap: round;
+}
+.needle {
+  stroke: var(--accent);
+  stroke-width: 4;
+  stroke-linecap: round;
+}
+.bracket {
+  fill: none;
+  stroke: var(--accent);
+  stroke-width: 4;
+  stroke-linecap: round;
+}
+.scan {
+  stroke: var(--accent);
+  stroke-width: 2;
+}
+.trend {
+  fill: none;
+  stroke: var(--accent);
+  stroke-width: 4;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.ring {
+  fill: none;
+  stroke: var(--accent);
+  stroke-width: 6;
+  stroke-linecap: round;
+}
+.glow {
+  fill: none;
+  stroke: var(--accent);
+  stroke-width: 3;
+  opacity: 0;
+}
+.flash {
+  fill: var(--background);
+  opacity: 0;
+}
+.startHidden {
+  opacity: 0;
+}
+
+/* Decorative extras that only fit the wide desktop frame */
+@media (max-width: 767px) {
+  .wideOnly {
+    display: none;
+  }
+}

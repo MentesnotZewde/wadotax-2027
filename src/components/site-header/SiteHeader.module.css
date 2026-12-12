@@ -1,0 +1,816 @@
+/*
+ * Site header. Ink = brand navy, accent = brand yellow (fills, marks and
+ * shadows only; never text on white). Lexend is the only font.
+ */
+.header {
+  --ink: var(--primary);
+  --spring: cubic-bezier(0.34, 1.56, 0.64, 1);
+  --snap: cubic-bezier(0.16, 1, 0.3, 1);
+  --bar-h: 96px;
+  position: relative;
+  z-index: 1000;
+  min-height: var(--bar-h);
+  /* Same surface as the hero so the bar and hero read as one panel. */
+  background: var(--background-secondary);
+  /* Hairline that separates the bar from the hero (same surface colour). */
+  border-bottom: 1px solid var(--border);
+  color: var(--ink);
+}
+.header[data-menu-open] {
+  /* Above everything on the page, including third-party widgets. */
+  z-index: 2147483000;
+}
+.header a:focus-visible,
+.header button:focus-visible {
+  outline: 3px solid var(--ink);
+  outline-offset: 4px;
+}
+
+.bar {
+  display: flex;
+  max-width: 1200px;
+  min-height: var(--bar-h);
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+  margin-inline: auto;
+  padding-inline: 24px;
+}
+.logo {
+  display: block;
+  flex-shrink: 0;
+}
+.logo img {
+  display: block;
+  width: 72px;
+  height: auto;
+}
+
+/* ---------- Top-bar links ---------- */
+/* Like the wadotax.ca header: sentence case, Lexend 500, evenly spaced. */
+.nav {
+  flex: 1;
+  min-width: 0;
+}
+.navList {
+  display: flex;
+  justify-content: center;
+  gap: clamp(12px, 3.2vw, 52px);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+/* While docked, the dock links have flown out of the bar from these exact
+   spots, so the bar items hide instantly (the hand-over is seamless). */
+.header[data-lifted] .navList > li,
+.header[data-lifted] .panel {
+  visibility: hidden;
+  transition: none;
+}
+.link {
+  position: relative;
+  isolation: isolate;
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 14px 4px;
+  border: 0;
+  background: none;
+  color: var(--ink);
+  font: inherit;
+  font-size: 16px;
+  font-weight: 500;
+  line-height: 1;
+  text-decoration: none;
+  white-space: nowrap;
+  cursor: pointer;
+}
+.label {
+  position: relative;
+}
+
+/* One shared hover effect: a hand-drawn yellow underline springs in on
+   hover/focus and stays on the active link (and the open Services menu). */
+.mark {
+  position: absolute;
+  z-index: -1;
+  left: 0;
+  right: 0;
+  bottom: 5px;
+  height: 11px;
+  overflow: visible;
+  color: var(--accent);
+  stroke-width: 3.5px;
+  pointer-events: none;
+  opacity: 0;
+  transform: scale(0.72) rotate(-6deg);
+  transform-origin: left center;
+  transition:
+    transform 380ms var(--spring),
+    opacity 140ms ease;
+}
+.link:hover .mark,
+.link:focus-visible .mark,
+.link[aria-current="page"] .mark,
+.link[aria-expanded="true"] .mark {
+  opacity: 1;
+  transform: scale(1) rotate(0deg);
+}
+
+/* ---------- Services dropdown ---------- */
+.dropdown {
+  position: relative;
+}
+.chevron {
+  transition: transform 260ms var(--snap);
+}
+.link[aria-expanded="true"] .chevron {
+  transform: rotate(180deg);
+}
+.panel {
+  position: absolute;
+  top: calc(100% + 10px);
+  left: 50%;
+  z-index: 2;
+  width: max-content;
+  min-width: 260px;
+  padding: 8px;
+  border: 2px solid var(--ink);
+  background: var(--background);
+  box-shadow: 5px 5px 0 var(--ink);
+  opacity: 0;
+  visibility: hidden;
+  transform: translate(-50%, -8px) rotate(-1deg);
+  transition:
+    opacity 160ms ease,
+    transform 320ms var(--spring),
+    visibility 0s 320ms;
+}
+/* Keeps the hover alive across the gap between the button and the panel. */
+.panel::before {
+  content: "";
+  position: absolute;
+  inset: -14px 0 100%;
+}
+.panel[data-open="true"] {
+  opacity: 1;
+  visibility: visible;
+  transform: translate(-50%, 0);
+  transition:
+    opacity 160ms ease,
+    transform 320ms var(--spring),
+    visibility 0s;
+}
+.panel ul {
+  display: grid;
+  gap: 2px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.panelLink,
+.panelAll {
+  display: block;
+  padding: 10px 12px;
+  color: var(--ink);
+  font-size: 15px;
+  font-weight: 400;
+  line-height: 1.3;
+  text-decoration: none;
+  transition: background-color 0.16s;
+}
+.panelAll {
+  margin-bottom: 4px;
+  border-bottom: 1px dashed var(--ring);
+  font-weight: 500;
+}
+.panelLink:hover,
+.panelLink:focus-visible,
+.panelAll:hover,
+.panelAll:focus-visible {
+  background: var(--accent);
+}
+.header .panel a:focus-visible {
+  outline-offset: -3px;
+}
+
+/* ---------- CTA ---------- */
+.cta {
+  position: relative;
+  display: inline-flex;
+  min-height: 52px;
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: center;
+  gap: 0.32em;
+  padding: 12px 20px 11px;
+  border: 3px solid var(--ink);
+  border-radius: 0;
+  background: var(--accent);
+  color: var(--accent-foreground);
+  box-shadow: 5px 5px 0 var(--ink);
+  font-size: 16px;
+  font-weight: 500;
+  letter-spacing: 0.04em;
+  line-height: 1;
+  text-decoration: none;
+  text-transform: uppercase;
+  white-space: nowrap;
+  transition:
+    transform 180ms var(--snap),
+    box-shadow 180ms var(--snap);
+}
+.cta:hover,
+.cta:focus-visible {
+  transform: translate(-2px, -2px);
+  box-shadow: 7px 7px 0 var(--ink);
+}
+.cta:active {
+  transform: translate(3px, 3px);
+  box-shadow: 3px 3px 0 var(--ink);
+}
+.swap {
+  position: relative;
+  display: inline-block;
+}
+.swapWord {
+  transition: opacity 180ms ease;
+}
+.strike {
+  position: absolute;
+  left: -8%;
+  top: 50%;
+  width: 116%;
+  height: 0.6em;
+  margin-top: -0.3em;
+  overflow: visible;
+  color: var(--ink);
+  transform: rotate(-6deg) scaleX(0);
+  transform-origin: left center;
+  transition: transform 260ms var(--snap);
+}
+.swapAlt {
+  position: absolute;
+  left: 50%;
+  bottom: calc(100% + 4px);
+  padding: 3px 6px 2px;
+  border: 2px solid var(--ink);
+  background: var(--background);
+  color: var(--ink);
+  font-size: 0.95em;
+  font-weight: 400;
+  letter-spacing: 0;
+  text-transform: lowercase;
+  pointer-events: none;
+  opacity: 0;
+  transform: translateX(-50%) rotate(-7deg) scale(0.6);
+  transition:
+    transform 380ms var(--spring) 100ms,
+    opacity 140ms ease 100ms;
+}
+.cta:hover .swapWord,
+.cta:focus-visible .swapWord {
+  opacity: 0.3;
+}
+.cta:hover .strike,
+.cta:focus-visible .strike {
+  transform: rotate(-6deg) scaleX(1);
+}
+.cta:hover .swapAlt,
+.cta:focus-visible .swapAlt {
+  opacity: 1;
+  transform: translateX(-50%) rotate(-7deg) scale(1);
+}
+
+/* ---------- Desktop scroll dock ---------- */
+/* The <nav> holds the resting position and never moves; the list inside it
+   slides for the tucked and away states, so the script can always measure
+   where the dock would sit. Link transforms during the flight are inline. */
+.dock {
+  --dock-left: max(10px, env(safe-area-inset-left));
+  position: fixed;
+  top: 0;
+  bottom: 0;
+  left: var(--dock-left);
+  z-index: 1;
+  height: max-content;
+  margin-block: auto;
+  pointer-events: none;
+  visibility: hidden;
+}
+.dock[data-docked] {
+  visibility: visible;
+}
+.dock ul {
+  display: flex;
+  flex-direction: column;
+  /* Equal widths so a tucked dock leaves an even 4px edge for every tag. */
+  align-items: stretch;
+  gap: 8px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  pointer-events: auto;
+  transition: translate 460ms var(--snap);
+}
+/* Tucked (covering text, or idle on compact screens): a 4px sliver at the
+   viewport edge. Hover or focus brings it back. */
+.dock[data-tucked]:not(:hover):not(:focus-within) ul {
+  translate: calc(4px - 100% - var(--dock-left)) 0;
+}
+/* A transparent strip at the screen edge widens the hover target. */
+.dock[data-tucked]::after {
+  content: "";
+  position: absolute;
+  top: -12px;
+  bottom: -12px;
+  left: calc(-1 * var(--dock-left));
+  width: 28px;
+  pointer-events: auto;
+}
+/* Near the footer: slide fully away, then hide. */
+.dock[data-away] ul {
+  translate: calc(-100% - 60px) 0;
+  visibility: hidden;
+  transition:
+    translate 560ms cubic-bezier(0.5, 0, 0.2, 1),
+    visibility 0s 560ms;
+}
+.dockLink {
+  position: relative;
+  isolation: isolate;
+  display: block;
+  padding: 6px 8px 5px;
+  color: var(--ink);
+  font-size: 14px;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+  line-height: 1.2;
+  text-decoration: none;
+  text-transform: uppercase;
+  white-space: nowrap;
+  transform-origin: 0 0;
+  will-change: transform;
+  transition: translate 180ms var(--snap);
+}
+/* The box fades in as the link leaves the bar (--box, set by the script). */
+.dockLink::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  border: 2px solid var(--ink);
+  background: var(--background-secondary);
+  box-shadow: 3px 3px 0 var(--ink);
+  opacity: var(--box, 1);
+  transition:
+    background-color 180ms ease,
+    box-shadow 180ms var(--snap);
+}
+.dockLink:hover,
+.dockLink:focus-visible {
+  translate: -2px -2px;
+}
+.dockLink:hover::before,
+.dockLink:focus-visible::before {
+  background: var(--accent);
+  box-shadow: 5px 5px 0 var(--ink);
+}
+.dockLink[aria-current="page"]::before {
+  background: var(--accent);
+}
+
+/* Mobile-only controls are hidden on desktop. */
+.toggle,
+.menu {
+  display: none;
+}
+
+/* ---------- Link size steps so the bar never wraps ---------- */
+@media (min-width: 992px) and (max-width: 1140px) {
+  .dockLink {
+    font-size: 13px;
+  }
+  .link {
+    font-size: 15px;
+  }
+  .cta {
+    font-size: 14px;
+    padding-inline: 16px;
+  }
+}
+
+/* ---------- Mobile and tablet (< 992px) ---------- */
+@media (max-width: 991px) {
+  .header {
+    position: sticky;
+    top: 0;
+  }
+  .nav,
+  .barCta,
+  .dock {
+    display: none;
+  }
+  .bar {
+    padding-inline: 20px;
+  }
+  .logo img {
+    width: 62px;
+  }
+
+  .toggle {
+    position: relative;
+    display: grid;
+    width: 56px;
+    height: 56px;
+    flex-shrink: 0;
+    place-items: center;
+    border: 3px solid var(--ink);
+    border-radius: 0;
+    background: var(--accent);
+    color: var(--ink);
+    cursor: pointer;
+    transition:
+      border-radius 0.3s var(--snap),
+      box-shadow 0.3s var(--snap);
+  }
+  .header[data-stuck] .toggle {
+    border-radius: 50%;
+    box-shadow: 3px 3px 0 var(--ink);
+  }
+  .burger {
+    position: relative;
+    width: 24px;
+    height: 18px;
+  }
+  .burger span {
+    position: absolute;
+    left: 0;
+    width: 100%;
+    height: 3px;
+    background: currentColor;
+    transition:
+      transform 0.32s var(--snap),
+      opacity 0.2s,
+      top 0.32s var(--snap);
+  }
+  .burger span:nth-child(1) {
+    top: 0;
+  }
+  .burger span:nth-child(2) {
+    top: 7.5px;
+  }
+  .burger span:nth-child(3) {
+    top: 15px;
+  }
+  .toggle[aria-expanded="true"] .burger span:nth-child(1) {
+    top: 7.5px;
+    transform: rotate(45deg);
+  }
+  .toggle[aria-expanded="true"] .burger span:nth-child(2) {
+    opacity: 0;
+  }
+  .toggle[aria-expanded="true"] .burger span:nth-child(3) {
+    top: 7.5px;
+    transform: rotate(-45deg);
+  }
+
+  /* Full-screen menu below the bar, revealed by a circle from the toggle. */
+  .menu {
+    --menu-x: calc(100% - 48px);
+    --menu-y: -48px;
+    --menu-r: 150vmax;
+    position: fixed;
+    top: var(--bar-h);
+    left: 0;
+    display: block;
+    width: 100%;
+    height: calc(100dvh - var(--bar-h));
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    background: var(--accent);
+    color: var(--accent-foreground);
+    visibility: hidden;
+    clip-path: circle(0px at var(--menu-x) var(--menu-y));
+    transition:
+      clip-path 560ms cubic-bezier(0.3, 0.7, 0.3, 1),
+      visibility 0s 560ms;
+  }
+  .menu[data-open="true"] {
+    visibility: visible;
+    clip-path: circle(var(--menu-r) at var(--menu-x) var(--menu-y));
+    transition:
+      clip-path 560ms cubic-bezier(0.3, 0.7, 0.3, 1),
+      visibility 0s;
+  }
+  .menuInner {
+    display: flex;
+    min-height: 100%;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 40px 20px 48px;
+    text-align: center;
+  }
+  .menuList {
+    display: grid;
+    gap: 6px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+  .menuList li,
+  .menuExtra {
+    opacity: 0;
+    transform: translateY(30px) rotate(-3deg);
+    transition:
+      opacity 200ms ease,
+      transform 200ms ease;
+  }
+  .menu[data-open="true"] .menuList li,
+  .menu[data-open="true"] .menuExtra {
+    opacity: 1;
+    transform: none;
+    transition:
+      opacity 600ms var(--snap) var(--d),
+      transform 600ms var(--spring) var(--d);
+  }
+  .menuLink {
+    display: inline-block;
+    padding: 4px 8px;
+    color: var(--ink);
+    font-size: clamp(30px, min(9.6vw, 6vh), 54px);
+    font-weight: 700;
+    letter-spacing: -0.035em;
+    line-height: 1.05;
+    text-decoration: none;
+    text-transform: uppercase;
+    transition: transform 0.18s var(--snap);
+  }
+  .menuLink .label {
+    padding: 0 0.12em;
+    transition: background-color 0.16s;
+  }
+  .menuLink:hover .label,
+  .menuLink:focus-visible .label,
+  .menuLink[aria-current="page"] .label {
+    background: var(--background);
+  }
+  .menuLink:active {
+    transform: rotate(1.5deg) scale(0.97);
+  }
+
+  .menuExtra {
+    display: flex;
+    width: 100%;
+    max-width: 560px;
+    flex-direction: column;
+    align-items: center;
+  }
+  .menuRule {
+    width: 100%;
+    margin: 28px 0 20px;
+    border: 0;
+    border-top: 2px dashed var(--ink);
+  }
+  .menuHeading {
+    margin-bottom: 12px;
+    font-size: 13px;
+    font-weight: 500;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+  }
+  .tags {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 10px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+  .tag {
+    display: inline-flex;
+    min-height: 44px;
+    align-items: center;
+    padding: 8px 12px;
+    border: 2px solid var(--ink);
+    background: var(--background);
+    color: var(--ink);
+    box-shadow: 4px 4px 0 var(--ink);
+    font-size: 14px;
+    font-weight: 500;
+    line-height: 1.2;
+    text-decoration: none;
+    transition:
+      transform 180ms var(--snap),
+      box-shadow 180ms var(--snap);
+  }
+  .tag:hover,
+  .tag:focus-visible {
+    transform: translate(-1px, -1px);
+    box-shadow: 5px 5px 0 var(--ink);
+  }
+  .tag[aria-current="page"] {
+    background: var(--ink);
+    color: var(--accent);
+  }
+  .menuCta {
+    margin-top: 32px;
+    background: var(--background);
+  }
+  .menuContact {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 4px 20px;
+    margin-top: 24px;
+    font-size: 15px;
+  }
+  .menuContact a {
+    display: inline-flex;
+    min-height: 44px;
+    align-items: center;
+    color: var(--ink);
+    text-underline-offset: 4px;
+  }
+  .socials {
+    display: flex;
+    gap: 4px;
+    margin: 8px 0 0;
+    padding: 0;
+    list-style: none;
+  }
+  .socials a {
+    display: grid;
+    width: 44px;
+    height: 44px;
+    place-items: center;
+    color: var(--ink);
+  }
+  .socials svg {
+    width: 20px;
+    height: 20px;
+  }
+}
+
+/* Compact phone menu; keep every link at least 44px tall. */
+@media (max-width: 767px) {
+  .menuInner {
+    justify-content: flex-start;
+    padding: 20px 20px max(20px, env(safe-area-inset-bottom));
+  }
+  .menuList {
+    gap: 2px;
+  }
+  .menuLink {
+    display: inline-flex;
+    min-height: 44px;
+    align-items: center;
+    justify-content: center;
+    padding: 4px 8px;
+    font-size: clamp(22px, 6.4vw, 28px);
+    font-weight: 500;
+    line-height: 1.1;
+  }
+  .menuRule {
+    margin: 18px 0 12px;
+  }
+  .menuHeading {
+    margin-bottom: 8px;
+    font-size: 11px;
+  }
+  .tags {
+    display: grid;
+    width: 100%;
+    max-width: 360px;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 8px;
+  }
+  .tag {
+    display: flex;
+    justify-content: center;
+    width: 100%;
+    padding: 6px 8px;
+    box-shadow: 3px 3px 0 var(--ink);
+    font-size: 12px;
+    line-height: 1.25;
+    text-wrap: balance;
+  }
+  .menuCta {
+    min-height: 44px;
+    margin-top: 24px;
+    padding: 10px 14px;
+    border-width: 2px;
+    box-shadow: 3px 3px 0 var(--ink);
+    font-size: 13px;
+    letter-spacing: 0.025em;
+  }
+  .menuCta .swapAlt {
+    bottom: calc(100% + 2px);
+    padding: 2px 4px;
+    border-width: 1px;
+    font-size: 0.9em;
+  }
+  .menuContact {
+    gap: 0 12px;
+    margin-top: 8px;
+    font-size: 13px;
+  }
+  .socials {
+    margin-top: 4px;
+  }
+  .socials svg {
+    width: 16px;
+    height: 16px;
+  }
+}
+
+@media (max-width: 479px) {
+  .toggle {
+    width: 50px;
+    height: 50px;
+  }
+}
+
+/* ---------- Reduced motion ---------- */
+@media (prefers-reduced-motion: reduce) {
+  .mark,
+  .chevron,
+  .panel,
+  .panel[data-open="true"],
+  .cta,
+  .swapWord,
+  .strike,
+  .swapAlt,
+  .dock ul,
+  .dock[data-away] ul,
+  .dockLink,
+  .dockLink::before,
+  .toggle,
+  .burger span,
+  .menuLink,
+  .tag {
+    transition: none;
+  }
+  .mark,
+  .panel[data-open="true"] {
+    transform: none;
+  }
+  .panel,
+  .panel[data-open="true"] {
+    transform: translateX(-50%);
+  }
+  .cta:hover,
+  .cta:focus-visible,
+  .cta:active,
+  .menuLink:active {
+    transform: none;
+  }
+  .dockLink:hover,
+  .dockLink:focus-visible {
+    translate: none;
+  }
+  .swapAlt,
+  .cta:hover .swapAlt,
+  .cta:focus-visible .swapAlt {
+    transform: translateX(-50%) rotate(-7deg);
+  }
+  .strike,
+  .cta:hover .strike,
+  .cta:focus-visible .strike {
+    transform: rotate(-6deg);
+  }
+  .strike {
+    opacity: 0;
+  }
+  .cta:hover .strike,
+  .cta:focus-visible .strike {
+    opacity: 1;
+  }
+  /* Menu: a short fade instead of the circular reveal and stagger. */
+  .menu,
+  .menu[data-open="true"] {
+    clip-path: none;
+  }
+  .menu {
+    opacity: 0;
+    transition:
+      opacity 160ms ease,
+      visibility 0s 160ms;
+  }
+  .menu[data-open="true"] {
+    opacity: 1;
+    transition:
+      opacity 160ms ease,
+      visibility 0s;
+  }
+  .menuList li,
+  .menuExtra,
+  .menu[data-open="true"] .menuList li,
+  .menu[data-open="true"] .menuExtra {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+}

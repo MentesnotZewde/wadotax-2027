@@ -1,0 +1,35 @@
+/* Ribbon under the hero illustration. It is decorative (aria-hidden): the
+   service names are already in the Services section. */
+.ribbon {
+  position: relative;
+  z-index: 1;
+  /* Lets the svg size from the hero width (cqw) on every device. */
+  container-type: inline-size;
+  pointer-events: none;
+  /* Pulled up under the people and trimmed to the band's lowest visible point
+     by the script (measured per screen size), so no gap is left either side. */
+  margin-top: var(--ribbon-pull, 0px);
+  margin-bottom: var(--ribbon-trim, 0px);
+}
+.svg {
+  --ribbon-w: max(100cqw, 820px);
+  display: block;
+  width: var(--ribbon-w);
+  height: auto;
+  /* Narrow screens: keep the ribbon thick and crop its ends evenly. */
+  margin-left: calc((100cqw - var(--ribbon-w)) / 2);
+  overflow: visible;
+}
+.band {
+  fill: none;
+  stroke: var(--primary);
+  stroke-linecap: round;
+}
+.text {
+  fill: var(--accent);
+  font-family: var(--font-lexend), sans-serif;
+  font-size: 22px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  user-select: none;
+}

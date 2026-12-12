@@ -1,0 +1,153 @@
+﻿/* Original accounting desk illustration: Lexend and the approved brand tokens. */
+.figure {
+  width: 100%;
+  max-width: 560px;
+  min-width: 0;
+  margin-inline: auto;
+  align-self: center;
+}
+.scene {
+  display: block;
+  width: 100%;
+  height: auto;
+  overflow: visible;
+  font-family: inherit;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.wash {
+  fill: var(--primary);
+  opacity: 0.035;
+}
+.deskLine {
+  fill: none;
+  stroke: color-mix(in srgb, var(--primary) 22%, transparent);
+  stroke-width: 1.3;
+}
+.paper,
+.paperBack,
+.bookRight,
+.yellowPanel,
+.cover {
+  stroke: var(--primary);
+  stroke-width: 2.4;
+}
+.paper {
+  fill: var(--background);
+}
+.paperBack {
+  fill: var(--background-alt);
+}
+.bookRight {
+  fill: var(--background-secondary);
+}
+.cover,
+.yellowPanel,
+.yellow,
+.bookmark {
+  fill: var(--accent);
+}
+.bookmark {
+  stroke: var(--primary);
+  stroke-width: 1.6;
+}
+.bookShadow {
+  fill: color-mix(in srgb, var(--primary) 14%, transparent);
+}
+.ink,
+.fineInk,
+.receiptInk,
+.pageRule,
+.recordInk {
+  fill: none;
+  stroke: var(--primary);
+}
+.ink {
+  stroke-width: 2.5;
+}
+.fineInk {
+  stroke-width: 1.6;
+}
+.receiptInk {
+  stroke-width: 1.8;
+}
+.pageRule {
+  stroke: var(--border);
+  stroke-width: 1.5;
+}
+.recordInk {
+  stroke: var(--muted-foreground);
+  stroke-width: 2.4;
+}
+.bookTitle {
+  fill: var(--primary);
+  font-size: 22px;
+  font-weight: 500;
+  letter-spacing: -0.04em;
+}
+.navy {
+  fill: var(--primary);
+}
+.key {
+  fill: var(--background);
+  stroke: var(--primary);
+  stroke-width: 1.5;
+}
+.yellowStroke {
+  fill: none;
+  stroke: var(--accent);
+  stroke-width: 4;
+}
+.flightPaths {
+  fill: none;
+  stroke: none;
+}
+.slip {
+  opacity: 0;
+}
+.cupHandleOutline {
+  fill: none;
+  stroke: var(--primary);
+  stroke-width: 10;
+}
+.cupHandle {
+  fill: none;
+  stroke: var(--background);
+  stroke-width: 6;
+}
+.coffee {
+  fill: none;
+  stroke: var(--primary);
+  stroke-width: 3;
+}
+.steam {
+  fill: none;
+  stroke: var(--primary);
+  stroke-width: 1.8;
+  opacity: 0.3;
+}
+.checkSeal {
+  fill: var(--accent);
+  stroke: var(--primary);
+  stroke-width: 2.4;
+}
+.checkInk {
+  fill: none;
+  stroke: var(--primary);
+  stroke-width: 3;
+}
+.spark {
+  fill: none;
+  stroke: var(--primary);
+  stroke-width: 2;
+}
+@media (max-width: 1023px) {
+  .figure {
+    max-width: 500px;
+  }
+}
+@media (max-width: 767px) {
+  .figure {
+    max-width: 390px;
+  }
+}

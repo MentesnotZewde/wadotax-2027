@@ -1,0 +1,328 @@
+/* Record folders carousel: adapted folders in Lexend and brand tokens, styled
+   like the rest of the site (flat colour, navy outline, offset shadow). */
+
+/* ---- carousel ------------------------------------------------------------ */
+.carousel {
+  position: relative;
+  /* Clearance so opened files never touch the heading copy above. */
+  margin-top: 56px;
+}
+.track {
+  display: flex;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  /* Full screen width, so folders glide in from the edge; the padding keeps
+     the first folder on the content edge and leaves room for the fanned
+     files and the shadow. The section clips the bleed. */
+  margin-inline: calc(50% - 50vw);
+  padding: 0 calc(50vw - 50%) 20px;
+  scroll-padding-inline: calc(50vw - 50%);
+  scrollbar-width: none;
+  overscroll-behavior-x: contain;
+}
+.track::-webkit-scrollbar {
+  display: none;
+}
+.track:focus-visible {
+  outline: 2px solid var(--primary);
+  outline-offset: -6px;
+  border-radius: 12px;
+}
+.slide {
+  flex: none;
+  scroll-snap-align: start;
+}
+/* While it moves by itself, snapping would fight the motion. */
+.track[data-moving] {
+  scroll-snap-type: none;
+}
+.hint {
+  font-size: 13px;
+  color: var(--muted-foreground);
+}
+
+/* ---- folder -------------------------------------------------------------- */
+.folder {
+  --gf-px: 0;
+  --gf-py: 0;
+  --gf-ease: cubic-bezier(0.2, 0.8, 0.2, 1);
+  --gf-spring: cubic-bezier(0.34, 1.36, 0.5, 1);
+  --gf-hinge: 0deg;
+  /* Closed, the tops of the files peek out above the front. */
+  --gf-lift: -6px;
+  --gf-spread: 0px;
+  --gf-fan: 0deg;
+  --gf-stack: 12px;
+  position: relative;
+  display: block;
+  -webkit-tap-highlight-color: transparent;
+  isolation: isolate;
+  color: var(--primary);
+}
+/* Hover (real pointers), keyboard focus or a click / tap opens the folder:
+   the front tips forward and the files rise and fan out, high enough to read
+   every name. */
+.folder[data-open],
+.folder:has(.hit:focus-visible) {
+  --gf-hinge: -24deg;
+  --gf-lift: -84px;
+  --gf-spread: 36px;
+  --gf-fan: 4deg;
+  --gf-stack: 76px;
+}
+@media (hover: hover) {
+  .folder:hover {
+    --gf-hinge: -24deg;
+    --gf-lift: -84px;
+    --gf-spread: 36px;
+    --gf-fan: 4deg;
+    --gf-stack: 76px;
+  }
+}
+.stage {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 340px;
+  height: 272px;
+  transform-origin: 0 0;
+}
+.tilt {
+  position: absolute;
+  inset: 0;
+  transform: perspective(1400px) rotateX(calc(var(--gf-py) * -3deg))
+    rotateY(calc(var(--gf-px) * 4deg));
+  transition: transform 0.9s var(--gf-ease);
+}
+
+/* Back panel: flat navy or yellow with a navy outline. */
+.backLayer {
+  position: absolute;
+  inset: 0;
+  transition:
+    translate 1s var(--gf-ease),
+    opacity 0.9s var(--gf-ease);
+}
+.back {
+  position: absolute;
+  inset: 0;
+  background: var(--primary);
+}
+.folder[data-back="yellow"] .back {
+  background: var(--accent);
+}
+.rim {
+  position: absolute;
+  left: 0;
+  top: 0;
+  max-width: none;
+  overflow: visible;
+  pointer-events: none;
+  fill: none;
+}
+.backRim {
+  width: 340px;
+  height: 272px;
+}
+.backRim path {
+  stroke: var(--primary);
+  stroke-width: 3;
+}
+
+/* ---- files --------------------------------------------------------------- */
+.files {
+  position: absolute;
+  inset: 0;
+  z-index: 5;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  pointer-events: none;
+  clip-path: inset(-400px -400px 10px -400px);
+}
+.sheet {
+  box-sizing: border-box;
+  position: absolute;
+  left: 34px;
+  top: 96px;
+  width: 272px;
+  height: 184px;
+  border: 2px solid var(--primary);
+  border-radius: 14px;
+  overflow: hidden;
+  background: var(--background);
+  transform-origin: 50% 100%;
+  transform: translate(
+      calc(var(--gf-jx) + var(--gf-slot) * var(--gf-spread)),
+      calc(var(--gf-lift) + var(--gf-depth) * var(--gf-stack) * -1)
+    )
+    rotate(calc(var(--gf-jr) + var(--gf-slot) * var(--gf-fan)));
+  transition:
+    transform 0.75s var(--gf-spring) calc(var(--gf-depth) * 40ms),
+    translate 0.9s var(--gf-ease),
+    opacity 0.9s var(--gf-ease);
+}
+.sheetHead {
+  position: absolute;
+  left: 16px;
+  right: 16px;
+  top: 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  white-space: nowrap;
+}
+.sheetName {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  font-size: 22px;
+  font-weight: 500;
+  line-height: 1.2;
+  letter-spacing: -0.01em;
+  color: var(--primary);
+}
+.sheetMeta {
+  font-size: 19px;
+  line-height: 1.2;
+  color: var(--muted-foreground);
+}
+.lines {
+  position: absolute;
+  left: 18px;
+  right: 18px;
+  top: 74px;
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+}
+.lines i {
+  display: block;
+  height: 5px;
+  border-radius: 3px;
+  background: var(--background-alt);
+}
+.lines i:first-child {
+  height: 9px;
+  margin-bottom: 4px;
+  background: var(--accent);
+}
+
+/* ---- front --------------------------------------------------------------- */
+/* Wrapper carries the hinge and the site's offset shadow (a filter applies
+   after the clip only when it sits on a parent of the clipped element). */
+.frontLayer {
+  position: absolute;
+  left: 0;
+  top: 74px;
+  width: 340px;
+  height: 198px;
+  z-index: 10;
+  filter: drop-shadow(5px 5px 0 var(--primary));
+  transform-origin: 50% 100%;
+  transform: perspective(760px) rotateX(var(--gf-hinge));
+  transition:
+    transform 0.8s var(--gf-spring),
+    translate 1s var(--gf-ease),
+    opacity 1s var(--gf-ease);
+}
+.front {
+  position: absolute;
+  inset: 0;
+  background: var(--background);
+}
+.frontRim {
+  width: 340px;
+  height: 198px;
+}
+.frontRim path {
+  /* Half of the stroke is clipped away, so this draws a 3px outline. */
+  stroke: var(--primary);
+  stroke-width: 6;
+}
+.hit {
+  all: unset;
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  cursor: pointer;
+}
+.frontLayer:has(.hit:focus-visible) {
+  filter: drop-shadow(5px 5px 0 var(--accent));
+}
+.frontLayer:has(.hit:focus-visible) .frontRim path {
+  stroke-width: 10;
+}
+.logo {
+  position: absolute;
+  right: 24px;
+  top: 50px;
+  z-index: 2;
+  width: 38px;
+  height: auto;
+  pointer-events: none;
+}
+.label {
+  position: absolute;
+  left: 26px;
+  right: 26px;
+  bottom: 26px;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  pointer-events: none;
+}
+.title {
+  font-size: 30px;
+  font-weight: 500;
+  line-height: 1.15;
+  letter-spacing: -0.02em;
+}
+.meta {
+  font-size: 20px;
+  color: var(--muted-foreground);
+}
+
+/* ---- entrance (only once JS has armed it, so no-JS shows the folder) ----- */
+.folder[data-armed]:not([data-entered]) .backLayer {
+  translate: 0 22px;
+  opacity: 0;
+}
+.folder[data-armed]:not([data-entered]) .sheet {
+  translate: 0 -120px;
+  opacity: 0;
+}
+.folder[data-armed]:not([data-entered]) .frontLayer {
+  translate: 0 46px;
+  opacity: 0;
+}
+.folder[data-entered] .sheet {
+  transition-delay:
+    calc(var(--gf-depth) * 40ms), calc(0.18s + var(--gf-depth) * 90ms),
+    calc(0.18s + var(--gf-depth) * 90ms);
+}
+.folder[data-entered] .frontLayer {
+  transition-delay: 0s, 0.42s, 0.42s;
+}
+
+@media (max-width: 767px) {
+  .carousel {
+    margin-top: 44px;
+  }
+  .hint {
+    font-size: 12px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .folder *,
+  .folder *::before,
+  .folder *::after {
+    transition-duration: 0s !important;
+    transition-delay: 0s !important;
+    animation: none !important;
+  }
+  .tilt {
+    transform: none;
+  }
+}

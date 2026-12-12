@@ -1,0 +1,37 @@
+GST/HST hero: research and illustration scope
+2026-12-11
+
+Owner request: redesign only the GST/HST page's right-side hero graphic, using
+the page content and research. The illustration is an original adding machine
+with a printing receipt, sales and expense papers, and a reporting calendar.
+
+Primary references consulted:
+
+CRA: Instructions for preparing a GST/HST return
+https://www.canada.ca/en/revenue-agency/services/tax/businesses/topics/gst-hst-businesses/calculate-prepare-report/instructions-preparing-return.html
+The return identifies a reporting period. Net tax on line 109 is total GST/HST
+and adjustments (line 105) less total ITCs and adjustments (line 108).
+
+CRA: Input tax credits
+https://www.canada.ca/en/revenue-agency/services/tax/businesses/topics/gst-hst-businesses/calculate-prepare-report/input-tax-credit.html
+ITCs require eligibility and supporting records. The quick method generally
+does not allow ITCs for operating expenses, so the illustration explicitly
+labels its example REGULAR METHOD / SAMPLE. It does not portray every method.
+
+CRA: Reporting requirements and deadlines
+https://www.canada.ca/en/revenue-agency/services/tax/businesses/topics/gst-hst-businesses/file-gst-hst-return/reporting-requirements-deadlines.html
+The calendar represents a reporting period; no actual due date is shown.
+
+Illustrative arithmetic only: 650.00 collected less 210.00 eligible ITCs gives
+440.00 net tax, with other adjustments set to zero. Values are generated for
+the artwork; no client data, tax rate, registration threshold, promised saving
+or remittance deadline is implied. The printed item is a WORKING SUMMARY,
+not an official CRA form or evidence that a return has been filed.
+
+Implementation: server-rendered SVG in Lexend and semantic brand tokens, unique
+receipt clipping ID, one small GSAP / DrawSVG animator. Animated paper stays
+inside the printer window. Keys depress, display labels/amounts change together,
+records travel into the machine, and the paper prints and is checked. Loader
+gating, offscreen/hidden-tab pausing, cleanup and reduced-motion/no-JS stills use
+the existing project architecture. No new package, image or external service.
+Existing left-side hero text/actions, dimensions and lower sections are retained.

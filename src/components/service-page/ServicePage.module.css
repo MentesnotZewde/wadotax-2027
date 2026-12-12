@@ -1,0 +1,1088 @@
+/* Service pages: editorial layout in the site's language (Lexend, navy,
+   yellow, light surfaces, boxy offset-shadow controls). */
+.page {
+  flex: 1;
+  color: var(--foreground);
+  background: var(--background);
+  overflow-x: clip;
+}
+.wrap {
+  max-width: 1240px;
+  margin-inline: auto;
+  padding-inline: 48px;
+}
+.page :focus-visible {
+  outline: 3px solid var(--primary);
+  outline-offset: 3px;
+}
+
+/* Shared type */
+.eyebrow {
+  margin-bottom: 14px;
+  font-size: 12px;
+  font-weight: 500;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--muted-foreground);
+}
+.h2 {
+  font-size: clamp(32px, 3.2vw, 48px);
+  font-weight: 400;
+  letter-spacing: -0.045em;
+  line-height: 1.12;
+  text-wrap: balance;
+}
+.lead {
+  margin-top: 12px;
+  font-size: 16px;
+  line-height: 1.6;
+  color: var(--muted-foreground);
+}
+.head {
+  max-width: 760px;
+  margin-bottom: 40px;
+}
+
+/* CRA sections follow the homepage Services heading scale and body type. */
+.page[data-service="cra-support"] .h2,
+.page[data-service="cra-support"] .ctaTitle {
+  font-size: clamp(28px, 3vw, 40px);
+  font-weight: 400;
+  line-height: 1.12;
+}
+.page[data-service="cra-support"] .tagline {
+  font-size: 16px;
+  font-weight: 400;
+  letter-spacing: -0.025em;
+  line-height: 1.6;
+}
+.page[data-service="cra-support"] .fit h3 {
+  font-size: 18px;
+  line-height: 1.25;
+}
+@media (max-width: 767px) {
+  .page[data-service="cra-support"] .tagline {
+    font-size: 14px;
+  }
+  .page[data-service="cra-support"] .fit h3 {
+    font-size: 16px;
+  }
+}
+
+/* Buttons */
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 14px 24px;
+}
+.start {
+  position: relative;
+  display: inline-flex;
+  overflow: hidden;
+  min-height: 54px;
+  align-items: center;
+  padding: 0 24px;
+  border: 3px solid var(--primary);
+  background: var(--accent);
+  color: var(--accent-foreground);
+  font-size: 15px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  box-shadow: 5px 5px 0 var(--primary);
+  transition:
+    transform 0.2s ease,
+    box-shadow 0.2s ease;
+}
+.fill {
+  position: absolute;
+  inset: 0;
+  background: var(--background);
+  transform: translateY(101%);
+  transition: transform 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+}
+.startLabel {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+}
+.start:hover,
+.start:focus-visible {
+  transform: translate(-2px, -2px);
+  box-shadow: 7px 7px 0 var(--primary);
+}
+.start:hover .fill,
+.start:focus-visible .fill {
+  transform: translateY(0);
+}
+.start:active {
+  transform: translate(3px, 3px);
+  box-shadow: 2px 2px 0 var(--primary);
+}
+.book {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 44px;
+  font-size: 15px;
+  font-weight: 500;
+  color: var(--foreground);
+  text-decoration: underline;
+  text-decoration-color: var(--accent);
+  text-decoration-thickness: 3px;
+  text-underline-offset: 5px;
+}
+.book:hover {
+  text-decoration-color: var(--primary);
+}
+.actions[data-tone="dark"] .start {
+  border-color: var(--accent);
+  box-shadow: 5px 5px 0 color-mix(in srgb, var(--background-secondary) 30%, transparent);
+}
+.actions[data-tone="dark"] .book {
+  color: var(--primary-foreground);
+}
+.actions[data-tone="dark"] .book:hover {
+  text-decoration-color: var(--primary-foreground);
+}
+.actions[data-tone="dark"] :focus-visible {
+  outline-color: var(--accent);
+}
+
+/* Hero */
+/* No dividing line (owner request 2026-12-11): the dots fade out towards the
+   bottom, so the hero flows into the next section like the Personal page. */
+.hero {
+  padding: 56px 0 88px;
+  background-color: var(--background-secondary);
+  background-image:
+    linear-gradient(transparent 55%, var(--background-secondary)),
+    radial-gradient(
+      circle,
+      color-mix(in srgb, var(--primary) 11%, transparent) 1px,
+      transparent 1.5px
+    );
+  background-size:
+    100% 100%,
+    22px 22px;
+}
+.heroGrid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr);
+  gap: 56px;
+  align-items: center;
+}
+.crumbs {
+  display: flex;
+  gap: 10px;
+  margin-bottom: 36px;
+  font-size: 14px;
+  color: var(--muted-foreground);
+}
+.crumbs a {
+  color: var(--foreground);
+  text-decoration: underline;
+  text-decoration-color: var(--accent);
+  text-decoration-thickness: 2px;
+  text-underline-offset: 4px;
+}
+.heroCopy {
+  container-type: inline-size;
+}
+/* Personal Tax's compact title scale, shared by every service hero. */
+.h1 {
+  font-size: min(60px, 9.7cqi);
+  font-weight: 700;
+  letter-spacing: -0.045em;
+  line-height: 1.02;
+  text-transform: uppercase;
+  text-wrap: balance;
+  overflow-wrap: anywhere;
+}
+.heroLead {
+  max-width: 34rem;
+  margin: 24px 0 36px;
+  font-size: 19px;
+  line-height: 1.6;
+  color: var(--muted-foreground);
+}
+.heroArt {
+  min-width: 0;
+}
+
+/* City hero (Personal tax): copy above a full-width illustrated street. */
+.heroCity {
+  padding-top: 40px;
+  padding-bottom: 0;
+}
+.heroSolo {
+  position: relative;
+  z-index: 1;
+}
+.heroSolo .heroCopy {
+  max-width: 620px;
+}
+.heroCity .crumbs {
+  margin-bottom: 28px;
+  font-size: 13px;
+}
+.heroCity .heroLead {
+  max-width: 30rem;
+  margin: 20px 0 24px;
+  font-size: 17px;
+}
+.heroCity .actions {
+  gap: 12px 20px;
+}
+.heroCity .start {
+  min-height: 48px;
+  padding-inline: 20px;
+  border-width: 2px;
+  font-size: 13px;
+}
+.heroCity .startLabel {
+  gap: 8px;
+}
+.heroCity .book {
+  font-size: 13px;
+  text-decoration-thickness: 2px;
+}
+.heroCity .actions svg {
+  width: 16px;
+  height: 16px;
+}
+/* Business tax: the existing copy beside a self-contained folder illustration. */
+.heroBusiness {
+  padding-bottom: 0;
+}
+.heroCityArt {
+  position: relative;
+  margin-top: 28px;
+}
+@media (min-width: 1200px) {
+  /* Downtown rises beside the copy, with clearance above the low rooftops. */
+  .heroCityArt {
+    margin-top: -16vw;
+  }
+}
+
+/* Emblem (heroes without a motion graphic) */
+.emblem {
+  position: relative;
+  display: grid;
+  place-items: center;
+  min-height: 400px;
+}
+.emblemTile {
+  display: grid;
+  place-items: center;
+  width: min(260px, 60vw);
+  aspect-ratio: 1;
+  border-radius: 40px;
+  background: var(--primary);
+  color: var(--accent);
+  box-shadow: 14px 14px 0 var(--accent);
+  transform: rotate(-5deg);
+}
+.emblemTile svg {
+  width: 46%;
+  height: 46%;
+}
+.emblemTags li {
+  position: absolute;
+  padding: 10px 16px;
+  border: 2px solid var(--primary);
+  border-radius: 999px;
+  background: var(--background);
+  font-size: 14px;
+  font-weight: 500;
+  white-space: nowrap;
+  box-shadow: 4px 4px 0 var(--primary);
+  animation: emblem-float 5s ease-in-out infinite;
+  animation-delay: calc(var(--i) * -1.6s);
+}
+.emblemTags li:nth-child(1) {
+  top: 6%;
+  left: 2%;
+  transform: rotate(-4deg);
+}
+.emblemTags li:nth-child(2) {
+  top: 44%;
+  right: 0;
+  transform: rotate(5deg);
+}
+.emblemTags li:nth-child(3) {
+  bottom: 6%;
+  left: 10%;
+  transform: rotate(-2deg);
+}
+@keyframes emblem-float {
+  50% {
+    translate: 0 -10px;
+  }
+}
+
+/* Intro */
+.intro {
+  padding: 88px 0;
+}
+.split {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: 64px;
+  align-items: center;
+}
+.tagline {
+  margin-top: 18px;
+  font-size: clamp(20px, 1.8vw, 26px);
+  font-weight: 200;
+  letter-spacing: -0.03em;
+  line-height: 1.25;
+}
+.checks {
+  display: grid;
+  gap: 14px;
+  margin-top: 28px;
+  font-size: 16px;
+}
+.checks li {
+  display: flex;
+  align-items: flex-start;
+  gap: 14px;
+}
+.checksCard {
+  margin-top: 0;
+  padding: 32px;
+  border: 2px solid var(--primary);
+  border-radius: 22px;
+  background: var(--background);
+  box-shadow: 8px 8px 0 var(--primary);
+}
+.tick {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 28px;
+  height: 28px;
+  border: 2px solid var(--primary);
+  border-radius: 50%;
+  background: var(--accent);
+  color: var(--accent-foreground);
+}
+.tick svg {
+  width: 15px;
+  height: 15px;
+}
+.note {
+  margin-top: 20px;
+  padding-left: 16px;
+  border-left: 4px solid var(--accent);
+  font-size: 16px;
+  color: var(--muted-foreground);
+}
+
+/* Who it is for */
+.fit {
+  padding: 104px 0;
+  background: linear-gradient(var(--background), var(--background-secondary) 30%);
+}
+.cards {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 20px;
+}
+.card {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 24px;
+  border: 2px solid var(--primary);
+  border-radius: 20px;
+  background: var(--background);
+  box-shadow: 6px 6px 0 color-mix(in srgb, var(--primary) 85%, transparent);
+  transition:
+    transform 0.25s ease,
+    box-shadow 0.25s ease,
+    background-color 0.25s ease;
+}
+.card:hover {
+  transform: translate(-3px, -3px);
+  background: var(--accent);
+  box-shadow: 9px 9px 0 var(--primary);
+}
+.card:hover .cardText,
+.card:hover .cardNum {
+  color: var(--accent-foreground);
+}
+.cardTop {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 8px;
+}
+.cardIcon {
+  display: grid;
+  place-items: center;
+  width: 52px;
+  height: 52px;
+  border-radius: 14px;
+  background: var(--primary);
+  color: var(--accent);
+}
+.cardIcon svg {
+  width: 26px;
+  height: 26px;
+}
+.cardNum {
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--muted-foreground);
+}
+.cardTitle {
+  font-size: 19px;
+  font-weight: 500;
+  letter-spacing: -0.015em;
+  line-height: 1.3;
+}
+.cardText {
+  font-size: 15px;
+  line-height: 1.5;
+  color: var(--muted-foreground);
+}
+.fitWithMotion {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: 40px;
+  align-items: start;
+}
+.fitWithMotion > figure {
+  position: sticky;
+  top: 32px;
+}
+.fitWithMotion .cards {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+.closing {
+  margin-top: 44px;
+  font-size: clamp(20px, 2vw, 26px);
+  font-weight: 500;
+  letter-spacing: -0.02em;
+}
+.closing span {
+  background: linear-gradient(
+    transparent 58%,
+    var(--accent) 58%,
+    var(--accent) 92%,
+    transparent 92%
+  );
+  box-decoration-break: clone;
+  -webkit-box-decoration-break: clone;
+}
+
+/* What we handle (navy band) */
+.handle {
+  padding: 104px 0;
+  background-color: var(--primary);
+  background-image: radial-gradient(
+    circle,
+    color-mix(in srgb, var(--background-secondary) 14%, transparent) 1px,
+    transparent 1.5px
+  );
+  background-size: 22px 22px;
+  color: var(--primary-foreground);
+}
+.handle .lead {
+  color: color-mix(in srgb, var(--background-secondary) 78%, transparent);
+}
+.handle :focus-visible {
+  outline-color: var(--accent);
+}
+/* The Personal page's light surface and paper checklist, with compact spacing. */
+.handle.handleChecklist {
+  padding-block: 64px;
+  background-color: var(--background);
+  background-image: linear-gradient(var(--background-secondary), var(--background) var(--blend));
+  /* Reset the navy band's 22px dot tiling, so the fade runs once. */
+  background-size: auto;
+  color: var(--foreground);
+}
+.handleChecklist .head {
+  margin-bottom: 24px;
+}
+.handleChecklist .lead {
+  color: var(--muted-foreground);
+}
+.handleChecklist :focus-visible {
+  outline-color: var(--primary);
+}
+.handleChecklist .split {
+  row-gap: 24px;
+}
+.handleChecklist .incomeCard {
+  padding: 24px;
+}
+.handleChecklist .incomeCard .boxes li {
+  min-height: 32px;
+  gap: 12px;
+}
+.handleChecklist .incomeAdvice {
+  margin-top: 20px;
+  padding: 16px 18px;
+  gap: 12px;
+}
+.handleChecklist .incomeAdvice .calloutMark {
+  width: 28px;
+  height: 28px;
+}
+.rows {
+  border-top: 1px solid color-mix(in srgb, var(--background-secondary) 24%, transparent);
+}
+.rows li {
+  display: flex;
+  align-items: baseline;
+  gap: 20px;
+  padding: 18px 0;
+  border-bottom: 1px solid color-mix(in srgb, var(--background-secondary) 24%, transparent);
+  font-size: 19px;
+  line-height: 1.4;
+}
+.rowNum {
+  flex: none;
+  min-width: 2ch;
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--accent);
+}
+.handleClosing {
+  margin-top: 28px;
+  font-size: 18px;
+  font-weight: 500;
+  color: var(--accent);
+}
+.split[data-motion] {
+  align-items: start;
+}
+
+/* Without a motion graphic, heading left and content right. */
+.flowHandle,
+.flowNeeds {
+  display: contents;
+}
+@media (min-width: 1024px) {
+  .flowHandle > .head {
+    grid-column: 1;
+    grid-row: 1 / span 2;
+    align-self: start;
+    position: sticky;
+    top: 32px;
+  }
+  .flowNeeds > .head {
+    grid-column: 1;
+    grid-row: 1;
+  }
+  .flowHandle > .rows {
+    grid-column: 2;
+    grid-row: 1;
+  }
+  .flowNeeds > .paper {
+    grid-column: 2;
+    grid-row: 1 / span 2;
+  }
+  /* Checklist without a graphic (GST/HST): paper and advice on the right. */
+  .flowHandle > .paper {
+    grid-column: 2;
+    grid-row: 1;
+  }
+  .flowHandle > .callout {
+    grid-column: 2;
+    grid-row: 2;
+  }
+  .flowHandle > .handleClosing {
+    grid-column: 2;
+    grid-row: 2;
+  }
+  .flowNeeds > .callout {
+    grid-column: 1;
+    grid-row: 2;
+    align-self: start;
+    margin-top: 0;
+  }
+}
+.split:has(> .flowHandle),
+.split:has(> .flowNeeds) {
+  align-items: start;
+  row-gap: 0;
+}
+
+/* What you'll need */
+.needs {
+  padding: 88px 0;
+}
+.paper {
+  position: relative;
+  padding: 32px 32px 28px;
+  border: 2px solid var(--primary);
+  border-radius: 6px 22px 22px 22px;
+  background-color: var(--background);
+  background-image: repeating-linear-gradient(
+    transparent 0 43px,
+    color-mix(in srgb, var(--primary) 10%, transparent) 43px 44px
+  );
+  box-shadow: 8px 8px 0 var(--primary);
+  transform: rotate(-0.6deg);
+}
+.paperLead {
+  margin-bottom: 14px;
+  font-size: 12px;
+  font-weight: 500;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--muted-foreground);
+}
+.boxes {
+  display: grid;
+  gap: 8px;
+}
+.boxes li {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  min-height: 36px;
+  font-size: 16px;
+}
+.box {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 24px;
+  height: 24px;
+  border: 2px solid var(--primary);
+  border-radius: 6px;
+  background: var(--accent);
+  color: var(--accent-foreground);
+}
+.box svg {
+  width: 14px;
+  height: 14px;
+}
+.callout {
+  display: flex;
+  gap: 16px;
+  margin-top: 32px;
+  padding: 20px 22px;
+  border-radius: 18px;
+  background: var(--accent);
+  color: var(--accent-foreground);
+  font-size: 15px;
+  line-height: 1.5;
+}
+.calloutMark {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  background: var(--primary);
+  color: var(--accent);
+  font-weight: 700;
+}
+.calloutTitle {
+  font-weight: 700;
+}
+
+/* Call to action */
+.cta {
+  padding: 96px 0;
+}
+/* The personal page now flows directly from the checklist into this panel. */
+.page[data-service="personal-tax-returns"] .cta {
+  padding-top: 0;
+}
+.ctaPanel {
+  display: grid;
+  gap: 48px;
+  align-items: center;
+  padding: 64px;
+  border-radius: 32px;
+  background-color: var(--primary);
+  background-image: radial-gradient(
+    circle,
+    color-mix(in srgb, var(--background-secondary) 14%, transparent) 1px,
+    transparent 1.5px
+  );
+  background-size: 22px 22px;
+  color: var(--primary-foreground);
+}
+.ctaEyebrow {
+  margin-bottom: 14px;
+  font-size: 12px;
+  font-weight: 500;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: color-mix(in srgb, var(--background-secondary) 75%, transparent);
+}
+.ctaTitle {
+  margin-bottom: 32px;
+  font-size: clamp(32px, 3.2vw, 48px);
+  font-weight: 700;
+  letter-spacing: -0.045em;
+  line-height: 1.02;
+}
+.ctaPanel :focus-visible {
+  outline-color: var(--accent);
+}
+
+@media (max-width: 1023px) {
+  .heroGrid,
+  .split,
+  .fitWithMotion {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .fitWithMotion > figure {
+    position: static;
+  }
+  .heroGrid {
+    gap: 40px;
+  }
+  .split {
+    gap: 44px;
+  }
+  .cards {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .emblem {
+    min-height: 340px;
+  }
+}
+
+@media (max-width: 767px) {
+  .wrap {
+    padding-inline: 20px;
+  }
+  .hero {
+    padding: 28px 0 56px;
+  }
+  .h1 {
+    font-size: min(36px, 10cqi);
+  }
+  .crumbs {
+    margin-bottom: 24px;
+  }
+  .heroLead {
+    margin: 18px 0 28px;
+    font-size: 16px;
+  }
+  .h2,
+  .ctaTitle {
+    font-size: clamp(26px, 6.7vw, 32px);
+  }
+  .lead {
+    font-size: 14px;
+  }
+  .tagline {
+    font-size: 18px;
+  }
+  .paperLead {
+    font-size: 11px;
+  }
+  .callout {
+    font-size: 14px;
+  }
+  .intro,
+  .fit,
+  .handle,
+  .needs {
+    padding: 56px 0;
+  }
+  .head {
+    margin-bottom: 28px;
+  }
+  .checks,
+  .boxes li {
+    font-size: 14px;
+  }
+  .checksCard,
+  .paper {
+    padding: 22px;
+  }
+  .cards,
+  .fitWithMotion .cards {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 14px;
+  }
+  .card {
+    padding: 18px;
+  }
+  .cardTitle {
+    font-size: 17px;
+  }
+  .rows li {
+    gap: 14px;
+    padding: 14px 0;
+    font-size: 16px;
+  }
+  .handle.handleChecklist {
+    padding-block: 40px;
+  }
+  .handleChecklist .head {
+    margin-bottom: 20px;
+  }
+  .handleChecklist .incomeCard {
+    padding: 18px;
+  }
+  .handleChecklist .incomeCard .boxes {
+    gap: 6px;
+  }
+  .handleChecklist .incomeCard .boxes li {
+    min-height: 28px;
+  }
+  .handleChecklist .incomeAdvice {
+    margin-top: 16px;
+    padding: 16px;
+    font-size: 14px;
+  }
+  .cta {
+    padding: 56px 0;
+  }
+  .ctaPanel {
+    padding: 32px 22px;
+    border-radius: 24px;
+  }
+  .emblem {
+    min-height: 300px;
+  }
+  .emblemTags li {
+    font-size: 12px;
+    padding: 8px 12px;
+  }
+  /* Phone: compact button with the booking link beside it. */
+  /* Sizes scale with the screen so both always fit on one line. */
+  .actions {
+    flex-wrap: nowrap;
+    gap: clamp(8px, 3vw, 14px);
+  }
+  .start {
+    flex: none;
+    min-height: 44px;
+    padding: 0 clamp(9px, 3vw, 14px);
+    font-size: clamp(10px, 3vw, 12px);
+    letter-spacing: 0.02em;
+    box-shadow: 4px 4px 0 var(--primary);
+  }
+  .startLabel {
+    gap: 6px;
+  }
+  .book {
+    min-width: 0;
+    gap: 6px;
+    white-space: nowrap;
+    font-size: clamp(11px, 3.3vw, 13px);
+    line-height: 1.45;
+    text-decoration-thickness: 2px;
+    text-underline-offset: 3px;
+  }
+  .book svg {
+    flex: none;
+  }
+  .heroCity,
+  .heroBusiness {
+    padding-top: 20px;
+    padding-bottom: 0;
+  }
+  .heroCity .crumbs,
+  .heroBusiness .crumbs {
+    margin-bottom: 20px;
+    font-size: 12px;
+  }
+  .heroCity .heroLead {
+    margin: 16px 0 20px;
+    font-size: 14px;
+  }
+  .heroCity .actions,
+  .heroBusiness .actions {
+    gap: clamp(8px, 2.5vw, 12px);
+  }
+  .heroCity .start,
+  .heroBusiness .start {
+    min-height: 44px;
+    padding-inline: clamp(9px, 2.6vw, 12px);
+    font-size: clamp(10px, 2.8vw, 11px);
+  }
+  .heroCity .startLabel,
+  .heroBusiness .startLabel {
+    gap: 6px;
+  }
+  .heroCity .book,
+  .heroBusiness .book {
+    font-size: clamp(10px, 3vw, 12px);
+  }
+  .heroBusiness .heroLead {
+    margin: 16px 0 20px;
+    font-size: 14px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .emblemTags li {
+    animation: none;
+  }
+  .start,
+  .fill,
+  .card {
+    transition: none;
+  }
+}
+
+/* Smallest phones: drop the decorative icons to make room. */
+@media (max-width: 399px) {
+  .book svg,
+  .startLabel svg {
+    display: none;
+  }
+}
+
+/* Personal "Is it right for you" story: compact spacing and the shared
+   section-heading scale from CLAUDE.md. */
+.fitScroll {
+  padding: 72px 0 48px;
+}
+.fitScroll .head {
+  margin-bottom: 24px;
+}
+
+@media (max-width: 767px) {
+  .fitScroll {
+    padding: 48px 0 32px;
+  }
+  .fitScroll .head {
+    margin-bottom: 18px;
+  }
+}
+/* When the story pins, its own top padding replaces the section's. */
+.fitScroll:has([data-enhanced]) {
+  padding-top: 0;
+}
+
+/* Smooth backgrounds, as on the homepage: each light section fades in from
+   the colour the previous one ends on, so there are no hard seams. */
+.page {
+  --blend: clamp(160px, 16vw, 260px);
+}
+.hero + .intro {
+  background: linear-gradient(var(--background-secondary), var(--background) var(--blend));
+}
+/* The city hero ends on its sidewalk colour. */
+.heroCity + .intro {
+  background: linear-gradient(
+    color-mix(in srgb, var(--accent) 28%, var(--background)),
+    var(--background) var(--blend)
+  );
+}
+.fit {
+  background: linear-gradient(var(--background), var(--background-secondary) var(--blend));
+}
+/* CRA Support: the hero leads into the fit story, then the intro. */
+.hero + .fit {
+  background: var(--background-secondary);
+}
+.fit + .intro {
+  background: linear-gradient(var(--background-secondary), var(--background) var(--blend));
+}
+.fit + .needs {
+  background: linear-gradient(var(--background-secondary), var(--background) var(--blend));
+}
+
+/* Phone polish: lighter card shadows and a call-to-action panel whose
+   button and booking link always fit on one line, like the hero. */
+@media (max-width: 767px) {
+  .checksCard,
+  .paper {
+    border-radius: 16px;
+    box-shadow: 5px 5px 0 var(--primary);
+  }
+  .callout {
+    gap: 12px;
+    margin-top: 24px;
+    padding: 16px;
+    border-radius: 14px;
+  }
+  .calloutMark {
+    width: 28px;
+    height: 28px;
+  }
+  .ctaPanel {
+    gap: 28px;
+    padding: 28px 18px;
+    border-radius: 20px;
+  }
+  .ctaEyebrow {
+    margin-bottom: 10px;
+    font-size: 11px;
+  }
+  .ctaTitle {
+    margin-bottom: 22px;
+  }
+  .ctaPanel .actions {
+    gap: clamp(8px, 2.5vw, 12px);
+  }
+  .ctaPanel .start {
+    padding-inline: clamp(9px, 2.6vw, 12px);
+    font-size: clamp(10px, 2.8vw, 11px);
+  }
+  .ctaPanel .book {
+    font-size: clamp(10px, 3vw, 12px);
+  }
+}
+/* Narrowest phones: the booking link drops under the button in the panel. */
+@media (max-width: 359px) {
+  .ctaPanel .actions {
+    flex-wrap: wrap;
+    row-gap: 14px;
+  }
+}
+
+/* Personal, Business, Corporate, Bookkeeping, DriveTax and the GST/HST What we handle list (owner requests): checklist papers without the navy layer or border. */
+.page[data-service="personal-tax-returns"] .needs .paper,
+.page[data-service="business-tax-returns"] .paper,
+.page[data-service="corporate-tax-returns"] .paper,
+.page[data-service="bookkeeping-services"] .paper,
+.page[data-service="drivetax-services"] .paper,
+.page[data-service="gst-hst-service"] .handle .paper {
+  border-color: transparent;
+  box-shadow: none;
+}
+
+/* Record folders (Bookkeeping, owner request 2026-12-11): sits on the light
+   surface between the fit story and the checklist, which fades to white. */
+.folders {
+  padding: 72px 0 40px;
+  background: var(--background-secondary);
+  overflow: hidden;
+}
+.folders .head {
+  margin-bottom: 8px;
+}
+.folders .lead {
+  color: var(--muted-foreground);
+}
+@media (max-width: 767px) {
+  .folders {
+    padding: 48px 0 24px;
+  }
+}
+
+/* DriveTax (owner request 2026-12-11): the graphic marks the list row it is
+   showing. A tint and matching ring, so the row does not shift. */
+.boxes li[data-handle-item] {
+  border-radius: 6px;
+  transition:
+    background-color 0.35s ease,
+    box-shadow 0.35s ease;
+}
+.boxes li[data-active] {
+  background-color: color-mix(in srgb, var(--accent) 32%, transparent);
+  box-shadow: 0 0 0 6px color-mix(in srgb, var(--accent) 32%, transparent);
+}

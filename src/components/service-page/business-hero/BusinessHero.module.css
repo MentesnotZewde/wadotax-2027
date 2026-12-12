@@ -1,0 +1,195 @@
+/* Original business tax artwork in the shared Lexend and brand palette. */
+.figure {
+  width: 100%;
+  max-width: 560px;
+  margin-inline: auto;
+  padding: 8px 0 28px;
+}
+.composition {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 560 / 480;
+}
+.composition svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  overflow: visible;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.backdrop {
+  position: absolute;
+  inset: 0;
+}
+.wash {
+  fill: var(--background-alt);
+  opacity: 0.6;
+}
+.guide,
+.route {
+  fill: none;
+  stroke-width: 1.5;
+}
+.guide {
+  stroke: color-mix(in srgb, var(--primary) 20%, transparent);
+  stroke-dasharray: 2 7;
+}
+.route {
+  stroke: color-mix(in srgb, var(--primary) 40%, transparent);
+}
+.spark {
+  fill: none;
+  stroke: var(--primary);
+  stroke-width: 2;
+}
+.invoice,
+.receipts,
+.folder,
+.calculator,
+.slip {
+  position: absolute;
+}
+.invoice {
+  z-index: 3;
+  top: 20%;
+  left: 3%;
+  width: 24%;
+  transform: rotate(-12deg);
+}
+.receipts {
+  z-index: 1;
+  top: 11%;
+  right: 3%;
+  width: 24%;
+  transform: rotate(12deg);
+}
+.folder {
+  z-index: 2;
+  top: 18%;
+  left: 23%;
+  width: 60%;
+  transform: rotate(-4deg);
+}
+.calculator {
+  z-index: 3;
+  left: 8%;
+  bottom: 9%;
+  width: 18%;
+  transform: rotate(-9deg);
+}
+.paper,
+.paperBack,
+.folderBack,
+.folderFront,
+.slipPaper {
+  stroke: var(--primary);
+  stroke-width: 2;
+}
+.paper {
+  fill: var(--background);
+}
+.paperBack {
+  fill: var(--background-alt);
+}
+.yellow,
+.folderBack,
+.folderFront,
+.slipPaper {
+  fill: var(--accent);
+}
+.folderShadow,
+.navy,
+.calculatorBody {
+  fill: var(--primary);
+}
+.calculatorBody {
+  stroke: var(--primary);
+  stroke-width: 2;
+}
+.key {
+  fill: var(--background);
+}
+.line,
+.fineLine,
+.rule,
+.check,
+.sealCheck {
+  fill: none;
+  stroke: var(--primary);
+  stroke-width: 2;
+}
+.fineLine {
+  stroke: var(--muted-foreground);
+  stroke-width: 1.5;
+}
+.rule {
+  stroke: var(--border);
+  stroke-width: 1;
+}
+.smallLabel,
+.fileSubtitle,
+.folderLabel {
+  fill: var(--primary);
+  font-weight: 500;
+  font-size: 12px;
+  letter-spacing: 0.05em;
+}
+.fileTitle {
+  fill: var(--primary);
+  font-size: 23px;
+  font-weight: 500;
+  letter-spacing: -0.04em;
+}
+.fileSubtitle {
+  fill: var(--muted-foreground);
+  font-size: 9px;
+  letter-spacing: 0.06em;
+}
+.rowLabel {
+  fill: var(--primary);
+  font-size: 19px;
+  font-weight: 400;
+  letter-spacing: -0.025em;
+}
+.inkLine {
+  fill: var(--background-alt);
+}
+.checkCircle {
+  fill: var(--background-alt);
+}
+.check {
+  stroke-width: 2.5;
+}
+.folderLabel {
+  font-size: 13px;
+}
+.sealCheck {
+  stroke: var(--accent);
+  stroke-width: 3;
+}
+.slip {
+  z-index: 4;
+  top: 28%;
+  width: 7%;
+  opacity: 0;
+}
+.slipLeft {
+  left: 17%;
+}
+.slipRight {
+  left: 75%;
+  top: 23%;
+}
+@media (max-width: 1023px) {
+  .figure {
+    max-width: 500px;
+    padding-top: 0;
+  }
+}
+@media (max-width: 767px) {
+  .figure {
+    max-width: 390px;
+    padding-bottom: 24px;
+  }
+}
