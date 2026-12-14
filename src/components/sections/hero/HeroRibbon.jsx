@@ -1,4 +1,5 @@
 "use client";
+import { useCopy } from "@/i18n/copy";
 
 import { useEffect, useRef } from "react";
 import gsap from "gsap";
@@ -34,6 +35,7 @@ const SPEED = 60; // px of text per second
  * Reduced motion and no-JS: the full ribbon with still text.
  */
 export default function HeroRibbon() {
+  const copy = useCopy();
   const root = useRef(null);
   const ready = useLoaderDone();
 
@@ -162,9 +164,9 @@ export default function HeroRibbon() {
         <g data-ribbon-words mask="url(#hero-ribbon-mask)">
           <text className={styles.text} dominantBaseline="central">
             <textPath href="#hero-ribbon-curve" startOffset="0">
-              <tspan data-ribbon-unit>{UNIT}</tspan>
-              <tspan>{UNIT}</tspan>
-              <tspan>{UNIT}</tspan>
+              <tspan data-ribbon-unit>{copy(UNIT)}</tspan>
+              <tspan>{copy(UNIT)}</tspan>
+              <tspan>{copy(UNIT)}</tspan>
             </textPath>
           </text>
         </g>

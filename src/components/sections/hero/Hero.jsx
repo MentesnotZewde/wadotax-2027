@@ -1,3 +1,5 @@
+import { Decor } from "@/components/seasonal/Seasonal";
+import { useCopy } from "@/i18n/copy";
 import { ArrowUpRight } from "lucide-react";
 import HeroAnimator from "./HeroAnimator";
 import HeroRibbon from "./HeroRibbon";
@@ -25,33 +27,38 @@ function ButtonLabel({ children, badge = false }) {
 }
 
 export default function Hero() {
+  const copy = useCopy();
+
   return (
     <HeroAnimator className={styles.hero}>
+      <Decor slot="home.sky" />
       <section aria-labelledby="hero-title" className={styles.intro}>
         <div className={styles.headlineWrap}>
           <h1 id="hero-title" className={styles.heading}>
+            <Decor slot="home.title" />
             <span className={styles.line}>
-              <span data-hero-line>Taxes, but</span>
+              <span data-hero-line>{copy("Taxes, but")}</span>
             </span>
             <span className={styles.line}>
-              <span data-hero-line>make it calm.</span>
+              <span data-hero-line>{copy("make it calm.")}</span>
             </span>
           </h1>
           <div className={styles.tags}>
             <span data-hero-tag className={`${styles.tag} ${styles.tagTax}`}>
-              Personal &amp; business tax
+              {copy("Personal & business tax")}
             </span>
             <span data-hero-tag className={`${styles.tag} ${styles.tagToronto}`}>
-              Toronto based
+              {copy("Toronto based")}
             </span>
             <span data-hero-tag className={`${styles.tag} ${styles.tagAreas}`}>
-              Ontario &amp; Quebec
+              {copy("Ontario & Quebec")}
             </span>
           </div>
         </div>
         <p data-hero-copy className={styles.description}>
-          A real team for your personal, business, and corporate taxes.
-          <br className={styles.desktopBreak} /> We’ll help you make sense of what comes next.
+          {copy("A real team for your personal, business, and corporate taxes.")}
+          <br className={styles.desktopBreak} />{" "}
+          {copy("We’ll help you make sense of what comes next.")}
         </p>
         <div data-hero-actions className={styles.actions}>
           <a
@@ -59,18 +66,18 @@ export default function Hero() {
             target="_blank"
             rel="noopener noreferrer"
             className={styles.booking}
-            aria-label="Book an appointment (opens in a new tab)"
+            aria-label={copy("Book an appointment (opens in a new tab)")}
           >
-            <ButtonLabel badge>Book an appointment</ButtonLabel>
+            <ButtonLabel badge>{copy("Book an appointment")}</ButtonLabel>
           </a>
           <a
             href={WHATSAPP}
             target="_blank"
             rel="noopener noreferrer"
             className={styles.whatsapp}
-            aria-label="WhatsApp us (opens in a new tab)"
+            aria-label={copy("WhatsApp us (opens in a new tab)")}
           >
-            <ButtonLabel>WhatsApp us</ButtonLabel>
+            <ButtonLabel>{copy("WhatsApp us")}</ButtonLabel>
           </a>
         </div>
       </section>

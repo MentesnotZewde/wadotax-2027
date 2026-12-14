@@ -1,4 +1,5 @@
 "use client";
+import { useCopy } from "@/i18n/copy";
 
 import { useRef } from "react";
 import gsap from "gsap";
@@ -21,6 +22,8 @@ const FLY = [
  * on screen in a visible tab; reduced motion and no-JS keep the finished still.
  */
 export default function DriveHeroAnimator({ startKm, endKm, children }) {
+  const copy = useCopy();
+
   const root = useRef(null);
   const ready = useLoaderDone();
 
@@ -301,11 +304,9 @@ export default function DriveHeroAnimator({ startKm, endKm, children }) {
     <figure ref={root} className={styles.figure} data-drive-hero>
       {children}
       <figcaption className="sr-only">
-        Illustration: a driver walks to a parked taxi and gets in. In the parked car, the driver
-        photographs the odometer and sends the photo to WadoTax in a chat, which replies that it is
-        saved to the vehicle record. After a year of driving a second photo is sent, and the record
-        shows the start and end of year readings (sample 48,250 and 72,250 km) and 24,000 km driven
-        that year. Business kilometres come from the trip log.
+        {copy(
+          "Illustration: a driver walks to a parked taxi and gets in. In the parked car, the driver photographs the odometer and sends the photo to WadoTax in a chat, which replies that it is saved to the vehicle record. After a year of driving a second photo is sent, and the record shows the start and end of year readings (sample 48,250 and 72,250 km) and 24,000 km driven that year. Business kilometres come from the trip log.",
+        )}
       </figcaption>
     </figure>
   );

@@ -1,9 +1,13 @@
+import { Decor } from "@/components/seasonal/Seasonal";
+import { useCopy } from "@/i18n/copy";
 import CorporateHeroAnimator from "./CorporateHeroAnimator";
 import { CANADA_REGIONS, TORONTO } from "./canada-map";
 import styles from "./CorporateHero.module.css";
 
 /** Original T2 paperwork over a geographically accurate, locally rendered map. */
 export default function CorporateHero() {
+  const copy = useCopy();
+
   return (
     <CorporateHeroAnimator>
       <svg viewBox="0 0 560 460" className={styles.art} aria-hidden="true" focusable="false">
@@ -62,7 +66,7 @@ export default function CorporateHero() {
             <path d="M0 31H29M4 31V6H25V31M10 6V0H19V6M10 13H12M18 13H20M10 20H12M18 20H20M12 31V26H17V31" />
           </g>
           <text x="106" y="313" className={styles.smallLabel}>
-            CORPORATE RETURN
+            {copy("CORPORATE RETURN")}
           </text>
           <path d="M106 324H229" className={styles.fineInk} />
 
@@ -76,6 +80,7 @@ export default function CorporateHero() {
             <circle cx="223" cy="386" r="23" className={styles.yellow} />
             <path d="M213 386L220 393L233 378" className={styles.ink} data-t2-check />
           </g>
+          <Decor slot="corporate.document" />
         </g>
       </svg>
     </CorporateHeroAnimator>

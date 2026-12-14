@@ -1,4 +1,5 @@
-﻿import BusinessIncomeAnimator from "./BusinessIncomeAnimator";
+import { useCopy } from "@/i18n/copy";
+import BusinessIncomeAnimator from "./BusinessIncomeAnimator";
 import styles from "./BusinessIncome.module.css";
 
 const RECORDS = Array.from({ length: 6 }, (_, i) => ({
@@ -9,6 +10,8 @@ const RECORDS = Array.from({ length: 6 }, (_, i) => ({
 
 /** Original accounting desk: paper, an open book and a pencil doing the work. */
 export default function BusinessIncome() {
+  const copy = useCopy();
+
   return (
     <BusinessIncomeAnimator>
       <svg viewBox="0 0 560 460" className={styles.scene} aria-hidden="true">
@@ -82,7 +85,7 @@ export default function BusinessIncome() {
             className={styles.fineInk}
           />
           <text x="123" y="215" transform="rotate(5 123 215)" className={styles.bookTitle}>
-            Income
+            {copy("Income")}
           </text>
           <path d="M123 227Q180 225 250 242M312 230Q370 215 434 218" className={styles.pageRule} />
           {RECORDS.map((record, i) => (

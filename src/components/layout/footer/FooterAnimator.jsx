@@ -1,4 +1,5 @@
-﻿"use client";
+"use client";
+import { useCopy } from "@/i18n/copy";
 
 import { useRef } from "react";
 import gsap from "gsap";
@@ -10,6 +11,8 @@ import { createFooterPhysics } from "./physics";
 gsap.registerPlugin(useGSAP, ScrollTrigger);
 
 export default function FooterAnimator({ className, children }) {
+  const copy = useCopy();
+
   const root = useRef(null);
   useGSAP(
     () => {
@@ -45,10 +48,10 @@ export default function FooterAnimator({ className, children }) {
           el.setAttribute("data-footer-motion", "");
           const updateLabel = () => {
             label.textContent = engine?.settled
-              ? "Replay animation"
+              ? copy("Replay animation")
               : paused
-                ? "Resume animation"
-                : "Pause animation";
+                ? copy("Resume animation")
+                : copy("Pause animation");
             button.setAttribute("aria-pressed", String(paused));
           };
           const sync = () =>
@@ -127,7 +130,7 @@ export default function FooterAnimator({ className, children }) {
             document.removeEventListener("visibilitychange", sync);
             el.removeAttribute("data-footer-motion");
             button.setAttribute("aria-pressed", "false");
-            label.textContent = "Pause animation";
+            label.textContent = copy("Pause animation");
           };
         },
       );

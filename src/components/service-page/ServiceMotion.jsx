@@ -1,4 +1,5 @@
 "use client";
+import { useCopy } from "@/i18n/copy";
 
 import { useEffect, useRef, useState } from "react";
 import gsap from "gsap";
@@ -17,6 +18,7 @@ gsap.registerPlugin(useGSAP, DrawSVGPlugin);
  * no-JS show the complete final illustration.
  */
 export default function ServiceMotion({ id, title }) {
+  const copy = useCopy();
   const root = useRef(null);
   const svg = useRef(null);
   const tl = useRef(null);
@@ -72,7 +74,13 @@ export default function ServiceMotion({ id, title }) {
         </span>
         <span>{title}</span>
       </div>
-      <svg ref={svg} viewBox="0 0 480 360" className={s.svg} role="img" aria-label={ART_LABELS[id]}>
+      <svg
+        ref={svg}
+        viewBox="0 0 480 360"
+        className={s.svg}
+        role="img"
+        aria-label={copy(ART_LABELS[id])}
+      >
         <Art />
       </svg>
     </figure>

@@ -1,4 +1,5 @@
 "use client";
+import { useCopy } from "@/i18n/copy";
 
 import { useCallback, useEffect, useRef, useState } from "react";
 import GlassFolder from "./GlassFolder";
@@ -17,6 +18,8 @@ const SPEED = 36; // px per second
  * moves: one set of folders that snap as they are scrolled.
  */
 export default function RecordFolders({ folders }) {
+  const copy = useCopy();
+
   const root = useRef(null);
   const track = useRef(null);
   const [width, setWidth] = useState(180);
@@ -119,7 +122,7 @@ export default function RecordFolders({ folders }) {
         data-moving={moving || undefined}
         style={{ gap: GAP, "--gap": `${GAP}px` }}
         role="region"
-        aria-label="How your records are organized"
+        aria-label={copy("How your records are organized")}
         tabIndex={0}
       >
         {sets.map((set) =>
@@ -144,7 +147,7 @@ export default function RecordFolders({ folders }) {
           )),
         )}
       </div>
-      <p className={styles.hint}>Hover over or tap a folder to see the files inside</p>
+      <p className={styles.hint}>{copy("Hover over or tap a folder to see the files inside")}</p>
     </div>
   );
 }

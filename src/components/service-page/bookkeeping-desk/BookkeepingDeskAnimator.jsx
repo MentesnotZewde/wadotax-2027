@@ -1,4 +1,5 @@
 "use client";
+import { useCopy } from "@/i18n/copy";
 
 import { useRef } from "react";
 import gsap from "gsap";
@@ -15,6 +16,8 @@ const ROWS_TIMING = [0.5, 1.7, 2.9, 4.1];
 
 /** Receipt lines are entered, matched to the bank, reconciled and filed away. */
 export default function BookkeepingDeskAnimator({ children }) {
+  const copy = useCopy();
+
   const root = useRef(null);
   const ready = useLoaderDone();
 
@@ -117,10 +120,9 @@ export default function BookkeepingDeskAnimator({ children }) {
     <figure ref={root} className={styles.figure} data-bookkeeping-desk>
       {children}
       <figcaption className="sr-only">
-        Illustration: lines from a receipt are entered in the books as sales, supplies, phone and
-        fuel, each entry is matched to the bank statement and the books are marked reconciled. The
-        receipt is filed in a box of records kept for six years, while the months of the year fill
-        in one by one.
+        {copy(
+          "Illustration: lines from a receipt are entered in the books as sales, supplies, phone and fuel, each entry is matched to the bank statement and the books are marked reconciled. The receipt is filed in a box of records kept for six years, while the months of the year fill in one by one.",
+        )}
       </figcaption>
     </figure>
   );

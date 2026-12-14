@@ -1,4 +1,5 @@
 "use client";
+import { useCopy } from "@/i18n/copy";
 
 import { useRef } from "react";
 import gsap from "gsap";
@@ -11,6 +12,8 @@ gsap.registerPlugin(useGSAP, DrawSVGPlugin);
 
 /** The server-rendered map and completed return are also the static fallback. */
 export default function CorporateHeroAnimator({ children }) {
+  const copy = useCopy();
+
   const root = useRef(null);
   const ready = useLoaderDone();
 
@@ -104,8 +107,9 @@ export default function CorporateHeroAnimator({ children }) {
     <figure ref={root} className={styles.figure} data-corporate-art>
       {children}
       <figcaption className="sr-only">
-        Illustration: a map of Canada with Ontario highlighted and Toronto marked, beside a T2
-        corporate tax return. Supporting documents come together and the return is checked.
+        {copy(
+          "Illustration: a map of Canada with Ontario highlighted and Toronto marked, beside a T2 corporate tax return. Supporting documents come together and the return is checked.",
+        )}
       </figcaption>
     </figure>
   );

@@ -1,3 +1,4 @@
+import { useCopy } from "@/i18n/copy";
 import Image from "next/image";
 import AnimatedConnector from "./AnimatedConnector";
 import EcosystemAnimator from "./EcosystemAnimator";
@@ -44,7 +45,9 @@ function Wires({ layout }) {
  * below. Everything is server-rendered; the client animator adds motion.
  */
 export default function WadoTaxEcosystem() {
-  const { title, description } = ECOSYSTEM_HEADING;
+  const copy = useCopy();
+
+  const { title, description } = copy(ECOSYSTEM_HEADING);
   return (
     <section id="ecosystem" aria-labelledby="ecosystem-title" className={styles.section}>
       <div className={styles.wrapper}>
@@ -60,7 +63,7 @@ export default function WadoTaxEcosystem() {
             <Wires layout="d" />
             <Wires layout="m" />
 
-            {GROUPS.map((group) => (
+            {copy(GROUPS).map((group) => (
               <div key={group.id} className={styles.group} style={place((l) => l.groups[group.id])}>
                 <h3 className={styles.groupLabel}>{group.label}</h3>
                 <ul className={styles.tiles}>
@@ -71,14 +74,14 @@ export default function WadoTaxEcosystem() {
               </div>
             ))}
 
-            {LINK_CHIPS.map((chip) => (
+            {copy(LINK_CHIPS).map((chip) => (
               <span
                 key={chip.id}
                 className={styles.linkChip}
                 style={{ "--x": chip.x, "--y": chip.y }}
                 aria-hidden="true"
               >
-                {chip.label}
+                {copy(chip.label)}
               </span>
             ))}
 
@@ -91,7 +94,7 @@ export default function WadoTaxEcosystem() {
                 height={620}
                 className={styles.hubLogo}
               />
-              <span className={styles.hubText}>Your tax team</span>
+              <span className={styles.hubText}>{copy("Your tax team")}</span>
             </div>
 
             <h3 className={styles.blockLabel} style={place((l) => l.labels.services)}>
@@ -99,7 +102,7 @@ export default function WadoTaxEcosystem() {
             </h3>
             <span className={styles.bar} style={place((l) => l.bar)} aria-hidden="true" />
             <ul className={styles.list}>
-              {SERVICES.map((s) => (
+              {copy(SERVICES).map((s) => (
                 <ServiceNode key={s.id} service={s} />
               ))}
             </ul>
@@ -108,19 +111,19 @@ export default function WadoTaxEcosystem() {
               className={`${styles.blockLabel} ${styles.workflowLabel}`}
               style={place((l) => l.labels.workflow)}
             >
-              How filing works
+              {copy("How filing works")}
             </h3>
             <ol className={styles.list}>
-              {STEPS.map((s) => (
+              {copy(STEPS).map((s) => (
                 <WorkflowNode key={s.id} step={s} />
               ))}
             </ol>
 
             <h3 className={styles.blockLabel} style={place((l) => l.labels.outcomes)}>
-              What you receive
+              {copy("What you receive")}
             </h3>
             <ul className={styles.list}>
-              {OUTCOMES.map((o) => {
+              {copy(OUTCOMES).map((o) => {
                 const Icon = ICONS[o.icon];
                 return (
                   <li

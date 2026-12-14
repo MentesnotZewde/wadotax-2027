@@ -1,4 +1,5 @@
 "use client";
+import { useCopy } from "@/i18n/copy";
 
 import { useRef } from "react";
 import gsap from "gsap";
@@ -22,6 +23,8 @@ const FILED_AT = 420;
 
 /** Records go into the T2, the year-end clock runs, and the return is filed in time. */
 export default function CorporateDeskAnimator({ children }) {
+  const copy = useCopy();
+
   const root = useRef(null);
   const ready = useLoaderDone();
 
@@ -145,9 +148,9 @@ export default function CorporateDeskAnimator({ children }) {
     <figure ref={root} className={styles.figure} data-corporate-desk>
       {children}
       <figcaption className="sr-only">
-        Illustration: financial statements, schedules and shareholder details go into a T2
-        corporation return one by one, while a timeline runs from the year end past the balance due
-        date. The return is stamped filed before the six-month T2 due date.
+        {copy(
+          "Illustration: financial statements, schedules and shareholder details go into a T2 corporation return one by one, while a timeline runs from the year end past the balance due date. The return is stamped filed before the six-month T2 due date.",
+        )}
       </figcaption>
     </figure>
   );

@@ -1,3 +1,5 @@
+import { useCopy } from "@/i18n/copy";
+import { Decor } from "@/components/seasonal/Seasonal";
 import { BOOKING } from "@/components/sections/hero/content";
 import styles from "./SiteHeader.module.css";
 
@@ -6,7 +8,9 @@ import styles from "./SiteHeader.module.css";
  * through and "Grab" pops in above it. The swap word is decorative, so the
  * accessible name stays "Book an Appointment".
  */
-export default function NavCta({ className = "" }) {
+export default function NavCta({ className = "", visible = true }) {
+  const copy = useCopy();
+
   return (
     <a
       href={BOOKING}
@@ -15,7 +19,7 @@ export default function NavCta({ className = "" }) {
       className={`${styles.cta} ${className}`}
     >
       <span className={styles.swap}>
-        <span className={styles.swapWord}>Book</span>
+        <span className={styles.swapWord}>{copy("Book")}</span>
         <svg
           aria-hidden="true"
           focusable="false"
@@ -33,11 +37,12 @@ export default function NavCta({ className = "" }) {
           />
         </svg>
         <span aria-hidden="true" className={styles.swapAlt}>
-          Grab
+          {copy("Grab")}
         </span>
       </span>{" "}
-      an Appointment
-      <span className="sr-only"> (opens in a new tab)</span>
+      {copy("an Appointment")}
+      <span className="sr-only"> {copy("(opens in a new tab)")}</span>
+      {visible && <Decor slot="nav.booking" />}
     </a>
   );
 }

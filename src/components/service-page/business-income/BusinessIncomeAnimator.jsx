@@ -1,4 +1,5 @@
-﻿"use client";
+"use client";
+import { useCopy } from "@/i18n/copy";
 
 import { useRef } from "react";
 import gsap from "gsap";
@@ -12,6 +13,8 @@ gsap.registerPlugin(useGSAP, DrawSVGPlugin, MotionPathPlugin);
 
 /** Records arrive, the pencil writes, and the open book settles between loops. */
 export default function BusinessIncomeAnimator({ children }) {
+  const copy = useCopy();
+
   const root = useRef(null);
   const ready = useLoaderDone();
 
@@ -115,8 +118,9 @@ export default function BusinessIncomeAnimator({ children }) {
     <figure ref={root} className={styles.figure} data-business-income>
       {children}
       <figcaption className="sr-only">
-        Illustration: income documents arrive on an open accounting book while a pencil writes the
-        overview, beside a calculator and a cup of coffee. Six entries are recorded and checked.
+        {copy(
+          "Illustration: income documents arrive on an open accounting book while a pencil writes the overview, beside a calculator and a cup of coffee. Six entries are recorded and checked.",
+        )}
       </figcaption>
     </figure>
   );

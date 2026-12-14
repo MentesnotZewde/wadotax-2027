@@ -377,3 +377,7 @@
     transform: none;
   }
 }
+
+.art:has(> :global([data-seasonal])) {
+  position: relative;
+}

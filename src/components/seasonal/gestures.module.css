@@ -1,0 +1,108 @@
+.defs {
+  position: absolute;
+}
+.layers,
+.layers::before,
+.layers span,
+.blink::before,
+.blink::after {
+  position: absolute;
+  inset: 0;
+  display: block;
+  background-size: 100% 100%;
+  background-repeat: no-repeat;
+}
+:global([data-seasonal]) img:has(~ .layers) {
+  visibility: hidden;
+}
+.layers::before,
+.layers .santaWave,
+.layers .snowmanWave,
+.layers .scarf,
+.blink::before,
+.blink::after {
+  content: "";
+  background-image: var(--source);
+  clip-path: var(--part);
+}
+.layers::before {
+  clip-path: var(--still);
+}
+
+.blink::before {
+  background-position: 0 5cqh;
+}
+.layers {
+  container-type: size;
+}
+.blink::after {
+  transform-origin: inherit;
+  animation: blink calc(5s / var(--speed)) ease-in-out 1 both;
+}
+.santaWave {
+  animation: mitten calc(2.6s / var(--speed)) ease-in-out 1 both;
+}
+.snowmanWave {
+  animation: wave calc(3.4s / var(--speed)) ease-in-out 1 both;
+}
+.scarf {
+  animation: breeze calc(4.8s / var(--speed)) ease-in-out 1 both;
+}
+@keyframes mitten {
+  0%,
+  31%,
+  68%,
+  100% {
+    transform: none;
+  }
+  43%,
+  58% {
+    transform: rotate(6deg);
+  }
+  51% {
+    transform: rotate(1deg);
+  }
+}
+@keyframes wave {
+  0%,
+  15%,
+  59%,
+  100% {
+    transform: none;
+  }
+  27%,
+  49% {
+    transform: rotate(11deg);
+  }
+  38% {
+    transform: rotate(-2deg);
+  }
+}
+@keyframes breeze {
+  0%,
+  42%,
+  100% {
+    transform: none;
+  }
+  22%,
+  79% {
+    transform: rotate(-6deg);
+  }
+  65% {
+    transform: rotate(2deg);
+  }
+}
+@keyframes blink {
+  0%,
+  31%,
+  37%,
+  82%,
+  88%,
+  100% {
+    transform: none;
+  }
+  34%,
+  85% {
+    transform: scaleY(0.25);
+  }
+}

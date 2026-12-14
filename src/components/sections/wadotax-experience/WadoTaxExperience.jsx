@@ -1,3 +1,4 @@
+import { useCopy } from "@/i18n/copy";
 import { WHATSAPP } from "@/components/sections/hero/content";
 import ExperienceStory from "./ExperienceStory";
 import { EXPERIENCE_CTA, EXPERIENCE_HEADING, EXPERIENCE_NOTE } from "./content";
@@ -9,7 +10,9 @@ import styles from "./WadoTaxExperience.module.css";
  * server-rendered; the stage and controls are one small client component.
  */
 export default function WadoTaxExperience() {
-  const { eyebrow, title, description } = EXPERIENCE_HEADING;
+  const copy = useCopy();
+
+  const { eyebrow, title, description } = copy(EXPERIENCE_HEADING);
   return (
     <section id="experience" aria-labelledby="experience-title" className={styles.section}>
       <div className={styles.wrapper}>
@@ -27,9 +30,9 @@ export default function WadoTaxExperience() {
           <p className={styles.description}>{description}</p>
         </header>
 
-        <ExperienceStory ctaHref={WHATSAPP} ctaLabel={EXPERIENCE_CTA} />
+        <ExperienceStory ctaHref={WHATSAPP} ctaLabel={copy(EXPERIENCE_CTA)} />
 
-        <p className={styles.note}>{EXPERIENCE_NOTE}</p>
+        <p className={styles.note}>{copy(EXPERIENCE_NOTE)}</p>
       </div>
     </section>
   );

@@ -1,3 +1,4 @@
+import { Decor } from "@/components/seasonal/Seasonal";
 import styles from "./Crowd.module.css";
 
 /**
@@ -189,6 +190,7 @@ export default function TorontoScene() {
         <Tower x={770} w={58} top={250} cols={4} stripes />
         <Tower x={836} w={70} top={120} cols={5} fill={styles.backNavy} />
         <Tower x={914} w={80} top={70} cols={6} stripes />
+        <Decor slot="personal.roof" />
         <Tower x={1002} w={56} top={150} cols={4} stripes />
         <Tower x={1066} w={64} top={190} cols={4} fill={styles.backGold} stripes />
         <Tower x={1310} w={52} top={170} cols={4} stripes />

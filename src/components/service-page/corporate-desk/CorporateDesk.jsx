@@ -1,3 +1,4 @@
+import { useCopy } from "@/i18n/copy";
 import CorporateDeskAnimator from "./CorporateDeskAnimator";
 import styles from "./CorporateDesk.module.css";
 
@@ -20,6 +21,8 @@ const ROW_Y = [214, 262, 310];
 
 /** Original corporate desk: records go into the T2 and it is filed before the due date. */
 export default function CorporateDesk() {
+  const copy = useCopy();
+
   return (
     <CorporateDeskAnimator>
       <svg viewBox="0 0 560 460" className={styles.scene} aria-hidden="true">
@@ -49,19 +52,19 @@ export default function CorporateDesk() {
             />
           ))}
           <text x={YEAR_END} y="92" className={styles.label} textAnchor="middle">
-            Year end
+            {copy("Year end")}
           </text>
           <text x={at(2.5)} y="92" className={styles.label} textAnchor="middle">
-            Balance due
+            {copy("Balance due")}
           </text>
           <text x={at(2.5)} y="110" className={styles.sub} textAnchor="middle">
-            2–3 months
+            {copy("2–3 months")}
           </text>
           <text x={at(6)} y="92" className={styles.label} textAnchor="middle">
-            T2 due
+            {copy("T2 due")}
           </text>
           <text x={at(6)} y="110" className={styles.sub} textAnchor="middle">
-            6 months
+            {copy("6 months")}
           </text>
           <g transform={`translate(${FILED_AT} 58)`} data-corp-dot>
             <circle r="9" className={styles.dot} />
@@ -82,7 +85,7 @@ export default function CorporateDesk() {
               T2
             </text>
             <text x="240" y="168" className={styles.small}>
-              Corporation return
+              {copy("Corporation return")}
             </text>
             {ROWS.map((label, i) => (
               <g key={label}>
@@ -93,7 +96,7 @@ export default function CorporateDesk() {
                   data-corp-check={i}
                 />
                 <text x="236" y={ROW_Y[i] + 15} className={styles.rowLabel}>
-                  {label}
+                  {copy(label)}
                 </text>
                 <path d={`M236 ${ROW_Y[i] + 30}H352`} className={styles.pageRule} />
               </g>
@@ -169,7 +172,7 @@ export default function CorporateDesk() {
           <circle r="31" className={styles.stampRing} />
           <path d="M-12-6L-3 3L13-13" className={styles.stampCheck} />
           <text y="20" className={styles.stampText} textAnchor="middle">
-            FILED
+            {copy("FILED")}
           </text>
         </g>
 

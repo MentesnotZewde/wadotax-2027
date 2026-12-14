@@ -1,3 +1,4 @@
+import { useCopy } from "@/i18n/copy";
 import { Card, Lines, Orbit } from "./parts";
 import SceneSvg from "./SceneSvg";
 import s from "./Scenes.module.css";
@@ -35,16 +36,20 @@ function Mini({ x, y, title, dark }) {
  * draws and a notification says the return is ready for review and approval.
  */
 export default function ReadyScene({ compact }) {
+  const copy = useCopy();
+
   return (
     <SceneSvg
       compact={compact}
-      label="Illustration: documents are gathered into a locked package marked your return is ready, with a notification asking you to review and approve it before filing"
+      label={copy(
+        "Illustration: documents are gathered into a locked package marked your return is ready, with a notification asking you to review and approve it before filing",
+      )}
     >
       <Orbit cx={320} cy={210} />
       <Mini x={60} y={54} title="T4" />
-      <Mini x={508} y={70} title="Invoice" />
+      <Mini x={508} y={70} title={copy("Invoice")} />
       <Mini x={96} y={236} title="48,250" dark />
-      <Mini x={480} y={226} title="Receipt" />
+      <Mini x={480} y={226} title={copy("Receipt")} />
 
       <g data-depth="1">
         <g data-wtx="package">
@@ -64,16 +69,16 @@ export default function ReadyScene({ compact }) {
           <rect x={318.5} y={138} width={3} height={10} rx={1.5} className={s.navy} />
           <g data-wtx="copy">
             <text x={320} y={222} fontSize="20" textAnchor="middle" className={s.tb}>
-              Your return is ready
+              {copy("Your return is ready")}
             </text>
             <text x={320} y={244} fontSize="13" textAnchor="middle" className={s.tm}>
-              Prepared for your review
+              {copy("Prepared for your review")}
             </text>
           </g>
           <g data-wtx="button">
             <rect x={228} y={264} width={184} height={38} rx={19} className={s.navy} />
             <text x={320} y={288} fontSize="13" textAnchor="middle" className={s.tw}>
-              Review and approve
+              {copy("Review and approve")}
             </text>
           </g>
         </g>
@@ -87,13 +92,13 @@ export default function ReadyScene({ compact }) {
             WadoTax
           </text>
           <text x={486} y={368} fontSize="11" textAnchor="end" className={s.tm}>
-            now
+            {copy("now")}
           </text>
           <text x={212} y={389} fontSize="13" className={s.t}>
-            Your tax return is ready for review.
+            {copy("Your tax return is ready for review.")}
           </text>
           <text x={212} y={407} fontSize="11" className={s.tm}>
-            Please review and approve it before filing.
+            {copy("Please review and approve it before filing.")}
           </text>
         </g>
       </g>

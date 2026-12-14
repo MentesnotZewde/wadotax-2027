@@ -1,8 +1,11 @@
+import { useCopy } from "@/i18n/copy";
 import { place } from "./data";
 import styles from "./WadoTaxEcosystem.module.css";
 
 /** One numbered step of the filing workflow. */
 export default function WorkflowNode({ step }) {
+  const copy = useCopy();
+
   return (
     <li
       className={styles.step}
@@ -13,7 +16,7 @@ export default function WorkflowNode({ step }) {
       <span className={styles.stepNum} aria-hidden="true">
         {step.n}
       </span>
-      <span className={styles.nodeText}>{step.label}</span>
+      <span className={styles.nodeText}>{copy(step.label)}</span>
     </li>
   );
 }

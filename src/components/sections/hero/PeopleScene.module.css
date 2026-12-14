@@ -107,6 +107,40 @@
 .stage[data-people-paused] .playIcon {
   display: block;
 }
+
+/* Keep the floating symbols in clear sky when the pines and snowman are
+   present. Their nested GSAP reveal and orbit transforms remain untouched. */
+.stage:has(.peopleAnchor > :global([data-seasonal])) {
+  .symbol {
+    width: clamp(30px, 3.15vw, 48px);
+    height: auto;
+    aspect-ratio: 1;
+  }
+  .note {
+    left: 14%;
+    top: 9%;
+  }
+  .purse {
+    left: 16%;
+    top: 41%;
+  }
+  .receipt {
+    left: 24%;
+    top: 3%;
+  }
+  .growth {
+    right: 28%;
+    top: 2%;
+  }
+  .calculator {
+    right: max(20%, calc(50% - 432px));
+    top: 21%;
+  }
+  .coins {
+    right: 11%;
+    top: 5%;
+  }
+}
 @media (max-width: 1023px) {
   .symbol {
     width: 42px;
@@ -155,6 +189,35 @@
   .pause {
     top: 6px;
     right: 12px;
+  }
+  .stage:has(.peopleAnchor > :global([data-seasonal])) {
+    .symbol {
+      width: clamp(23px, 5.7vw, 26px);
+    }
+    .note {
+      left: 5%;
+      top: 3%;
+    }
+    .purse {
+      left: 15%;
+      top: clamp(4%, 27% - 10vw, 19%);
+    }
+    .receipt {
+      left: 33%;
+      top: 3%;
+    }
+    .growth {
+      right: 42%;
+      top: clamp(3%, 24% - 10vw, 17%);
+    }
+    .calculator {
+      right: 31%;
+      top: 3%;
+    }
+    .coins {
+      right: 16%;
+      top: clamp(3%, 30% - 12vw, 20%);
+    }
   }
 }
 @media (prefers-reduced-motion: reduce) {

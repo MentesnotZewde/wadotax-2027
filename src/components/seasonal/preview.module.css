@@ -1,0 +1,96 @@
+.panel {
+  position: fixed;
+  bottom: max(16px, env(safe-area-inset-bottom));
+  right: 16px;
+  z-index: 2100;
+  display: grid;
+  gap: 10px;
+  justify-items: end;
+  color: var(--primary);
+  font-size: 13px;
+  text-align: left;
+}
+.box,
+.toggle {
+  background: var(--background);
+  border: 2px solid var(--primary);
+  border-radius: 14px;
+  box-shadow: 4px 4px var(--primary);
+}
+.box {
+  width: min(302px, calc(100vw - 36px));
+  padding: 17px;
+  max-height: calc(100dvh - 104px);
+  overflow: auto;
+  overscroll-behavior: contain;
+}
+.panel button,
+.panel input,
+.panel summary,
+.panel select {
+  cursor: pointer;
+}
+.toggle,
+.replay {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
+  background: var(--accent);
+}
+.toggle {
+  width: 44px;
+  border-radius: 50%;
+}
+.box h2 {
+  font-size: 18px;
+  letter-spacing: -0.04em;
+  margin: 0 0 10px;
+}
+.box label {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+  align-items: center;
+  padding-block: 6px;
+}
+.box select,
+.replay {
+  width: 100%;
+  padding: 8px;
+  border: 1px solid var(--primary);
+  border-radius: 8px;
+}
+.box select {
+  text-transform: capitalize;
+}
+.box input {
+  accent-color: var(--primary);
+  width: 17px;
+  height: 17px;
+}
+.box input[type="range"] {
+  width: 100%;
+}
+.box summary {
+  padding: 10px 0;
+  border-top: 1px solid var(--border);
+  font-weight: 500;
+}
+.box details {
+  margin-top: 6px;
+}
+.replay {
+  margin: 14px 0 8px;
+  gap: 8px;
+  font-weight: 500;
+}
+.box small,
+.reduced {
+  color: var(--muted-foreground);
+}
+@media (prefers-reduced-motion: no-preference) {
+  .reduced {
+    display: none;
+  }
+}

@@ -1,4 +1,5 @@
 "use client";
+import { useCopy } from "@/i18n/copy";
 
 import { useEffect, useRef, useState } from "react";
 import Image from "next/image";
@@ -45,8 +46,10 @@ export default function GlassFolder({
   width = 180,
   delay = 0,
   entrance = true,
-  copy = false,
+  copy: isCopy = false,
 }) {
+  const copy = useCopy();
+
   const root = useRef(null);
   const hit = useRef(null);
   const [open, setOpen] = useState(false);
@@ -150,7 +153,7 @@ export default function GlassFolder({
           </div>
 
           {/* The files: behind the front, read out as a list. */}
-          <ul className={styles.files} aria-label={`${label}: what this folder holds`}>
+          <ul className={styles.files} aria-label={`${label}: ${copy("what this folder holds")}`}>
             {files.map((file, v) => (
               <li
                 key={file.name}
@@ -190,11 +193,11 @@ export default function GlassFolder({
               </svg>
               <button
                 ref={hit}
-                tabIndex={copy ? -1 : undefined}
+                tabIndex={isCopy ? -1 : undefined}
                 type="button"
                 className={styles.hit}
                 aria-expanded={open}
-                aria-label={`${open ? "Close" : "Open"} the ${label} folder`}
+                aria-label={`${open ? copy("Close the folder") : copy("Open the folder")} ${label}`}
                 onClick={() => setOpen((o) => !o)}
               />
               <Image

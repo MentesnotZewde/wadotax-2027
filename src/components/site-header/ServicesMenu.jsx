@@ -1,4 +1,5 @@
 "use client";
+import { useCopy } from "@/i18n/copy";
 
 import { useEffect, useId, useRef, useState } from "react";
 import { ChevronDown } from "lucide-react";
@@ -13,6 +14,8 @@ import styles from "./SiteHeader.module.css";
  * or the links lifting into the scroll dock.
  */
 export default function ServicesMenu({ item }) {
+  const copy = useCopy();
+
   const [open, setOpen] = useState(false);
   const rootRef = useRef(null);
   const hovering = useRef(false);
@@ -85,10 +88,10 @@ export default function ServicesMenu({ item }) {
         <ul>
           <li>
             <a href={item.href} className={styles.panelAll} onClick={() => setOpen(false)}>
-              All services
+              {copy("All services")}
             </a>
           </li>
-          {DROPDOWN_LINKS.map((link) => (
+          {copy(DROPDOWN_LINKS).map((link) => (
             <li key={link.href}>
               <a href={link.href} className={styles.panelLink} onClick={() => setOpen(false)}>
                 {link.label}

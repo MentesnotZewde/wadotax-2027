@@ -1,4 +1,6 @@
 "use client";
+import { useCopy } from "@/i18n/copy";
+import LanguageSwitch from "./LanguageSwitch";
 
 import { useEffect, useRef, useState } from "react";
 import { usePathname } from "next/navigation";
@@ -12,6 +14,8 @@ const FOCUSABLE = 'a[href], button:not([disabled]), [tabindex]:not([tabindex="-1
 
 /** Menu toggle and full-screen menu for screens narrower than 992px. */
 export default function MobileMenu() {
+  const copy = useCopy();
+
   const toggleRef = useRef(null);
   const menuRef = useRef(null);
   const wasOpen = useRef(false);
@@ -122,7 +126,7 @@ export default function MobileMenu() {
         type="button"
         aria-expanded={open}
         aria-controls="site-menu"
-        aria-label={open ? "Close menu" : "Open menu"}
+        aria-label={open ? copy("Close menu") : copy("Open menu")}
         className={styles.toggle}
         onClick={() => (open ? setOpen(false) : openMenu())}
       >
@@ -142,9 +146,9 @@ export default function MobileMenu() {
         onClick={onMenuClick}
       >
         <div className={styles.menuInner}>
-          <nav aria-label="Mobile navigation">
+          <nav aria-label={copy("Mobile navigation")}>
             <ul className={styles.menuList}>
-              {NAV_ITEMS.map((item, i) => (
+              {copy(NAV_ITEMS).map((item, i) => (
                 <li key={item.href} style={{ "--d": `${110 + i * 60}ms` }}>
                   <NavLink item={item} variant="menu" />
                 </li>
@@ -153,19 +157,20 @@ export default function MobileMenu() {
           </nav>
 
           <div className={styles.menuExtra} style={{ "--d": "350ms" }}>
+            <LanguageSwitch />
             <hr className={styles.menuRule} />
-            <p className={styles.menuHeading}>Our Services</p>
+            <p className={styles.menuHeading}>{copy("Our Services")}</p>
             <ul className={styles.tags}>
-              {SERVICE_LINKS.map((item) => (
+              {copy(SERVICE_LINKS).map((item) => (
                 <li key={item.href}>
                   <NavLink item={item} variant="tag" />
                 </li>
               ))}
             </ul>
-            <NavCta className={styles.menuCta} />
+            <NavCta className={styles.menuCta} visible={open} />
             <p className={styles.menuContact}>
-              <a href={CONTACT.phoneHref}>{CONTACT.phone}</a>
-              <a href={`mailto:${CONTACT.email}`}>{CONTACT.email}</a>
+              <a href={copy(CONTACT).phoneHref}>{copy(CONTACT).phone}</a>
+              <a href={`mailto:${copy(CONTACT).email}`}>{copy(CONTACT).email}</a>
             </p>
             <ul className={styles.socials}>
               {SOCIALS.map((social) => (
@@ -174,7 +179,7 @@ export default function MobileMenu() {
                     href={social.href}
                     target="_blank"
                     rel="noopener noreferrer"
-                    aria-label={`${social.label} (opens in a new tab)`}
+                    aria-label={`${social.label} ${copy("(opens in a new tab)")}`}
                   >
                     <svg viewBox={social.viewBox} aria-hidden="true" focusable="false">
                       <path d={social.path} fill="currentColor" />

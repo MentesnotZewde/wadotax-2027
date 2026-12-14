@@ -1,0 +1,437 @@
+.layer {
+  pointer-events: none;
+  user-select: none;
+  line-height: 0;
+}
+span.layer {
+  display: block;
+  position: absolute;
+  z-index: 2;
+  width: var(--size, 56px);
+  aspect-ratio: var(--ratio);
+}
+.art {
+  display: block;
+  transform-origin: 55% 74%;
+}
+span.art {
+  position: absolute;
+  inset: 0;
+}
+.layer .art > img {
+  display: block;
+  width: 100%;
+  max-width: none;
+  height: 100%;
+  border: none;
+  object-fit: contain;
+  aspect-ratio: auto;
+}
+.edge {
+  position: relative;
+  height: 0;
+  flex: none;
+  pointer-events: none;
+}
+.layer[data-seasonal="footer.ground"] {
+  --size: 100%;
+  --depth: clamp(36px, 5.4vw, 76px);
+  height: var(--depth);
+  bottom: calc(var(--depth) * -0.54);
+}
+.layer[data-seasonal="footer.city"] {
+  --size: clamp(192px, 23vw, 338px);
+  left: max(5%, calc(50% - 680px));
+  bottom: -4px;
+  z-index: 1;
+}
+.layer[data-seasonal="footer.edge"] {
+  --size: clamp(29px, 3.55vw, 51px);
+  right: max(5%, calc(50% - 676px));
+  bottom: -2px;
+  z-index: 1;
+}
+
+/* The logo tile starts at (110, 24) in the loader's 656 by 700 viewBox. */
+.layer[data-seasonal="intro.logo"] {
+  --size: 40%;
+  top: -14.3%;
+  left: 2.5%;
+  transform: rotate(6deg);
+}
+@media (max-height: 370px) {
+  .layer[data-seasonal="intro.logo"] {
+    --size: 23%;
+    top: -7.5%;
+    left: 9%;
+  }
+}
+
+/* The headline clip belongs to the entrance animation. Measure from the centre
+   of the heading instead, in units of the same Lexend display size. */
+.layer[data-seasonal="home.title"] {
+  --size: 1.06em;
+  top: -0.278em;
+  left: calc(50% - 3.02em);
+  transform: rotate(11deg);
+}
+.layer[data-seasonal="home.title"]:lang(fr) {
+  left: calc(50% - 3.38em);
+}
+.layer[data-seasonal="home.title"]:not([data-art="hat"]) {
+  --size: 0.64em;
+  margin-top: -0.02em;
+  margin-left: -0.03em;
+  transform: rotate(-13deg);
+}
+.layer[data-seasonal="about.wordmark"] {
+  --size: clamp(46px, 7vw, 104px);
+  top: 48px;
+  left: max(5%, calc(50% - 700px));
+  transform: translate(-31%, -39%) rotate(12deg);
+}
+.layer[data-seasonal="about.frame"] {
+  --size: clamp(42px, 4.2vw, 60px);
+  top: 0;
+  left: 66%;
+  transform: translate(-40%, -49%) rotate(14deg);
+}
+.layer[data-seasonal="about.frame"]:not([data-art="holly"]) {
+  --size: 40px;
+}
+.layer[data-seasonal="home.service"] {
+  --size: clamp(99px, 9.2vw, 137px);
+  top: 1.15%;
+  right: 10%;
+  transform: translateY(-88.9%) rotate(-1deg);
+  transform-origin: 50% 89%;
+}
+.layer[data-seasonal="service.booking"],
+.layer[data-seasonal="service.checklist"] {
+  top: 0;
+  right: 7%;
+  /* The beard stops at 89% of the supplied image. Only the mittens dip below. */
+  transform: translateY(-89%);
+}
+.layer[data-seasonal="service.booking"] {
+  --size: clamp(132px, 12vw, 178px);
+}
+.layer[data-seasonal="service.checklist"] {
+  --size: clamp(96px, 8.5vw, 115px);
+  right: 9%;
+}
+:global([data-service="personal-tax-returns"]) .layer[data-seasonal="service.booking"] {
+  --size: 109px;
+}
+
+/* Booking Santa stands just right of the header button, his boots level with
+   its offset shadow. The figure fills 92% of the square source, boots at 95%. */
+.layer[data-seasonal="nav.booking"] {
+  /* The bar is 1200px wide at most; Santa uses the margin to its right. */
+  --size: clamp(56px, calc(50vw - 580px), 80px);
+  left: calc(100% - 4px);
+  bottom: -9px;
+  z-index: 1;
+}
+/* Narrow desktops have no margin beside the button. The menu Santa (below
+   992px) is unaffected, and a hidden layer never requests its image. */
+@media (min-width: 992px) and (max-width: 1271px) {
+  .layer[data-seasonal="nav.booking"] {
+    display: none;
+  }
+}
+/* The route snowman stands on the start of the How We Work line. */
+.layer[data-seasonal="home.start"] {
+  --size: clamp(92px, 8.4cqw, 136px);
+  left: var(--route-start-x);
+  top: var(--route-start-y);
+  transform: translate(-97%, -93%);
+}
+
+/* Use the existing illustration's baseline at every size. Negative layers are
+   contained by the translated people anchor, behind its untouched parallax. */
+.layer[data-seasonal="home.west"],
+.layer[data-seasonal="home.east"] {
+  z-index: -3;
+  bottom: min(4.6vw, 73px);
+}
+.layer[data-seasonal="home.west"] {
+  --size: min(13.1vw, 206px);
+  left: calc(50% - 49.3vw);
+}
+.layer[data-seasonal="home.east"] {
+  --size: min(9.7vw, 154px);
+  right: calc(50% - 51.3vw);
+}
+.layer[data-seasonal="home.ground"] {
+  --size: 100vw;
+  z-index: -2;
+  left: calc(50% - 50vw);
+  height: min(18.06vw, 289px);
+  bottom: max(-8.2vw, -131px);
+}
+.layer:is([data-seasonal="home.ground"], [data-seasonal="footer.ground"]) .art > img {
+  object-fit: fill;
+}
+.layer[data-seasonal="home.friend"] {
+  --size: min(15.3vw, 246px);
+  left: calc(100% - min(2.9vw, 41px));
+  bottom: -1.1%;
+  z-index: -1;
+}
+.layer[data-seasonal="home.people"] {
+  --size: clamp(62px, calc(50vw - 580px), 114px);
+  left: calc(100% + 5px);
+  bottom: 3%;
+}
+.layer:is([data-seasonal="home.people"], [data-seasonal="home.friend"]):has(img)::before {
+  content: "";
+  position: absolute;
+  left: 6%;
+  right: 6%;
+  bottom: -2%;
+  height: 8%;
+  border-radius: 50%;
+  background: radial-gradient(
+    ellipse,
+    color-mix(in srgb, var(--primary) 23%, transparent),
+    transparent 70%
+  );
+}
+.layer[data-seasonal="contact.map"] {
+  --size: clamp(44px, 5.2vw, 74px);
+  top: 0;
+  right: 0;
+  transform: translate(25%, -32%) rotate(24deg);
+}
+.layer[data-seasonal="business.folder"] {
+  --size: 27%;
+  left: 77%;
+  top: 63.9%;
+  transform: scaleX(-1) rotate(10deg);
+}
+.layer[data-seasonal="business.folder"]:not([data-art="hat"]) {
+  --size: 19%;
+  left: 84%;
+  top: 65%;
+  transform: rotate(-12deg);
+}
+.layer[data-seasonal="bookkeeping.binder"] {
+  --size: 43px;
+  right: -19px;
+  top: 0;
+  transform-origin: 50% 0;
+  transform: translateZ(14px) rotate(-14deg);
+}
+.layer[data-seasonal="bookkeeping.binder"]:not([data-art="bauble"]) {
+  --size: 32px;
+  top: -14px;
+  right: -14px;
+  transform: translateZ(14px);
+}
+
+/* Keep precipitation within the artwork's sky, away from copy and controls. */
+span.sky {
+  z-index: 0;
+  overflow: clip;
+  inset: 0;
+  width: auto;
+  container-type: size;
+  mask-image: linear-gradient(transparent, black 9%, black 91%, transparent);
+}
+.sky i {
+  position: absolute;
+  top: -18px;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: white;
+  box-shadow:
+    0 1px 4px #294b892c,
+    0 0 2px #45649620;
+  animation: drift linear infinite;
+}
+.sky i:nth-child(5n) {
+  background: #cedbf1;
+}
+.sky i:has(svg) {
+  background: transparent;
+  box-shadow: none;
+  color: #a5b9db;
+  filter: drop-shadow(0 1px 1px white);
+}
+.sky[data-seasonal="home.sky"] {
+  background: linear-gradient(90deg, #d8e4f887, transparent 32% 68%, #d8e4f887);
+  bottom: 10%;
+}
+.sky[data-seasonal="footer.sky"] {
+  opacity: 0.78;
+  mask-image: linear-gradient(transparent, black 8%, #0005 15%, #0004 77%, transparent 92%);
+}
+.sky[data-seasonal="service.sky"] {
+  border-radius: inherit;
+  opacity: 0.85;
+  mask-image: linear-gradient(90deg, transparent 53%, #0002 74%, black 96%);
+}
+.sky:is([data-seasonal="footer.sky"], [data-seasonal="service.sky"]) i:has(svg) {
+  color: white;
+  filter: none;
+}
+.sky[data-seasonal="personal.sky"] {
+  bottom: 31%;
+}
+.sky[data-seasonal="cra.sky"] {
+  mask-image: linear-gradient(
+    90deg,
+    transparent,
+    black 12%,
+    transparent 28%,
+    transparent 73%,
+    black 90%,
+    transparent
+  );
+}
+.sky[data-seasonal="blog.sky"] {
+  left: 48%;
+  bottom: 23%;
+  z-index: 1;
+}
+
+@keyframes drift {
+  0% {
+    transform: translate3d(0, 0, 0);
+    opacity: 0;
+  }
+  15% {
+    opacity: 1;
+  }
+  48% {
+    transform: translate3d(12px, 49cqh, 0);
+  }
+  83% {
+    opacity: 0.9;
+  }
+  100% {
+    transform: translate3d(-6px, calc(100cqh + 19px), 0);
+    opacity: 0;
+  }
+}
+@keyframes settle {
+  from {
+    opacity: 0;
+    transform: translateY(-7px) rotate(-8deg);
+  }
+  38% {
+    opacity: 1;
+  }
+  72% {
+    transform: translateY(1px) rotate(2deg);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+@keyframes sway {
+  from {
+    transform: rotate(-5deg);
+  }
+  to {
+    transform: rotate(5deg);
+  }
+}
+.layer[data-motion="settle"] .art {
+  transform-box: fill-box;
+  animation: settle calc(0.64s / var(--speed)) var(--wait) ease-out both;
+}
+.layer[data-motion="swing"] .art {
+  transform-origin: 50% 0;
+  transform-box: fill-box;
+  animation: sway calc(2.7s / var(--speed)) ease-in-out infinite alternate;
+}
+.layer[data-running="no"] * {
+  animation-play-state: paused !important;
+}
+@media (prefers-reduced-motion: reduce) {
+  .layer * {
+    animation: none !important;
+  }
+}
+@media (min-width: 480px) and (max-width: 991px) {
+  .layer[data-seasonal="home.people"] {
+    --size: clamp(69px, 16vw, 120px);
+    left: calc(100% + 12px);
+  }
+}
+@media (max-width: 1023px) {
+  .layer[data-seasonal="service.checklist"] {
+    --size: 55px;
+  }
+}
+@media (max-width: 991px) {
+  .layer[data-seasonal="nav.booking"] {
+    --size: 64px;
+    bottom: -7px;
+  }
+}
+@media (max-width: 767px) {
+  .layer[data-seasonal="home.start"] {
+    --size: clamp(64px, 19cqw, 84px);
+  }
+  .layer[data-seasonal="home.title"] {
+    --size: 0.94em;
+    margin-left: 0.08em;
+    top: -0.215em;
+  }
+  .layer[data-seasonal="home.service"] {
+    --size: clamp(74px, 18vw, 98px);
+    right: 7%;
+    transform: translateY(-88.9%) rotate(-2.5deg);
+  }
+  .layer[data-seasonal="about.wordmark"] {
+    left: 4%;
+    top: 32px;
+    transform: translate(-26%, -49%) rotate(12deg);
+  }
+  .layer[data-seasonal="service.booking"] {
+    --size: clamp(82px, 24vw, 112px);
+  }
+  :global([data-service="personal-tax-returns"]) .layer[data-seasonal="service.booking"] {
+    --size: 67px;
+  }
+  .layer[data-seasonal="footer.edge"] {
+    --size: 24px;
+  }
+  .layer[data-seasonal="footer.city"] {
+    --size: min(50vw, 161px);
+  }
+  .layer[data-seasonal="home.west"] {
+    --size: 18vw;
+    left: calc(50% - 53vw);
+  }
+  .layer[data-seasonal="home.east"] {
+    --size: 12vw;
+    right: calc(50% - 54vw);
+  }
+  .layer[data-seasonal="home.friend"] {
+    --size: min(14.8vw, 84px);
+    left: auto;
+    right: calc(50% - 50vw);
+    bottom: 4vw;
+  }
+  .sky[data-seasonal="service.sky"] {
+    mask-image: linear-gradient(90deg, transparent 60%, #0002 81%, #0009);
+  }
+  .sky[data-seasonal="blog.sky"] {
+    left: 0;
+    bottom: 0;
+    top: auto;
+    height: auto;
+    aspect-ratio: 800/368;
+  }
+}
+
+@media print {
+  .layer {
+    display: none !important;
+  }
+}

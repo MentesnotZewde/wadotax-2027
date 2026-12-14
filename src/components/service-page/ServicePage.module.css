@@ -731,6 +731,11 @@
   letter-spacing: -0.045em;
   line-height: 1.02;
 }
+.split > div:has(> :global([data-seasonal="service.checklist"])),
+.ctaPanel:has(> :global([data-seasonal])),
+.ctaPanel:has(> :global([data-seasonal])) .ctaCopy {
+  position: relative;
+}
 .ctaPanel :focus-visible {
   outline-color: var(--accent);
 }
@@ -1085,4 +1090,12 @@
 .boxes li[data-active] {
   background-color: color-mix(in srgb, var(--accent) 32%, transparent);
   box-shadow: 0 0 0 6px color-mix(in srgb, var(--accent) 32%, transparent);
+}
+
+.heroArt:has(> :global([data-seasonal])) {
+  position: relative;
+}
+
+.heroArt:has(> :global([data-seasonal])) > figure {
+  position: relative;
 }

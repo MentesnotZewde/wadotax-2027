@@ -1,3 +1,4 @@
+import { useCopy } from "@/i18n/copy";
 import BrandIcon, { WORDMARKS, brandTitle } from "./BrandIcon";
 import { ICONS } from "./icons";
 import styles from "./WadoTaxEcosystem.module.css";
@@ -5,6 +6,8 @@ import styles from "./WadoTaxEcosystem.module.css";
 const faceName = (f) => (f.kind === "brand" ? brandTitle(f.brand) : f.label);
 
 function FaceItem({ face, index }) {
+  const copy = useCopy();
+
   if (face.kind === "brand") {
     return (
       <span data-item={index} data-kind="brand" className={styles.item}>
@@ -22,8 +25,8 @@ function FaceItem({ face, index }) {
   if (face.kind === "text") {
     return (
       <span data-item={index} data-kind="text" className={styles.item}>
-        <span className={styles.wordmark}>{face.label}</span>
-        {face.sub ? <span className={styles.itemLabel}>{face.sub}</span> : null}
+        <span className={styles.wordmark}>{copy(face.label)}</span>
+        {face.sub ? <span className={styles.itemLabel}>{copy(face.sub)}</span> : null}
       </span>
     );
   }
@@ -31,7 +34,7 @@ function FaceItem({ face, index }) {
   return (
     <span data-item={index} data-kind="icon" className={styles.item}>
       <Icon aria-hidden="true" strokeWidth={1.75} className={styles.glyph} />
-      <span className={styles.itemLabel}>{face.label}</span>
+      <span className={styles.itemLabel}>{copy(face.label)}</span>
     </span>
   );
 }

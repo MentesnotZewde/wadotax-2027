@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1440 260" preserveAspectRatio="none" fill="none">
+  <defs>
+    <linearGradient id="powder" x2="0" y2="1">
+      <stop stop-color="white"/><stop offset=".36" stop-color="#fafbff"/>
+      <stop offset="1" stop-color="#f4f6fb"/>
+    </linearGradient>
+    <linearGradient id="slope" x2=".06" y2="1">
+      <stop stop-color="white"/><stop offset="1" stop-color="#dbe3f4"/>
+    </linearGradient>
+    <pattern id="etch" width="22" height="30" patternUnits="userSpaceOnUse" patternTransform="rotate(38)">
+      <path d="M1 0v30M5 0Q6 8 5 22v8M10 0l.7 18-.7 12M14 0v30M19 0v11m0 5v14" stroke="#465d91" stroke-width=".8"/>
+    </pattern>
+  </defs>
+  <!-- A second ridge behind the team. The fir trunks sit below this contour. -->
+  <path d="M-5 52Q48 48 117 70C211 100 223 119 352 114Q698 88 1082 107C1195 117 1224 127 1316 86Q1382 56 1445 59V244H-5Z" fill="url(#slope)"/>
+  <g stroke="#233963" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M-5 52Q48 48 117 70C211 100 223 119 352 114M1082 107C1195 117 1224 127 1316 86Q1382 56 1445 59" stroke-width="1.55"/>
+    <path d="M11 56q27-1 65 6m-34-3 14 1m52 11q28 7 58 20m-19-10 31 12m6 3 7 2m1127-10q16-9 47-15m13-3 19-4m-13-1 37-4" stroke-width=".9"/>
+  </g>
+  <path d="M0 78q49-1 123 24t171 23l5 29H0Zm1210 54c92-7 163-50 230-55v73h-230Z" fill="url(#etch)" opacity=".65"/>
+  <path d="M-3 157C166 92 239 115 337 125Q544 143 871 134C1088 129 1114 148 1265 122Q1361 104 1444 133V261H-3Z" fill="url(#powder)"/>
+  <path d="M-3 157C166 92 239 115 337 125M1083 135C1134 135 1189 135 1265 122Q1361 104 1444 133" stroke="#1b3159" stroke-width="1.6"/>
+  <path d="M-2 181Q82 131 199 130L99 146l88-8q-108 20-130 29Zm239-51 105 4-72 7Zm1018 8q125-24 185 12v28q-59-39-149-38l45-6Zm-300 3q107 10 186 2l-60 12-88-2Z" fill="url(#etch)" opacity=".54"/>
+  <g stroke="#2b4373" stroke-linecap="round">
+    <path d="M11 157q28-11 42-13m30-9 9-2m9-3 47-8m-70 41 28-6m8-1 12-2m57-20q25-3 60 1m-5 8 33-1m-27 22 43-3M1280 123q50-8 99-3m7 2 22 3m-76 28q39-5 77 7m-33-2 16 2m-239-11 21-2m7-.5 8-1" stroke-width="1.2"/>
+    <path d="M69 172q21 2 103-6t213-4m-195 9 47-2m72 1 39 1m731-19 32 1m37 4q44 2 132-2m-34 5 18-1m25 0 3 1m22 6q84-2 165 22" opacity=".58"/>
+  </g>
+</svg>

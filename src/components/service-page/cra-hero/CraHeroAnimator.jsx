@@ -1,4 +1,5 @@
 "use client";
+import { useCopy } from "@/i18n/copy";
 
 import { useRef } from "react";
 import gsap from "gsap";
@@ -10,6 +11,8 @@ import styles from "./CraHero.module.css";
 gsap.registerPlugin(useGSAP, DrawSVGPlugin);
 
 export default function CraHeroAnimator({ children }) {
+  const copy = useCopy();
+
   const root = useRef(null);
   const ready = useLoaderDone();
 
@@ -75,7 +78,7 @@ export default function CraHeroAnimator({ children }) {
     <figure ref={root} className={styles.figure} data-cra-hero>
       {children}
       <figcaption className="sr-only">
-        CRA support checklist. Review the notice, gather records and prepare a reply.
+        {copy("CRA support checklist. Review the notice, gather records and prepare a reply.")}
       </figcaption>
     </figure>
   );

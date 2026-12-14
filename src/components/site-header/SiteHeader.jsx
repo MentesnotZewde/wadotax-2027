@@ -1,3 +1,5 @@
+import { useCopy } from "@/i18n/copy";
+import LanguageSwitch from "./LanguageSwitch";
 import Image from "next/image";
 import Link from "next/link";
 import MobileMenu from "./MobileMenu";
@@ -15,21 +17,24 @@ import styles from "./SiteHeader.module.css";
  * and data-menu-open (mobile menu open).
  */
 export default function SiteHeader() {
+  const copy = useCopy();
+
   return (
     <header data-site-header className={styles.header}>
       <div data-header-bar className={styles.bar}>
-        <Link href="/" className={styles.logo} aria-label="Wado Tax home">
+        <Link href={copy("/")} className={styles.logo} aria-label={copy("Wado Tax home")}>
           <Image src="/brand/wadotax-logo.svg" width={72} height={68} alt="" priority />
         </Link>
-        <nav data-bar-nav aria-label="Main navigation" className={styles.nav}>
+        <nav data-bar-nav aria-label={copy("Main navigation")} className={styles.nav}>
           <ul className={styles.navList}>
-            {NAV_ITEMS.map((item) => (
+            {copy(NAV_ITEMS).map((item) => (
               <li key={item.href}>
                 {item.dropdown ? <ServicesMenu item={item} /> : <NavLink item={item} />}
               </li>
             ))}
           </ul>
         </nav>
+        <LanguageSwitch />
         <NavCta className={styles.barCta} />
         <MobileMenu />
       </div>

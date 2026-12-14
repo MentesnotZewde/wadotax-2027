@@ -1,4 +1,5 @@
 "use client";
+import { useCopy } from "@/i18n/copy";
 
 import { useEffect, useRef } from "react";
 import NavLink from "./NavLink";
@@ -27,6 +28,8 @@ const clamp = (v) => (v < 0 ? 0 : v > 1 ? 1 : v);
  * Reduced motion: the links move without a flight and the CSS drops transitions.
  */
 export default function ScrollDock() {
+  const copy = useCopy();
+
   const dockRef = useRef(null);
 
   useEffect(() => {
@@ -300,9 +303,9 @@ export default function ScrollDock() {
   }, []);
 
   return (
-    <nav ref={dockRef} aria-label="Quick navigation" className={styles.dock}>
+    <nav ref={dockRef} aria-label={copy("Quick navigation")} className={styles.dock}>
       <ul>
-        {NAV_ITEMS.map((item) => (
+        {copy(NAV_ITEMS).map((item) => (
           <li key={item.href}>
             <NavLink item={item} variant="dock" />
           </li>

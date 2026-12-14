@@ -1,3 +1,5 @@
+import { Decor } from "@/components/seasonal/Seasonal";
+import { useCopy } from "@/i18n/copy";
 import Image from "next/image";
 import ServiceIcon from "@/components/sections/services/ServiceIcon";
 import TeamDoodle from "./TeamDoodle";
@@ -30,33 +32,36 @@ function Words({ text }) {
 }
 
 export default function WhoWeHelp() {
+  const copy = useCopy();
+
   return (
     <section id="who-we-help" aria-labelledby="who-we-help-title" className={styles.section}>
       <WhoWeHelpAnimator className={styles.wrapper}>
         <header className={styles.head}>
           <div>
             <p data-who-copy className={styles.eyebrow}>
-              {WHO_HEADING.eyebrow}
+              {copy(WHO_HEADING).eyebrow}
             </p>
             <h2 data-who-title id="who-we-help-title" className={styles.heading}>
-              <Words text={WHO_HEADING.title[0]} />{" "}
+              <Words text={copy(WHO_HEADING).title[0]} />{" "}
               <span data-who-mark className={styles.mark}>
-                <Words text={WHO_HEADING.title[1]} />
+                <Words text={copy(WHO_HEADING).title[1]} />
               </span>
             </h2>
-            {WHO_INTRO.map((text) => (
+            {copy(WHO_INTRO).map((text) => (
               <p data-who-copy key={text} className={styles.intro}>
                 {text}
               </p>
             ))}
           </div>
           <div data-who-media className={styles.art}>
-            {WHO_ILLUSTRATION ? (
+            <Decor slot="home.people" />
+            {copy(WHO_ILLUSTRATION) ? (
               <Image
-                src={WHO_ILLUSTRATION.src}
+                src={copy(WHO_ILLUSTRATION).src}
                 alt=""
-                width={WHO_ILLUSTRATION.width}
-                height={WHO_ILLUSTRATION.height}
+                width={copy(WHO_ILLUSTRATION).width}
+                height={copy(WHO_ILLUSTRATION).height}
                 sizes="(max-width: 991px) 340px, 440px"
                 className={styles.artImage}
               />
@@ -66,8 +71,8 @@ export default function WhoWeHelp() {
           </div>
         </header>
 
-        <ul className={styles.cards} aria-label="Who we help">
-          {WHO_CARDS.map((card) => (
+        <ul className={styles.cards} aria-label={copy("Who we help")}>
+          {copy(WHO_CARDS).map((card) => (
             <li key={card.id} data-who-card className={styles.slot}>
               <a href={card.href} className={styles.card}>
                 <h3 data-who-title className={styles.title}>
@@ -91,13 +96,13 @@ export default function WhoWeHelp() {
                 <dl className={styles.facts}>
                   {["situation", "help", "outcome"].map((key) => (
                     <div key={key}>
-                      <dt>{WHO_LABELS[key]}</dt>
+                      <dt>{copy(WHO_LABELS)[key]}</dt>
                       <dd>{card[key]}</dd>
                     </div>
                   ))}
                 </dl>
                 <span className={styles.more}>
-                  Learn more <span aria-hidden="true">↗</span>
+                  {copy("Learn more")} <span aria-hidden="true">↗</span>
                 </span>
               </a>
             </li>
@@ -105,7 +110,7 @@ export default function WhoWeHelp() {
         </ul>
 
         <p data-who-copy className={styles.note}>
-          {WHO_NOTE}
+          {copy(WHO_NOTE)}
         </p>
       </WhoWeHelpAnimator>
     </section>

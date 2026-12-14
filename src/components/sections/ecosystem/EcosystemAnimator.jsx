@@ -1,4 +1,5 @@
 "use client";
+import { useCopy } from "@/i18n/copy";
 
 import { useEffect, useRef, useState } from "react";
 import gsap from "gsap";
@@ -17,6 +18,8 @@ gsap.registerPlugin(useGSAP, DrawSVGPlugin);
  * complete static diagram.
  */
 export default function EcosystemAnimator({ children }) {
+  const copy = useCopy();
+
   const root = useRef(null);
   const story = useRef(null);
   const active = useRef(false);
@@ -34,13 +37,16 @@ export default function EcosystemAnimator({ children }) {
         },
         (ctx) => {
           const el = root.current;
-          const tl = buildStory(el, gsap, { layout: ctx.conditions.desktop ? "d" : "m" });
+          const tl = buildStory(el, gsap, {
+            CAPTIONS: copy(CAPTIONS),
+            layout: ctx.conditions.desktop ? "d" : "m",
+          });
           story.current = tl;
           setBuilt((n) => n + 1);
           if (active.current) tl.play();
           return () => {
             story.current = null;
-            resetStory(el, gsap, tl);
+            resetStory(el, gsap, tl, copy(CAPTIONS));
           };
         },
       );
@@ -72,7 +78,7 @@ export default function EcosystemAnimator({ children }) {
     <div ref={root} className={styles.stage} data-running={(visible && pageVisible) || undefined}>
       {children}
       <p className={styles.caption} data-caption aria-hidden="true">
-        {CAPTIONS.rest}
+        {copy(CAPTIONS).rest}
       </p>
     </div>
   );

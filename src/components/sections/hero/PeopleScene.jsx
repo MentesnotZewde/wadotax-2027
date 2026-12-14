@@ -1,3 +1,5 @@
+import { Decor } from "@/components/seasonal/Seasonal";
+import { useCopy } from "@/i18n/copy";
 import Image from "next/image";
 import { Pause, Play } from "lucide-react";
 import PeopleSceneAnimator from "./PeopleSceneAnimator";
@@ -116,9 +118,15 @@ function FinanceSymbol({ kind }) {
 const SYMBOLS = ["note", "purse", "receipt", "calculator", "coins", "growth"];
 
 export default function PeopleScene() {
+  const copy = useCopy();
+
   return (
     <PeopleSceneAnimator className={styles.stage}>
       <div className={styles.peopleAnchor}>
+        <Decor slot="home.west" />
+        <Decor slot="home.east" />
+        <Decor slot="home.ground" />
+        <Decor slot="home.friend" />
         <div data-people-parallax>
           <div data-people-float>
             <div data-people-reveal className={styles.peopleArtwork}>
@@ -127,7 +135,9 @@ export default function PeopleScene() {
                 width={2172}
                 height={724}
                 sizes="(max-width: 767px) calc(100vw - 44px), (max-width: 1437px) 64vw, 920px"
-                alt="Four illustrated people of different generations, in Wado’s navy and yellow."
+                alt={copy(
+                  "Four illustrated people of different generations, in Wado’s navy and yellow.",
+                )}
                 preload
                 draggable={false}
               />
@@ -148,8 +158,8 @@ export default function PeopleScene() {
         type="button"
         data-people-pause
         aria-pressed="false"
-        aria-label="Pause illustration"
-        title="Pause illustration"
+        aria-label={copy("Pause illustration")}
+        title={copy("Pause illustration")}
         className={styles.pause}
       >
         <Pause className={styles.pauseIcon} aria-hidden="true" size={15} />

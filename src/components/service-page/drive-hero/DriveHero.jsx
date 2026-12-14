@@ -1,3 +1,5 @@
+import { Decor } from "@/components/seasonal/Seasonal";
+import { useCopy } from "@/i18n/copy";
 import DriveHeroAnimator from "./DriveHeroAnimator";
 import DriveStreet from "./DriveStreet";
 import styles from "./DriveHero.module.css";
@@ -25,6 +27,8 @@ function point(cx, cy, r, deg) {
 }
 
 function Gauge({ cx, cy, r, labels, unit, readout, zone, needle }) {
+  const copy = useCopy();
+
   const steps = (labels.length - 1) * 2;
   const [z1, z2] = zone ? zone.map((f) => START + SWEEP * f) : [];
   return (
@@ -51,7 +55,7 @@ function Gauge({ cx, cy, r, labels, unit, readout, zone, needle }) {
         const [x, y] = point(cx, cy, r - 25, START + (SWEEP * i) / (labels.length - 1));
         return (
           <text key={label} x={x} y={y + 4} className={styles.dial} textAnchor="middle">
-            {label}
+            {copy(label)}
           </text>
         );
       })}
@@ -71,7 +75,7 @@ function Gauge({ cx, cy, r, labels, unit, readout, zone, needle }) {
         {readout}
       </text>
       <text x={cx} y={cy + 54} className={styles.dial} textAnchor="middle">
-        {unit}
+        {copy(unit)}
       </text>
       <g transform={`rotate(-135 ${cx} ${cy})`}>
         <line
@@ -115,6 +119,8 @@ function Check({ cx, cy, ...rest }) {
 }
 
 export default function DriveHero() {
+  const copy = useCopy();
+
   return (
     <DriveHeroAnimator startKm={START_KM} endKm={END_KM}>
       <svg viewBox="0 0 560 476" className={styles.art} aria-hidden="true">
@@ -163,7 +169,7 @@ export default function DriveHero() {
               textAnchor="middle"
               data-dh-state="parked"
             >
-              PARKED
+              {copy("PARKED")}
             </text>
             <text
               x="280"
@@ -173,7 +179,7 @@ export default function DriveHero() {
               data-dh-state="driving"
               style={{ opacity: 0 }}
             >
-              ONE YEAR OF DRIVING
+              {copy("ONE YEAR OF DRIVING")}
             </text>
             <rect x="232" y="116" width="96" height="1.5" className={styles.faintLight} />
             <text x="280" y="136" className={styles.dial} textAnchor="middle">
@@ -183,8 +189,9 @@ export default function DriveHero() {
               {fmt(END_KM)} km
             </text>
             <text x="280" y="178" className={styles.dial} textAnchor="middle">
-              PHOTO WHILE PARKED
+              {copy("PHOTO WHILE PARKED")}
             </text>
+            <Decor slot="drive.mirror" />
           </g>
 
           {/* Vehicle record */}
@@ -192,20 +199,20 @@ export default function DriveHero() {
             <rect x="22" y="228" width="344" height="238" rx="18" className={styles.navy} />
             <rect x="16" y="222" width="344" height="238" rx="18" className={styles.card} />
             <text x="36" y="252" className={styles.title}>
-              Vehicle record
+              {copy("Vehicle record")}
             </text>
             <rect x="286" y="237" width="56" height="20" rx="10" className={styles.pill} />
             <text x="314" y="251" className={styles.small} textAnchor="middle">
-              Sample
+              {copy("Sample")}
             </text>
             <text x="36" y="270" className={styles.muted}>
-              Odometer at the start and end of the year
+              {copy("Odometer at the start and end of the year")}
             </text>
 
             <rect x="36" y="282" width="78" height="48" rx="8" className={styles.slot} />
             <Thumb x={36} y={282} km={START_KM} data-dh-thumb="0" />
             <text x="128" y="298" className={styles.muted}>
-              Jan 1 · start of year
+              {copy("Jan 1 · start of year")}
             </text>
             <text x="128" y="320" className={styles.value} data-dh-value="0">
               {fmt(START_KM)} km
@@ -215,26 +222,26 @@ export default function DriveHero() {
             <rect x="36" y="342" width="78" height="48" rx="8" className={styles.slot} />
             <Thumb x={36} y={342} km={END_KM} data-dh-thumb="1" />
             <text x="128" y="358" className={styles.muted}>
-              Dec 31 · end of year
+              {copy("Dec 31 · end of year")}
             </text>
             <text x="128" y="380" className={styles.value} data-dh-value="1">
               {fmt(END_KM)} km
             </text>
             <text x="128" y="380" className={styles.pending} data-dh-pending style={{ opacity: 0 }}>
-              Photo to come
+              {copy("Photo to come")}
             </text>
             <Check cx={336} cy={366} data-dh-check="1" />
 
             <rect x="36" y="402" width="304" height="1.5" className={styles.faint} />
             <text x="36" y="426" className={styles.label}>
-              Kilometres this year
+              {copy("Kilometres this year")}
             </text>
             <text x="340" y="427" className={styles.total} textAnchor="end" data-dh-total>
               {fmt(END_KM - START_KM)} km
             </text>
             <path d="M37 446l8-8 3 3-8 8h-3z" className={styles.pencil} />
             <text x="56" y="449" className={styles.muted}>
-              Business km come from your trip log
+              {copy("Business km come from your trip log")}
             </text>
           </g>
 
@@ -245,7 +252,7 @@ export default function DriveHero() {
 
             <g data-dh-camera style={{ opacity: 0 }}>
               <text x="460" y="181" className={styles.light} textAnchor="middle">
-                Odometer photo
+                {copy("Odometer photo")}
               </text>
               <rect x="397" y="194" width="126" height="118" rx="10" className={styles.dash} />
               <text x="460" y="228" className={styles.dial} textAnchor="middle">
@@ -274,7 +281,7 @@ export default function DriveHero() {
                 WadoTax
               </text>
               <text x="426" y="191" className={styles.dialSmall}>
-                Your tax team
+                {copy("Your tax team")}
               </text>
               <rect x="389" y="200" width="142" height="1.2" className={styles.faintLight} />
               <g data-dh-bubble>
@@ -297,15 +304,15 @@ export default function DriveHero() {
                 </text>
               </g>
               <text x="522" y="292" className={styles.dialSmall} textAnchor="end" data-dh-sent>
-                Sent ✓✓
+                {copy("Sent ✓✓")}
               </text>
               <g data-dh-reply>
                 <rect x="397" y="302" width="126" height="56" rx="10" className={styles.white} />
                 <text x="406" y="324" className={styles.reply}>
-                  Got it! Saved to
+                  {copy("Got it! Saved to")}
                 </text>
                 <text x="406" y="341" className={styles.reply}>
-                  your vehicle record.
+                  {copy("your vehicle record.")}
                 </text>
               </g>
               <rect x="397" y="414" width="126" height="26" rx="13" className={styles.dash} />

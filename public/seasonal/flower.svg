@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" stroke="#0c1b38" stroke-width="2.2" stroke-linecap="round">
+ <defs>
+  <g id="petal">
+   <path fill="#ffcc00" d="M57 54C45 39 37 11 50 7Q54 2 60 6Q65 1 70 8C81 19 68 40 63 54Z"/>
+   <path fill="none" stroke-width="1.3" d="M60 49Q54 22 55 14M61 47q5-20 4-29m-7 21-6-13M61 10l-1 14"/>
+   <path fill="none" stroke="white" stroke-width="2.8" d="M49 12q-2 4 0 10"/>
+  </g>
+ </defs>
+ <use href="#petal"/><use href="#petal" transform="rotate(36 60 60)"/><use href="#petal" transform="rotate(72 60 60)"/><use href="#petal" transform="rotate(108 60 60)"/><use href="#petal" transform="rotate(144 60 60)"/><use href="#petal" transform="rotate(180 60 60)"/><use href="#petal" transform="rotate(216 60 60)"/><use href="#petal" transform="rotate(252 60 60)"/><use href="#petal" transform="rotate(288 60 60)"/><use href="#petal" transform="rotate(324 60 60)"/>
+ <circle cx="60" cy="60" r="15" fill="#c4a630"/>
+ <path stroke-width="4.8" stroke-dasharray="1 6" d="M60 50a10 10 0 1 1-.1 0m.1 5a5 5 0 1 0 .1 0" fill="#ffcc00"/>
+</svg>

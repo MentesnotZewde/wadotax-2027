@@ -169,3 +169,20 @@
     font-size: clamp(11px, 2.85cqw, 15px);
   }
 }
+
+.title:lang(fr) {
+  font-size: clamp(18px, 2.65cqw, 42px);
+}
+@media (min-width: 768px) {
+  .pill:lang(fr) {
+    top: 2.45cqw;
+  }
+}
+@media (max-width: 767px) {
+  .title:lang(fr) {
+    font-size: min(5.6cqw, 36px);
+  }
+  .sticker:lang(fr) {
+    right: -1.2em;
+  }
+}

@@ -1,9 +1,13 @@
+import { Decor } from "@/components/seasonal/Seasonal";
+import { useCopy } from "@/i18n/copy";
 import CraHeroAnimator from "./CraHeroAnimator";
 import styles from "./CraHero.module.css";
 
 const steps = ["Review notice", "Gather records", "Prepare reply"];
 
 export default function CraHero() {
+  const copy = useCopy();
+
   return (
     <CraHeroAnimator>
       <svg viewBox="0 0 520 470" className={styles.scene} aria-hidden="true" focusable="false">
@@ -57,7 +61,7 @@ export default function CraHero() {
             <rect x="96" y="61" width="264" height="339" rx="5" fill="white" />
             <path d="M124 145H331M124 335H331" stroke="#cbd3e0" strokeWidth="1.5" />
             <text x="123" y="129" className={styles.title}>
-              CRA review
+              {copy("CRA review")}
             </text>
             <path d="M124 144H208" stroke="var(--accent)" strokeWidth="6" />
             {steps.map((step, index) => (
@@ -66,7 +70,7 @@ export default function CraHero() {
                 <rect data-fill="" width="28" height="28" rx="7" fill="var(--accent)" />
                 <path data-check="" d="M7 14l5 5 10-11" fill="none" strokeWidth="3.5" />
                 <text x="41" y="21" className={styles.label}>
-                  {step}
+                  {copy(step)}
                 </text>
               </g>
             ))}
@@ -84,6 +88,7 @@ export default function CraHero() {
               <circle cx="173" cy="61" r="3" fill="var(--primary)" />
               <circle cx="283" cy="61" r="3" fill="var(--primary)" />
             </g>
+            <Decor slot="cra.board" />
           </g>
         </g>
 
@@ -96,7 +101,11 @@ export default function CraHero() {
             <path data-confirm="" d="M-36-2l25 25 47-53" fill="none" strokeWidth="17" />
           </g>
         </g>
-        <g transform="translate(395 331) scale(.7) translate(-402 -306)" fill="none" strokeWidth="4">
+        <g
+          transform="translate(395 331) scale(.7) translate(-402 -306)"
+          fill="none"
+          strokeWidth="4"
+        >
           <path data-ray="" d="M420 178l6-24" />
           <path data-ray="" d="M447 187l21-24" />
           <path data-ray="" d="M467 205l22-8" />

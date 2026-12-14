@@ -1,3 +1,4 @@
+import { useCopy } from "@/i18n/copy";
 import BookkeepingDeskAnimator from "./BookkeepingDeskAnimator";
 import styles from "./BookkeepingDesk.module.css";
 
@@ -15,6 +16,8 @@ const RECEIPT_LINES = [206, 232, 258, 284];
 
 /** Original bookkeeping desk: receipt → books → bank → reconciled → kept. */
 export default function BookkeepingDesk() {
+  const copy = useCopy();
+
   return (
     <BookkeepingDeskAnimator>
       <svg viewBox="0 0 560 460" className={styles.scene} aria-hidden="true">
@@ -76,12 +79,12 @@ export default function BookkeepingDesk() {
           <rect x="188" y="140" width="168" height="196" rx="10" className={styles.paper} />
           <path d="M188 150Q188 140 198 140H346Q356 140 356 150V174H188Z" className={styles.navy} />
           <text x="204" y="163" className={styles.headLight}>
-            Books
+            {copy("Books")}
           </text>
           {ROWS.map((row, i) => (
             <g key={row.label}>
               <text x="204" y={row.y + 4} className={styles.rowLabel}>
-                {row.label}
+                {copy(row.label)}
               </text>
               <path d={`M290 ${row.y}H340`} className={styles.entry} data-book-entry={i} />
               <path d={`M204 ${row.y + 16}H340`} className={styles.pageRule} />
@@ -103,7 +106,7 @@ export default function BookkeepingDesk() {
         <g data-book-bank>
           <rect x="402" y="150" width="122" height="186" rx="8" className={styles.paper} />
           <text x="416" y="176" className={styles.head}>
-            Bank
+            {copy("Bank")}
           </text>
           <path d="M416 184H508" className={styles.fineInk} />
           {ROWS.map((row, i) => (
@@ -122,7 +125,7 @@ export default function BookkeepingDesk() {
           <rect x="-86" y="-18" width="172" height="36" rx="18" className={styles.badge} />
           <path d="M-62 0L-55 7L-42-7" className={styles.tickInk} />
           <text x="10" y="5" className={styles.badgeText} textAnchor="middle">
-            Reconciled
+            {copy("Reconciled")}
           </text>
         </g>
 
@@ -131,7 +134,7 @@ export default function BookkeepingDesk() {
           <path d="M60 386H170V440H60Z" className={styles.box} />
           <path d="M54 372H176V390H54Z" className={styles.yellowPanel} />
           <text x="115" y="420" className={styles.boxText} textAnchor="middle">
-            Kept 6 years
+            {copy("Kept 6 years")}
           </text>
         </g>
         <g transform="translate(92 240)" className={styles.copy} data-book-copy>

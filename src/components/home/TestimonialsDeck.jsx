@@ -1,4 +1,5 @@
 "use client";
+import { useCopy } from "@/i18n/copy";
 
 import { useRef, useState } from "react";
 import Image from "next/image";
@@ -26,6 +27,8 @@ const SWIPE_PX = 40;
  * Reduced motion: cards swap instantly and the pointer arrow is off.
  */
 export default function TestimonialsDeck({ items }) {
+  const copy = useCopy();
+
   const rootRef = useRef(null);
   const [active, setActive] = useState(0);
   const count = items.length;
@@ -239,7 +242,7 @@ export default function TestimonialsDeck({ items }) {
       className={styles.panel}
       role="region"
       aria-roledescription="carousel"
-      aria-label="Client testimonials"
+      aria-label={copy("Client testimonials")}
       data-testimonials
     >
       <div className={styles.deck}>
@@ -250,7 +253,7 @@ export default function TestimonialsDeck({ items }) {
             className={styles.card}
             role="group"
             aria-roledescription="slide"
-            aria-label={`Testimonial ${index + 1} of ${count}`}
+            aria-label={`${copy("Testimonial")} ${index + 1} ${copy("of")} ${count}`}
             aria-hidden={index !== active}
             style={{
               "--card-rotation": `${index === 0 ? 0 : angleFor(index)}deg`,
@@ -260,13 +263,15 @@ export default function TestimonialsDeck({ items }) {
             <div className={styles.cardTop}>
               <p className={styles.cardRating}>
                 <Stars rating={item.rating} />
-                <span className="sr-only">Rated {item.rating} out of 5</span>
+                <span className="sr-only">
+                  {copy("Rated")} {item.rating} {copy("out of 5")}
+                </span>
               </p>
               <span className={styles.cardCount} aria-hidden="true">
                 {String(index + 1).padStart(2, "0")} / {String(count).padStart(2, "0")}
               </span>
             </div>
-            <blockquote className={styles.review}>
+            <blockquote lang="en-CA" className={styles.review}>
               <p>“{item.text}”</p>
             </blockquote>
             <div className={styles.reviewer}>
@@ -282,7 +287,7 @@ export default function TestimonialsDeck({ items }) {
                 <p className={styles.name}>{item.name}</p>
                 <p className={styles.verified}>
                   <BadgeCheck size={14} aria-hidden="true" />
-                  Verified customer
+                  {copy("Verified customer")}
                 </p>
               </div>
             </div>
@@ -291,7 +296,7 @@ export default function TestimonialsDeck({ items }) {
       </div>
       <button type="button" data-deck-trigger className={styles.deckTrigger}>
         <span className="sr-only">
-          Next testimonial (arrow keys: up or right for next, down or left for previous)
+          {copy("Next testimonial (arrow keys: up or right for next, down or left for previous)")}
         </span>
       </button>
       <span data-deck-cursor className={styles.cursor} aria-hidden="true">
@@ -303,7 +308,7 @@ export default function TestimonialsDeck({ items }) {
         ))}
       </div>
       <p className="sr-only" role="status" aria-live="polite" aria-atomic="true">
-        Testimonial {active + 1} of {count}
+        {copy("Testimonial")} {active + 1} {copy("of")} {count}
       </p>
     </div>
   );

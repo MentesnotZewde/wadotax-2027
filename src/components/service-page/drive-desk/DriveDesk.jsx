@@ -1,3 +1,4 @@
+import { useCopy } from "@/i18n/copy";
 import DriveDeskAnimator from "./DriveDeskAnimator";
 import styles from "./DriveDesk.module.css";
 
@@ -38,6 +39,8 @@ const TREES = [148, 300, 470];
 const GROUND = 426;
 
 function PanelTitle({ n }) {
+  const copy = useCopy();
+
   return (
     <g>
       <rect x="52" y="88" width="34" height="22" rx="11" className={styles.yellowPanel} />
@@ -45,7 +48,7 @@ function PanelTitle({ n }) {
         {String(n + 1).padStart(2, "0")}
       </text>
       <text x="98" y="104" className={styles.label}>
-        {TITLES[n]}
+        {copy(TITLES[n])}
       </text>
     </g>
   );
@@ -93,6 +96,8 @@ function ExpenseIcon({ kind, cx, cy }) {
 }
 
 function Panels() {
+  const copy = useCopy();
+
   return (
     <>
       {/* 01 · Platform income: every app's fares, tips and bonuses go on the T2125. */}
@@ -105,7 +110,7 @@ function Panels() {
               <rect x="52" y={y} width="214" height="30" rx="8" className={styles.paper} />
               <circle cx="69" cy={y + 15} r="6" className={styles.navy} />
               <text x="84" y={y + 20} className={styles.rowLabel}>
-                {t}
+                {copy(t)}
               </text>
               <rect
                 x="168"
@@ -126,7 +131,7 @@ function Panels() {
             T2125
           </text>
           <text x="424" y="202" className={styles.small} textAnchor="middle">
-            Business income
+            {copy("Business income")}
           </text>
         </g>
         <circle cx="500" cy="134" r="14" className={styles.paper} />
@@ -138,10 +143,10 @@ function Panels() {
         <PanelTitle n={1} />
         <rect x="52" y="122" width="236" height="132" rx="10" className={styles.paper} />
         <text x="66" y="143" className={styles.rowLabel}>
-          Logbook
+          {copy("Logbook")}
         </text>
         <text x="274" y="143" className={styles.sub} textAnchor="end">
-          Sample
+          {copy("Sample")}
         </text>
         <path d="M64 153H276" className={styles.pageRule} />
         {[
@@ -154,10 +159,10 @@ function Panels() {
           return (
             <g key={d + where} data-dt-pop>
               <text x="66" y={y} className={styles.sub}>
-                {d}
+                {copy(d)}
               </text>
               <text x="112" y={y} className={styles.cell}>
-                {where}
+                {copy(where)}
               </text>
               <text x="274" y={y} className={styles.cell} textAnchor="end">
                 {km}
@@ -179,10 +184,10 @@ function Panels() {
           90%
         </text>
         <text x="412" y="238" className={styles.small} textAnchor="middle">
-          Business use
+          {copy("Business use")}
         </text>
         <text x="412" y="254" className={styles.sub} textAnchor="middle">
-          27,000 ÷ 30,000 km
+          {copy("27,000 ÷ 30,000 km")}
         </text>
       </g>
 
@@ -198,7 +203,7 @@ function Panels() {
               <circle cx={x + 22} cy={y + 22} r="13" className={styles.iconDot} />
               <ExpenseIcon kind={t} cx={x + 22} cy={y + 22} />
               <text x={x + 42} y={y + 27} className={styles.rowLabel}>
-                {t}
+                {copy(t)}
               </text>
             </g>
           );
@@ -209,7 +214,7 @@ function Panels() {
             × 90%
           </text>
           <text x="420" y="188" className={styles.sub} textAnchor="middle">
-            business use
+            {copy("business use")}
           </text>
         </g>
         <rect x="346" y="204" width="148" height="14" rx="7" className={styles.track} />
@@ -223,7 +228,7 @@ function Panels() {
           data-dt-bar
         />
         <text x="420" y="242" className={styles.small} textAnchor="middle">
-          Business share claimed
+          {copy("Business share claimed")}
         </text>
       </g>
 
@@ -246,10 +251,10 @@ function Panels() {
         ))}
         <rect x="88" y="242" width="18" height="4" rx="2" className={styles.navy} />
         <text x="160" y="146" className={styles.rowLabel}>
-          Phone & data bill
+          {copy("Phone & data bill")}
         </text>
         <text x="160" y="164" className={styles.sub}>
-          Sample month
+          {copy("Sample month")}
         </text>
         <rect x="160" y="180" width="336" height="30" rx="8" className={styles.track} />
         <rect
@@ -262,13 +267,13 @@ function Panels() {
           data-dt-bar
         />
         <text x="160" y="232" className={styles.small}>
-          Business part
+          {copy("Business part")}
         </text>
         <text x="496" y="232" className={styles.sub} textAnchor="end">
-          Personal
+          {copy("Personal")}
         </text>
         <text x="160" y="250" className={styles.sub}>
-          Only this part is claimed
+          {copy("Only this part is claimed")}
         </text>
       </g>
 
@@ -277,7 +282,7 @@ function Panels() {
         <PanelTitle n={4} />
         <rect x="60" y="122" width="200" height="132" rx="10" className={styles.paper} />
         <text x="74" y="144" className={styles.rowLabel}>
-          GST/HST return
+          {copy("GST/HST return")}
         </text>
         <path d="M72 154H248" className={styles.pageRule} />
         {["Registration", "Tax collected", "Input tax credits"].map((t, i) => {
@@ -287,7 +292,7 @@ function Panels() {
               <rect x="74" y={y} width="16" height="16" rx="4" className={styles.paper} />
               <Check d={`M77.5 ${y + 8}l3.5 3.5 6-7`} />
               <text x="100" y={y + 13} className={styles.cell}>
-                {t}
+                {copy(t)}
               </text>
             </g>
           );
@@ -296,10 +301,10 @@ function Panels() {
           <circle cx="400" cy="186" r="56" className={styles.yellowPanel} />
           <circle cx="400" cy="186" r="46" className={styles.stampRing} />
           <text x="400" y="182" className={styles.stampText} textAnchor="middle">
-            GST/HST
+            {copy("GST/HST")}
           </text>
           <text x="400" y="200" className={styles.stampText} textAnchor="middle">
-            FILED
+            {copy("FILED")}
           </text>
         </g>
       </g>
@@ -333,13 +338,13 @@ function Panels() {
         </g>
         <rect x="60" y="166" width="200" height="88" rx="10" className={styles.paper} />
         <text x="76" y="196" className={styles.rowLabel}>
-          Logbook
+          {copy("Logbook")}
         </text>
         <text x="76" y="214" className={styles.sub}>
-          Receipts · Statements
+          {copy("Receipts · Statements")}
         </text>
         <text x="76" y="238" className={styles.small}>
-          Kept 6 years
+          {copy("Kept 6 years")}
         </text>
         <g data-dt-stamp>
           <path
@@ -349,7 +354,7 @@ function Panels() {
         </g>
         <path d="M392 176l12 12 22-24" className={styles.bigCheck} data-dt-draw />
         <text x="410" y="254" className={styles.small} textAnchor="middle">
-          Ready for review
+          {copy("Ready for review")}
         </text>
       </g>
     </>

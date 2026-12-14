@@ -1,3 +1,4 @@
+import { useCopy } from "@/i18n/copy";
 import { Card, Check, Icon } from "./parts";
 import SceneSvg from "./SceneSvg";
 import s from "./Scenes.module.css";
@@ -12,6 +13,8 @@ function point(cx, cy, r, deg) {
 
 /** One analogue gauge with ticks, labels, an optional yellow zone and a needle at rest. */
 function Gauge({ cx, cy, r, labels, unit, readout, zone }) {
+  const copy = useCopy();
+
   const steps = (labels.length - 1) * 2;
   const ticks = Array.from({ length: steps + 1 }, (_, i) => {
     const deg = START + (SWEEP * i) / steps;
@@ -33,7 +36,7 @@ function Gauge({ cx, cy, r, labels, unit, readout, zone }) {
     const [x, y] = point(cx, cy, r - 30, START + (SWEEP * i) / (labels.length - 1));
     return (
       <text key={label} x={x} y={y + 4} fontSize="11" textAnchor="middle" className={s.tl}>
-        {label}
+        {copy(label)}
       </text>
     );
   });
@@ -61,7 +64,7 @@ function Gauge({ cx, cy, r, labels, unit, readout, zone }) {
         {readout}
       </text>
       <text x={cx} y={cy + 64} fontSize="10" textAnchor="middle" className={s.tl}>
-        {unit}
+        {copy(unit)}
       </text>
       <g transform={`rotate(-135 ${cx} ${cy})`}>
         <line
@@ -86,11 +89,15 @@ function Gauge({ cx, cy, r, labels, unit, readout, zone }) {
  * trip log and vehicle expenses (it does not establish business kilometres).
  */
 export default function DriveScene({ compact }) {
+  const copy = useCopy();
+
   return (
     <SceneSvg
       compact={compact}
       mobileBox="40 0 560 460"
-      label="Illustration: a phone photographs a parked car's odometer, reading 48,250 km, and the photo is added to a vehicle record with a separate trip log and vehicle expenses"
+      label={copy(
+        "Illustration: a phone photographs a parked car's odometer, reading 48,250 km, and the photo is added to a vehicle record with a separate trip log and vehicle expenses",
+      )}
     >
       <g data-depth="0.5">
         <g data-wtx="cluster">
@@ -126,7 +133,7 @@ export default function DriveScene({ compact }) {
               P
             </text>
             <text x={320} y={126} fontSize="10" textAnchor="middle" className={s.tl}>
-              PARKED
+              {copy("PARKED")}
             </text>
             <rect x={278} y={140} width={84} height={1.5} className={s.faintLight} />
             <text x={320} y={164} fontSize="10" textAnchor="middle" className={s.tl}>
@@ -143,7 +150,7 @@ export default function DriveScene({ compact }) {
               48,250 km
             </text>
             <text x={320} y={214} fontSize="10" textAnchor="middle" className={s.tl}>
-              TRIP A 0.0 km
+              {copy("TRIP A 0.0 km")}
             </text>
           </g>
         </g>
@@ -153,32 +160,32 @@ export default function DriveScene({ compact }) {
         <g data-wtx="record">
           <Card x={52} y={262} w={336} h={190} r={18} />
           <text x={72} y={290} fontSize="16" className={s.tb}>
-            Vehicle record
+            {copy("Vehicle record")}
           </text>
           <rect x={314} y={274} width={58} height={22} rx={11} className={s.alt} />
           <text x={343} y={289} fontSize="10" textAnchor="middle" className={s.t}>
-            Sample
+            {copy("Sample")}
           </text>
           <text x={72} y={308} fontSize="11" className={s.tm}>
-            Start of year · photo taken while parked
+            {copy("Start of year · photo taken while parked")}
           </text>
           <rect x={72} y={320} width={96} height={58} rx={10} className={s.surface} />
           <g data-wtx="reading">
             <text x={184} y={338} fontSize="11" className={s.tm}>
-              Odometer reading
+              {copy("Odometer reading")}
             </text>
             <text x={184} y={360} fontSize="17" className={s.tb}>
               48,250 km
             </text>
             <text x={184} y={376} fontSize="11" className={s.t}>
-              Supporting record
+              {copy("Supporting record")}
             </text>
           </g>
           <rect x={72} y={390} width={296} height={1.5} className={s.faint} />
           <g data-wtx="log">
             <Icon name="pencil" x={72} y={398} size={16} />
             <text x={94} y={411} fontSize="11" className={s.t}>
-              Plus a separate log of business trips
+              {copy("Plus a separate log of business trips")}
             </text>
           </g>
           {
@@ -197,7 +204,7 @@ export default function DriveScene({ compact }) {
                     <Icon name={item.icon} x={x + 8} y={426} size={14} />
                     {item.label ? (
                       <text x={x + 27} y={437} fontSize="10" className={s.t}>
-                        {item.label}
+                        {copy(item.label)}
                       </text>
                     ) : null}
                   </g>,
@@ -225,7 +232,7 @@ export default function DriveScene({ compact }) {
           <rect x={410} y={172} width={156} height={270} rx={26} className={s.navy} />
           <rect x={417} y={179} width={142} height={256} rx={20} className={s.deep} />
           <text x={488} y={204} fontSize="11" textAnchor="middle" className={s.tw}>
-            Odometer photo
+            {copy("Odometer photo")}
           </text>
           <rect x={425} y={216} width={126} height={120} rx={10} className={s.dash} />
           <text x={488} y={254} fontSize="10" textAnchor="middle" className={s.tl}>

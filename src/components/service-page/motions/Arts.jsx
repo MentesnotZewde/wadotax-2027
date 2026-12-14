@@ -1,3 +1,4 @@
+import { useCopy } from "@/i18n/copy";
 import s from "./Motion.module.css";
 
 // Seven original illustrations (480 × 360). Markup holds each scene's final
@@ -46,6 +47,8 @@ const Slip = ({ slip, ...rest }) => (
   </g>
 );
 export function PersonalArt() {
+  const copy = useCopy();
+
   return (
     <>
       <g data-doc>
@@ -55,7 +58,7 @@ export function PersonalArt() {
           T1
         </text>
         <text x={270} y={63} className={s.smallLight}>
-          Income tax return
+          {copy("Income tax return")}
         </text>
         {[112, 158, 204, 250].map((y, i) => (
           <g key={y}>
@@ -66,17 +69,17 @@ export function PersonalArt() {
         <rect x={240} y={296} width={190} height={10} rx={5} className={s.soft} />
         <rect x={240} y={296} width={190} height={10} rx={5} className={s.yel} data-progress />
       </g>
-      {SLIPS.map((slip, i) => (
+      {copy(SLIPS).map((slip, i) => (
         <Slip key={slip.title} slip={slip} data-slip={i} />
       ))}
-      {SLIPS.map((slip, i) => (
+      {copy(SLIPS).map((slip, i) => (
         <Slip key={`g-${slip.title}`} slip={slip} data-ghost={i} style={{ opacity: 0 }} />
       ))}
       <g data-stamp>
         <g transform="rotate(-10 372 262)">
           <rect x={300} y={240} width={144} height={44} rx={10} className={s.stamp} />
           <text x={372} y={268} textAnchor="middle" className={s.stampText}>
-            Confirmed
+            {copy("Confirmed")}
           </text>
         </g>
       </g>
@@ -91,16 +94,18 @@ const CRA_ITEMS = [
   ["Previous tax returns"],
 ];
 export function CraArt() {
+  const copy = useCopy();
+
   return (
     <>
       <rect x={30} y={196} width={196} height={128} rx={12} className={s.navy} />
       <g data-letter>
         <rect x={52} y={40} width={152} height={196} rx={10} className={s.paper} />
         <text x={70} y={72} className={s.title}>
-          CRA
+          {copy("CRA")}
         </text>
         <text x={118} y={71} className={s.small}>
-          Notice
+          {copy("Notice")}
         </text>
         {[92, 112, 132, 152, 172].map((y, i) => (
           <g key={y}>
@@ -133,7 +138,7 @@ export function CraArt() {
             <text x={292} y={84 + i * 46 - (lines.length - 1) * 8} className={s.label}>
               {lines.map((line, j) => (
                 <tspan key={line} x={292} dy={j ? 16 : 0}>
-                  {line}
+                  {copy(line)}
                 </tspan>
               ))}
             </text>
@@ -144,7 +149,7 @@ export function CraArt() {
         <rect x={250} y={240} width={212} height={60} rx={30} className={s.navy} />
         <path d="M278 270 h22 m-8 -8 l8 8 -8 8" className={s.arrowLight} />
         <text x={314} y={275} className={s.labelLight}>
-          Proper Responses
+          {copy("Proper Responses")}
         </text>
       </g>
     </>

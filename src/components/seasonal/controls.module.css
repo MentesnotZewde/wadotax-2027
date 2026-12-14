@@ -1,0 +1,55 @@
+.preference {
+  position: absolute;
+  top: 22px;
+  right: 164px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 44px;
+  padding: 0 6px;
+  color: var(--primary-foreground);
+  text-transform: none;
+  font-size: 12px;
+  cursor: pointer;
+  border-radius: 8px;
+}
+.preference span {
+  width: 30px;
+  padding: 3px;
+  border-radius: 40px;
+  background: var(--brand-surface-muted);
+}
+.preference span::before {
+  content: "";
+  display: block;
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  background: var(--primary);
+}
+.preference[aria-checked="true"] span {
+  background: var(--accent);
+}
+.preference[aria-checked="true"] span::before {
+  transform: translateX(12px);
+}
+.preference:focus-visible {
+  outline: 2px solid var(--accent);
+}
+@media (max-width: 767px) {
+  .preference {
+    /* Use the copyright row as the containing block, even when legal links wrap. */
+    grid-row: 2 / 3;
+    grid-column: 1 / -1;
+    right: 0;
+    top: 50%;
+    min-height: 28px;
+    transform: translateY(-50%);
+  }
+}
+@media print {
+  .preference {
+    display: none;
+  }
+}

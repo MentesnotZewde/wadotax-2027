@@ -1,4 +1,6 @@
 "use client";
+import { Decor } from "@/components/seasonal/Seasonal";
+import { useCopy } from "@/i18n/copy";
 
 import { useEffect, useRef, useState, useSyncExternalStore } from "react";
 import Image from "next/image";
@@ -137,6 +139,8 @@ const serverTabVisible = () => false;
  * @param {{ className?: string }} props
  */
 export function BookkeepingBinderAnimation({ className = "" }) {
+  const copy = useCopy();
+
   const root = useRef(null);
   const [active, setActive] = useState(0);
   const [hovered, setHovered] = useState(false);
@@ -179,7 +183,7 @@ export function BookkeepingBinderAnimation({ className = "" }) {
     return () => window.clearTimeout(timer);
   }, [cycle, active]);
 
-  const folder = folders[active];
+  const folder = copy(folders[active]);
 
   return (
     <div
@@ -192,7 +196,7 @@ export function BookkeepingBinderAnimation({ className = "" }) {
       <div
         className={styles.files}
         role="group"
-        aria-label="Illustrative bookkeeping files"
+        aria-label={copy("Illustrative bookkeeping files")}
         onPointerEnter={(event) => {
           if (event.pointerType === "mouse") setHovered(true);
         }}
@@ -217,13 +221,14 @@ export function BookkeepingBinderAnimation({ className = "" }) {
             }}
           >
             <div className={styles.bookBack} />
+            <Decor slot="bookkeeping.binder" />
             <div className={styles.bookPages}>
               <div className={styles.document}>
                 <div className={styles.docBrand}>
                   WADOTAX <span>00{active + 1}</span>
                 </div>
                 <strong className={styles.docTitle}>{folder.document}</strong>
-                <span className={styles.docMeta}>ILLUSTRATIVE RECORD</span>
+                <span className={styles.docMeta}>{copy("ILLUSTRATIVE RECORD")}</span>
                 {folder.rows.map(([name, amount]) => (
                   <span className={styles.docRow} key={name}>
                     <span>{name}</span>
@@ -257,7 +262,7 @@ export function BookkeepingBinderAnimation({ className = "" }) {
                 {/* The second page: what we keep and why, from CRA guidance. */}
                 <div className={styles.leftPage}>
                   <div className={styles.docBrand}>
-                    CRA NOTES <span>{String(active + 1).padStart(3, "0")}</span>
+                    {copy("CRA NOTES")} <span>{String(active + 1).padStart(3, "0")}</span>
                   </div>
                   <strong className={styles.docTitle}>{folder.notes.title}</strong>
                   <ul className={styles.noteList}>
@@ -265,7 +270,7 @@ export function BookkeepingBinderAnimation({ className = "" }) {
                       <li key={line}>{line}</li>
                     ))}
                   </ul>
-                  <span className={styles.source}>Based on canada.ca record keeping</span>
+                  <span className={styles.source}>{copy("Based on canada.ca record keeping")}</span>
                 </div>
               </div>
             </div>
@@ -277,7 +282,7 @@ export function BookkeepingBinderAnimation({ className = "" }) {
         </div>
 
         <div className={styles.shelf}>
-          {folders.map((item, index) => (
+          {copy(folders).map((item, index) => (
             <button
               key={item.title}
               type="button"

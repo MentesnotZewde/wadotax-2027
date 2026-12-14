@@ -1,3 +1,5 @@
+import { Decor } from "@/components/seasonal/Seasonal";
+import { useCopy } from "@/i18n/copy";
 import Link from "next/link";
 import { ArrowRight, CalendarClock, Check } from "lucide-react";
 import { SERVICE_CTA } from "@/data/service-pages";
@@ -22,20 +24,27 @@ import styles from "./ServicePage.module.css";
 const pad = (n) => String(n).padStart(2, "0");
 
 function Actions({ page, tone = "light" }) {
+  const copy = useCopy();
+
   return (
     <div className={styles.actions} data-tone={tone}>
       <a href={page.start} target="_blank" rel="noopener noreferrer" className={styles.start}>
         <span className={styles.fill} aria-hidden="true" />
         <span className={styles.startLabel}>
-          {SERVICE_CTA.startLabel}
+          {copy(SERVICE_CTA).startLabel}
           <ArrowRight aria-hidden="true" size={18} />
         </span>
-        <span className="sr-only"> (opens a form in a new tab)</span>
+        <span className="sr-only"> {copy("(opens a form in a new tab)")}</span>
       </a>
-      <a href={SERVICE_CTA.book} target="_blank" rel="noopener noreferrer" className={styles.book}>
+      <a
+        href={copy(SERVICE_CTA).book}
+        target="_blank"
+        rel="noopener noreferrer"
+        className={styles.book}
+      >
         <CalendarClock aria-hidden="true" size={18} />
-        {SERVICE_CTA.bookLabel}
-        <span className="sr-only"> (opens the booking page in a new tab)</span>
+        {copy(SERVICE_CTA).bookLabel}
+        <span className="sr-only"> {copy("(opens the booking page in a new tab)")}</span>
       </a>
     </div>
   );
@@ -76,6 +85,7 @@ function Intro({ page, graphic }) {
         </div>
         {graphic ?? (
           <div data-reveal>
+            <Decor slot="service.checklist" />
             <Checklist items={page.intro.bullets} card />
             {page.intro.note ? <p className={styles.note}>{page.intro.note}</p> : null}
           </div>
@@ -91,6 +101,8 @@ function Intro({ page, graphic }) {
  * section named by `page.motionIn`, so every page places it differently.
  */
 export default function ServicePage({ page }) {
+  const copy = useCopy();
+
   const motion = (where) => {
     if (page.motionIn !== where) return null;
     if (page.motion === "business") return <BusinessIncome />;
@@ -120,8 +132,8 @@ export default function ServicePage({ page }) {
       >
         <div className={`${styles.wrap} ${solo ? styles.heroSolo : styles.heroGrid}`}>
           <div className={styles.heroCopy}>
-            <nav aria-label="Breadcrumb" className={styles.crumbs} data-reveal>
-              <Link href="/#services">Services</Link>
+            <nav aria-label={copy("Breadcrumb")} className={styles.crumbs} data-reveal>
+              <Link href={copy("/#services")}>Services</Link>
               <span aria-hidden="true">/</span>
               <span aria-current="page">{page.nav}</span>
             </nav>
@@ -137,6 +149,8 @@ export default function ServicePage({ page }) {
           </div>
           {solo ? null : (
             <div className={styles.heroArt}>
+              {corporateMap && <Decor slot="corporate.sky" />}
+              {craCorrespondence && <Decor slot="cra.sky" />}
               {business ? (
                 <BusinessHero />
               ) : corporateMap ? (
@@ -341,6 +355,8 @@ export default function ServicePage({ page }) {
       <section className={styles.cta} aria-labelledby="cta-title">
         <div className={styles.wrap}>
           <div className={styles.ctaPanel}>
+            <Decor slot="service.sky" />
+            <Decor slot="service.booking" />
             <div className={styles.ctaCopy} data-reveal>
               <p className={styles.ctaEyebrow}>{page.hero.title}</p>
               <h2 id="cta-title" className={styles.ctaTitle}>

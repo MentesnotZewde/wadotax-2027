@@ -1,5 +1,3 @@
-import { CAPTIONS } from "./data";
-
 const FLIP = 0.7;
 
 /**
@@ -7,7 +5,7 @@ const FLIP = 0.7;
  * stories plus staggered "ambient" tile flips with 2–4 s rests. Tile faces
  * change via callbacks, so `resetStory` restores the server markup state.
  */
-export function buildStory(root, gsap, { layout }) {
+export function buildStory(root, gsap, { layout, CAPTIONS }) {
   const q = (s) => root.querySelector(s);
   const caption = q("[data-caption]");
   const hub = q("[data-hub-glow]");
@@ -183,7 +181,7 @@ export function buildStory(root, gsap, { layout }) {
 }
 
 /** Undo everything callbacks changed, restoring the server-rendered state. */
-export function resetStory(root, gsap, tl) {
+export function resetStory(root, gsap, tl, CAPTIONS) {
   const { tiles } = tl.data;
   tl.kill();
   Object.values(tiles).forEach((tile) => {

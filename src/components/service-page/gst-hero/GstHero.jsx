@@ -1,3 +1,5 @@
+import { Decor } from "@/components/seasonal/Seasonal";
+import { useCopy } from "@/i18n/copy";
 import { useId } from "react";
 import GstHeroAnimator from "./GstHeroAnimator";
 import styles from "./GstHero.module.css";
@@ -26,6 +28,8 @@ const keys = [
 
 /** A paper-feed adding machine, not an actual calculator or tax return. */
 export default function GstHero() {
+  const copy = useCopy();
+
   const receiptClip = useId();
 
   return (
@@ -50,7 +54,7 @@ export default function GstHero() {
           <path d="M382 89H485" className={styles.ink} />
           <path d="M402 52V67M465 52V67" className={styles.ink} />
           <text x="433.5" y="81" textAnchor="middle" className={styles.micro}>
-            YOUR PERIOD
+            {copy("YOUR PERIOD")}
           </text>
           {[0, 1, 2].map((row) =>
             [0, 1, 2, 3].map((col) => (
@@ -77,7 +81,7 @@ export default function GstHero() {
             <path d="M127 151V172H148" className={styles.ink} />
             <rect x="66" y="182" width="62" height="15" rx="2" className={styles.yellow} />
             <text x="69" y="193" className={styles.micro}>
-              SALES
+              {copy("SALES")}
             </text>
             <path d="M67 211H131M67 223H121M67 235H130M67 259H107" className={styles.rule} />
           </g>
@@ -90,7 +94,7 @@ export default function GstHero() {
               className={styles.paper}
             />
             <text x="429" y="295" className={styles.micro}>
-              EXPENSES
+              {copy("EXPENSES")}
             </text>
             <path d="M429 310H480M429 322H471M429 334H479M429 354H459" className={styles.rule} />
             <circle cx="477" cy="357" r="6" className={styles.yellow} />
@@ -105,20 +109,20 @@ export default function GstHero() {
             />
             <path d="M179 44H352" className={styles.rule} />
             <text x="194" y="77" className={styles.title}>
-              GST / HST
+              {copy("GST / HST")}
             </text>
             <text x="194" y="95" className={styles.micro}>
-              REGULAR METHOD · SAMPLE
+              {copy("REGULAR METHOD · SAMPLE")}
             </text>
             <path d="M194 109H336" className={styles.rule} />
             <text x="194" y="133" className={styles.label}>
-              Collected
+              {copy("Collected")}
             </text>
             <text x="336" y="133" textAnchor="end" className={styles.amount}>
               {money(collected)}
             </text>
             <text x="194" y="157" className={styles.label}>
-              Eligible ITCs
+              {copy("Eligible ITCs")}
             </text>
             <text x="336" y="157" textAnchor="end" className={styles.amount}>
               −{money(credits)}
@@ -126,14 +130,14 @@ export default function GstHero() {
             <path d="M194 170H336" className={styles.rule} />
             <rect x="191" y="180" width="149" height="25" rx="3" className={styles.yellow} />
             <text x="198" y="197" className={styles.label}>
-              Net tax
+              {copy("Net tax")}
             </text>
             <text x="334" y="197" textAnchor="end" className={styles.amount}>
               {money(net)}
             </text>
             <path d="M197 213L201 217L209 207" className={styles.check} data-gst-check />
             <text x="219" y="218" className={styles.micro}>
-              WORKING SUMMARY
+              {copy("WORKING SUMMARY")}
             </text>
           </g>
         </g>
@@ -161,7 +165,7 @@ export default function GstHero() {
               className={id === "net" ? undefined : styles.alternate}
             >
               <text x="168" y="261" className={styles.micro}>
-                {label}
+                {copy(label)}
               </text>
               <text x="362" y="291" textAnchor="end" className={styles.readout}>
                 {value}
@@ -172,7 +176,7 @@ export default function GstHero() {
             <g key={label} data-gst-key={label}>
               <rect x={x} y={y} width="42" height="22" rx="4" className={styles.key} />
               <text x={x + 21} y={y + 16} textAnchor="middle" className={styles.keyLabel}>
-                {label}
+                {copy(label)}
               </text>
             </g>
           ))}
@@ -195,6 +199,7 @@ export default function GstHero() {
             </text>
           </g>
           <path d="M145 431H414" className={styles.rule} />
+          <Decor slot="gst.calculator" />
         </g>
 
         {[

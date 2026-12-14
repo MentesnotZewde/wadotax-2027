@@ -1,4 +1,5 @@
 "use client";
+import { useCopy } from "@/i18n/copy";
 
 import { useRef } from "react";
 import gsap from "gsap";
@@ -11,6 +12,8 @@ gsap.registerPlugin(useGSAP, DrawSVGPlugin);
 
 /** Records arrive, the machine works through the sample, and a summary prints. */
 export default function GstHeroAnimator({ children }) {
+  const copy = useCopy();
+
   const root = useRef(null);
   const ready = useLoaderDone();
 
@@ -131,10 +134,9 @@ export default function GstHeroAnimator({ children }) {
     <figure ref={root} className={styles.figure} data-gst-hero>
       {children}
       <figcaption className="sr-only">
-        Illustration: sales and expense records feed an adding machine, which prints a GST/HST
-        working summary for a reporting period. Regular-method sample only: 650 dollars collected
-        less 210 dollars in eligible input tax credits gives 440 dollars net tax, with no other
-        adjustments.
+        {copy(
+          "Illustration: sales and expense records feed an adding machine, which prints a GST/HST working summary for a reporting period. Regular-method sample only: 650 dollars collected less 210 dollars in eligible input tax credits gives 440 dollars net tax, with no other adjustments.",
+        )}
       </figcaption>
     </figure>
   );

@@ -165,7 +165,10 @@ function personal(root, gsap) {
   const label = one(root, "count");
   const progress = one(root, "progress");
   const setCount = (n) => () => {
-    label.textContent = `${n} of 3 documents`;
+    label.textContent =
+      document.documentElement.lang === "fr-CA"
+        ? `${n} document${n > 1 ? "s" : ""} sur 3`
+        : `${n} of 3 documents`;
   };
   tl.call(setCount(0), null, 0.01)
     .from(docs, {

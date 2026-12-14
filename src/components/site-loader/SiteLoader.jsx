@@ -1,4 +1,6 @@
 "use client";
+import { useCopy } from "@/i18n/copy";
+import { Decor } from "@/components/seasonal/Seasonal";
 
 import { useRef, useState } from "react";
 import gsap from "gsap";
@@ -21,7 +23,10 @@ gsap.registerPlugin(useGSAP);
  * Dispatches LOADER_DONE_EVENT on window when finished; see src/hooks/use-loader-done.js.
  */
 export default function SiteLoader({ year = 2027 }) {
+  const copy = useCopy();
+
   const [visible, setVisible] = useState(true);
+  const [logoReady, setLogoReady] = useState(false);
   const root = useRef(null);
   const yearText = useRef(null);
 
@@ -118,6 +123,7 @@ export default function SiteLoader({ year = 2027 }) {
         .to(fill, { opacity: 1, duration: 0.3 }, T0 + tW + 0.3)
         .to(ink, { opacity: 0, duration: 0.3 }, T0 + tW + 0.3)
         // 3. Letters and badge pop in; the year counts up
+        .call(() => setLogoReady(true), [], tPop)
         .to(
           pops,
           { scale: 1, rotation: 0, duration: 0.6, ease: "back.out(2.2)", stagger: 0.05 },
@@ -172,7 +178,7 @@ export default function SiteLoader({ year = 2027 }) {
       ref={root}
       data-site-loader
       role="status"
-      aria-label="Loading Wado Tax"
+      aria-label={copy("Loading Wado Tax")}
       className="fixed inset-0 z-9999 grid place-items-center overflow-hidden bg-background-alt"
     >
       {/* Brush stroke that sweeps the loader away */}
@@ -259,6 +265,7 @@ export default function SiteLoader({ year = 2027 }) {
             </text>
           </g>
         </svg>
+        {logoReady && <Decor slot="intro.logo" />}
       </div>
     </div>
   );

@@ -1,11 +1,17 @@
+import { useCopy } from "@/i18n/copy";
 import { Card, Icon, Orbit } from "./parts";
 import SceneSvg from "./SceneSvg";
 import s from "./Scenes.module.css";
 
 /** Scene 1: a customer message, a typing indicator and the WadoTax reply. */
 export default function ChatScene({ compact }) {
+  const copy = useCopy();
+
   return (
-    <SceneSvg compact={compact} label="Illustration: a customer messages WadoTax and gets a reply">
+    <SceneSvg
+      compact={compact}
+      label={copy("Illustration: a customer messages WadoTax and gets a reply")}
+    >
       <Orbit />
 
       <g data-depth="0.7" className={s.wideOnly}>
@@ -15,19 +21,19 @@ export default function ChatScene({ compact }) {
           <Icon name="chat" x={47} y={269} size={22} />
           <text fontSize="14" className={s.tb}>
             <tspan x={40} y={318}>
-              Tell us what
+              {copy("Tell us what")}
             </tspan>
             <tspan x={40} y={336}>
-              you need
+              {copy("you need")}
             </tspan>
           </text>
         </g>
-        {["Personal tax", "Business tax", "DriveTax"].map((tag, i) => (
+        {[copy("Personal tax"), copy("Business tax"), "DriveTax"].map((tag, i) => (
           <g key={tag} data-wtx="tag">
             <rect x={466} y={132 + i * 46} width={150} height={34} rx={17} className={s.card} />
             <circle cx={486} cy={149 + i * 46} r={5} className={s.yellow} />
             <text x={500} y={154 + i * 46} fontSize="13" className={s.t}>
-              {tag}
+              {copy(tag)}
             </text>
           </g>
         ))}
@@ -51,7 +57,7 @@ export default function ChatScene({ compact }) {
               WadoTax
             </text>
             <text x={276} y={103} fontSize="12" className={s.tm}>
-              Tax support team
+              {copy("Tax support team")}
             </text>
           </g>
 
@@ -59,13 +65,13 @@ export default function ChatScene({ compact }) {
             <rect x={224} y={136} width={196} height={78} rx={16} className={s.navy} />
             <text fontSize="14" className={s.tw}>
               <tspan x={238} y={161}>
-                Hi! I’m a rideshare
+                {copy("Hi! I’m a rideshare")}
               </tspan>
               <tspan x={238} y={180}>
-                driver. Can you help
+                {copy("driver. Can you help")}
               </tspan>
               <tspan x={238} y={199}>
-                with my taxes?
+                {copy("with my taxes?")}
               </tspan>
             </text>
           </g>
@@ -81,17 +87,17 @@ export default function ChatScene({ compact }) {
             <rect x={220} y={230} width={196} height={98} rx={16} className={s.alt} />
             <text fontSize="14" className={s.t}>
               <tspan x={234} y={256}>
-                Absolutely. We help
+                {copy("Absolutely. We help")}
               </tspan>
               <tspan x={234} y={275}>
-                drivers sort out
+                {copy("drivers sort out")}
               </tspan>
               <tspan x={234} y={294}>
-                income and expenses.
+                {copy("income and expenses.")}
               </tspan>
             </text>
             <text x={234} y={315} fontSize="10" className={s.tm}>
-              WadoTax · just now
+              {copy("WadoTax · just now")}
             </text>
           </g>
 

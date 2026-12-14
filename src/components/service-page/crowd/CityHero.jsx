@@ -1,3 +1,5 @@
+import { Decor } from "@/components/seasonal/Seasonal";
+import { useCopy } from "@/i18n/copy";
 import { CAST, CSS_PALETTE, ROWS, SPRITE, personSvg } from "./people";
 import CrowdCanvas from "./CrowdCanvas";
 import TorontoScene from "./TorontoScene";
@@ -30,8 +32,11 @@ const byId = Object.fromEntries(CAST.map((p) => [p.id, p]));
  * (employees, students, newcomers, families) walk past the city.
  */
 export default function CityHero() {
+  const copy = useCopy();
+
   return (
     <div className={styles.cityWrap} data-crowd>
+      <Decor slot="personal.sky" />
       <TorontoScene />
       <div className={styles.street} aria-hidden="true">
         <div className={styles.still}>
@@ -53,8 +58,9 @@ export default function CityHero() {
         <CrowdCanvas />
       </div>
       <p className="sr-only">
-        Illustration: a Toronto street with the CN Tower, City Hall and a streetcar, where
-        employees, students, newcomers and families walk by.
+        {copy(
+          "Illustration: a Toronto street with the CN Tower, City Hall and a streetcar, where employees, students, newcomers and families walk by.",
+        )}
       </p>
     </div>
   );

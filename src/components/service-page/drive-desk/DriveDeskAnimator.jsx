@@ -1,4 +1,5 @@
 "use client";
+import { useCopy } from "@/i18n/copy";
 
 import { useRef } from "react";
 import gsap from "gsap";
@@ -18,6 +19,8 @@ const STEP = 3.6; // seconds per list item
  * visible tab, after the loader; reduced motion and no-JS keep the still.
  */
 export default function DriveDeskAnimator({ children }) {
+  const copy = useCopy();
+
   const root = useRef(null);
   const ready = useLoaderDone();
 
@@ -142,11 +145,9 @@ export default function DriveDeskAnimator({ children }) {
     <figure ref={root} className={styles.figure} data-drive-desk>
       {children}
       <figcaption className="sr-only">
-        Illustration: a yellow taxi drives through the city while a card steps through what we
-        handle for drivers: platform income reported on the T2125, a logbook giving the business-use
-        share of the vehicle (sample 27,000 of 30,000 km, 90%), fuel, insurance, repairs and lease
-        claimed at that share, the business part of the phone and data bill, GST/HST registration
-        and returns, and the logbook and receipts kept ready for a CRA review.
+        {copy(
+          "Illustration: a yellow taxi drives through the city while a card steps through what we handle for drivers: platform income reported on the T2125, a logbook giving the business-use share of the vehicle (sample 27,000 of 30,000 km, 90%), fuel, insurance, repairs and lease claimed at that share, the business part of the phone and data bill, GST/HST registration and returns, and the logbook and receipts kept ready for a CRA review.",
+        )}
       </figcaption>
     </figure>
   );

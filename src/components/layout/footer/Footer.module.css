@@ -3,6 +3,9 @@
   color: var(--primary-foreground);
   overflow: clip;
 }
+.footer:has(> :global([data-seasonal="footer.sky"])) {
+  position: relative;
+}
 .inner {
   max-width: 1600px;
   margin-inline: auto;

@@ -1,4 +1,6 @@
-﻿import HowWeWorkAnimator from "./HowWeWorkAnimator";
+import { useCopy } from "@/i18n/copy";
+import { Decor } from "@/components/seasonal/Seasonal";
+import HowWeWorkAnimator from "./HowWeWorkAnimator";
 import StepIcon from "./StepIcon";
 import { DESKTOP, MOBILE } from "./route";
 import { STEPS } from "./steps";
@@ -35,7 +37,11 @@ function ProcessRoute({ geometry, steps, mobile = false }) {
     <div
       data-layout={mobile ? "mobile" : "desktop"}
       className={`${styles.route} ${mobile ? styles.mobile : styles.desktop}`}
-      style={{ aspectRatio: `${width} / ${height}` }}
+      style={{
+        aspectRatio: `${width} / ${height}`,
+        "--route-start-x": `${(start[0] / width) * 100}%`,
+        "--route-start-y": `${(start[1] / height) * 100}%`,
+      }}
     >
       <svg viewBox={`0 0 ${width} ${height}`} className={styles.line} aria-hidden="true">
         <path d={route} className={styles.track} />
@@ -43,6 +49,7 @@ function ProcessRoute({ geometry, steps, mobile = false }) {
         <RouteCap point={start} mobile={mobile} />
         <RouteCap point={end} mobile={mobile} end />
       </svg>
+      <Decor slot="home.start" />
       <ol className={styles.steps}>
         {steps.slice(0, spots.length).map((step, i) => {
           const [x, y] = spots[i];
@@ -73,17 +80,19 @@ function ProcessRoute({ geometry, steps, mobile = false }) {
   );
 }
 export default function HowWeWork({ steps = STEPS }) {
+  const copy = useCopy();
+
   return (
     <section id="how-we-work" aria-labelledby="how-we-work-title" className={styles.section}>
       <HowWeWorkAnimator className={styles.wrapper}>
         <header className={styles.header}>
-          <p className={styles.eyebrow}>Our process</p>
+          <p className={styles.eyebrow}>{copy("Our process")}</p>
           <h2 id="how-we-work-title" className={styles.heading}>
-            How we work
+            {copy("How we work")}
           </h2>
         </header>
-        <ProcessRoute geometry={DESKTOP} steps={steps} />
-        <ProcessRoute geometry={MOBILE} steps={steps} mobile />
+        <ProcessRoute geometry={DESKTOP} steps={copy(steps)} />
+        <ProcessRoute geometry={MOBILE} steps={copy(steps)} mobile />
       </HowWeWorkAnimator>
     </section>
   );

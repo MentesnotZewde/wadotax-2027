@@ -1,4 +1,5 @@
 "use client";
+import { useCopy } from "@/i18n/copy";
 
 import { useRef } from "react";
 import gsap from "gsap";
@@ -9,6 +10,8 @@ import useLoaderDone from "@/hooks/use-loader-done";
 gsap.registerPlugin(useGSAP, ScrollTrigger);
 
 export default function PeopleSceneAnimator({ className, children }) {
+  const copy = useCopy();
+
   const root = useRef(null);
   const ready = useLoaderDone();
   useGSAP(
@@ -85,7 +88,7 @@ export default function PeopleSceneAnimator({ className, children }) {
           });
           const toggle = () => {
             paused = !paused;
-            const label = paused ? "Resume illustration" : "Pause illustration";
+            const label = paused ? copy("Resume illustration") : copy("Pause illustration");
             button.setAttribute("aria-pressed", String(paused));
             button.setAttribute("aria-label", label);
             button.title = label;
@@ -119,8 +122,8 @@ export default function PeopleSceneAnimator({ className, children }) {
             el.removeAttribute("data-people-motion");
             el.removeAttribute("data-people-paused");
             button.setAttribute("aria-pressed", "false");
-            button.setAttribute("aria-label", "Pause illustration");
-            button.title = "Pause illustration";
+            button.setAttribute("aria-label", copy("Pause illustration"));
+            button.title = copy("Pause illustration");
           };
         },
       );

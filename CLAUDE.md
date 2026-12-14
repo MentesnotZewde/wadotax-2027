@@ -24,6 +24,7 @@ Guidance for Claude Code when working in this repository.
 - GSAP + ScrollTrigger (animation), Lenis (smooth scroll)
 - Framer Motion for the owner-requested testimonial deck and FAQ reply timelines only; existing sections retain GSAP.
 - Lucide React (icons)
+- next-intl 4 (Canadian English and French routing; added 2026-12-14, see Phase 15)
 - ESLint (flat config, `eslint-config-next`) + Prettier
 - React Compiler: disabled for now
 
@@ -132,7 +133,11 @@ Owner-supplied mobile screenshot and live desktop/mobile inspection on 2026-12-0
 
 ```
 src/
-  app/                routes, root layout (font loading), globals.css (design tokens)
+  app/                globals.css (design tokens) and tab icons
+  app/[locale]/       every route and the root layout (font loading), English and French
+  i18n/               routing helpers (routes.js), request config, copy hook, *-fr.json strings
+  proxy.js            canonical-locale redirects and the French preference cookie
+  components/seasonal/  seasonal decorations engine, calendar and themes (docs/seasonal.md)
   components/ui/      shadcn/ui primitives (button.jsx)
   components/home/    testimonials and FAQ server sections with small Motion client controls
   components/layout/  header, footer, section layouts
@@ -179,7 +184,7 @@ Empty folders contain a `.gitkeep`. Delete it once the folder has real files.
   - Skipped (never rendered visibly) for `prefers-reduced-motion` and JS-disabled visitors.
   - On finishing it dispatches `wadotax:loaded`. Hero animations should wait for it via `useLoaderDone()`.
 - **Phase 4 (implemented, uncommitted): homepage structure + How We Work.**
-  - Page order (`src/app/page.js`): hero → services (`#services`, see Phase 7) → who we help (`#who-we-help`, see Phase 10) → **How We Work** (`#how-we-work`) → the WadoTax experience (`#experience`, see Phase 11) → the WadoTax ecosystem (`#ecosystem`, see Phase 12) → testimonials (`#testimonials`) → FAQ (`#faq`). The layout-level footer follows.
+  - Page order (`src/app/[locale]/page.js`): hero → services (`#services`, see Phase 7) → who we help (`#who-we-help`, see Phase 10) → **How We Work** (`#how-we-work`) → the WadoTax experience (`#experience`, see Phase 11) → the WadoTax ecosystem (`#ecosystem`, see Phase 12) → testimonials (`#testimonials`) → FAQ (`#faq`). The layout-level footer follows.
   - How We Work now adapts the live Two26 services section after browser inspection on desktop and mobile. The owner's Downloads component remains the source for step content; layout follows the renewed inspiration request:
     - Compact left-aligned "Our process" label above a sentence-case "How we work" heading, aligned with the Services content column. At the owner's request on 2026-12-09, the heading uses regular Lexend 400 at 32–48px desktop / 28–36px phone instead of the large, bold, centred two-line treatment. Route and step typography remain as previously approved.
     - Original 1600 by 1880 desktop geometry: a full-width navy route starts at the top right, loops through open space, and passes through yellow icon gaps between split title words. No copied Two26 paths or artwork.
@@ -304,6 +309,9 @@ Empty folders contain a `.gitkeep`. Delete it once the folder has real files.
   - Homepage Services, Who we help and the nav Services dropdown now link to these internal pages.
   - Checked at 1440 and 390px for all seven: no horizontal overflow, no hero word breaks, no SVG label overflow, every graphic animating, no page errors. No dependencies added.
 
+- **Phase 15 (implemented, uncommitted): English and French.** Every route lives under `src/app/[locale]` (next-intl). English keeps its unprefixed URLs (rewrites in `next.config.mjs`); French uses `/fr/...`, except the legal pages, which keep the old French addresses. `src/proxy.js` redirects to the canonical address and sends a visitor whose `WADO_LANGUAGE` cookie is `fr` from `/` to `/fr`. A language switch sits in the header and mobile menu. French strings are in `src/i18n/*-fr.json`, keyed by the English source text: keep them in sync and have a bilingual tax professional review changes. `node scripts/check-locales.mjs` (against a production server on port 3000) verifies `lang`, canonical and hreflang links, the switch and the cookie redirect for all 26 pages.
+- **Phase 16 (implemented, uncommitted): seasonal decorations.** One provider with named placements across the site, an America/Toronto calendar (Christmas Dec 1–25, New Year Dec 31–Jan 1, winter Dec 26 to the end of February; Ramadan and Ethiopian New Year need approved yearly dates), a visitor opt-out in the footer and a development-only preview (`?season=`). Placements, artwork and review steps: `docs/seasonal.md`; tests: `node --test scripts/seasonal.test.mjs`. The Christmas booking Santa beside the header CTA and the route snowman at the start of How We Work use owner-supplied opaque PNGs cut out with clip paths. Santa shows in the desktop bar only from 1272px (no room beside the button at 992–1271px) and in the mobile menu. Browser-checked on all 26 pages at 1440 and 390px: no errors, failed requests or horizontal overflow.
+
 ## Decision log
 
 | Date       | Decision                                                                                                                                                     | Rationale                                                                                                                                                           |
@@ -425,3 +433,7 @@ Empty folders contain a `.gitkeep`. Delete it once the folder has real files.
 | 2026-12-11 | Share Personal Tax hero title sizing across all seven services: 60px desktop / 36px phone maximums, responsive to the copy column, with 1.02 line-height | Owner requested smaller service hero headings, including CRA Support, matching Personal Tax. One shared CSS rule removes inconsistent overrides and keeps Personal Tax unchanged |
 | 2026-12-12 | About us photos replaced with the owner-supplied set: three pre-cropped WebP letter photos (about 42 KB together, preloaded) and a founder-at-desk portrait through next/image (lazy, blurred preview) that unveils once on scroll; letter photos settle from a gentle zoom with the existing letter rise. Video playback untouched; the carousel covers were then replaced (owner follow-up) with six 560 × 667 WebP crops of the supplied photos, cards 3 and 4 later switched to the two owner-supplied portraits of women (green top, blue wall), and the 4.3 MB of temporary composites deleted. Phones (below 768px) show all seven carousel cards in a tighter fan that fits the screen, with a slightly larger centre card (owner request), and the video section fades from white to the light surface and back to white so the page flows into the milestones without a seam | Owner request; pre-cropping removes SVG offsets and cuts the hero photo weight by about 70%. Reduced motion and no-JS show the photos static. Details in docs/about-media.md |
 | 2026-12-12 | About us uses server-rendered photo lettering, a local film with chapters and transcript, and a client-side video fan. | The supplied kit keeps TikTok requests behind a play action. The shared loader gates the letter animation. See docs/about-media.md for replacement assets. |
+
+| 2026-12-14 | Canadian English and French share static routes under src/app/[locale] with next-intl. Existing English and French legal URLs stay public. Other French pages use /fr. | The owner chose two launch languages. Keep src/i18n/*-fr.json in sync with English source strings and have a bilingual tax professional review changes. Run node scripts/check-locales.mjs against the local preview. |
+
+| 2026-12-14 | Both languages use one SeasonalProvider with named placements and an America/Toronto schedule. See docs/seasonal.md. | Preserve existing timelines and the owner-supplied transparent WebPs. Visitor opt-out prevents artwork requests. Variable dates require annual approval. |

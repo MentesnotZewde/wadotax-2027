@@ -1,10 +1,13 @@
 "use client";
+import { useCopy } from "@/i18n/copy";
 
 import { useState, useRef, useEffect } from "react";
 import { Send, ArrowUpRight, Copy } from "lucide-react";
 import s from "./paper-plane.module.css";
 
 export default function PaperPlane({ to }) {
+  const copy = useCopy();
+
   const [draft, setDraft] = useState(null);
   const [folding, setFolding] = useState(false);
   const [copied, setCopied] = useState(false);
@@ -21,7 +24,7 @@ export default function PaperPlane({ to }) {
     event.preventDefault();
     const form = event.currentTarget;
     const data = Object.fromEntries(new FormData(form));
-    const subject = "WadoTax enquiry – " + data.service;
+    const subject = copy("WadoTax enquiry") + " - " + data.service;
     const body = [data.message.trim(), "", data.name.trim(), data.email, data.phone.trim()]
       .join("\r\n")
       .trim();
@@ -61,8 +64,10 @@ export default function PaperPlane({ to }) {
       <div className={s.paper} ref={card} data-folding={folding}>
         <div className={s.head}>
           <div>
-            <span>To · {to}</span>
-            <h2>{draft ? "Your draft is ready" : "Write to us"}</h2>
+            <span>
+              {copy("To ·")} {to}
+            </span>
+            <h2>{draft ? copy("Your draft is ready") : copy("Write to us")}</h2>
           </div>
           <div className={s.stamp} aria-hidden="true">
             <Send size={28} />
@@ -72,7 +77,7 @@ export default function PaperPlane({ to }) {
         <form onSubmit={prepare} hidden={!!draft} inert={folding} method="post">
           <div className={s.fields}>
             <label>
-              Full name
+              {copy("Full name")}
               <input
                 ref={edit}
                 required
@@ -80,45 +85,45 @@ export default function PaperPlane({ to }) {
                 autoComplete="name"
                 maxLength={80}
                 pattern=".*\S.*"
-                placeholder="Your name"
+                placeholder={copy("Your name")}
               />
             </label>
             <label>
-              Email address
+              {copy("Email address")}
               <input
                 required
                 name="email"
                 type="email"
                 autoComplete="email"
                 maxLength={120}
-                placeholder="you@example.ca"
+                placeholder={copy("you@example.ca")}
               />
             </label>
             <label>
-              Phone (optional)
+              {copy("Phone (optional)")}
               <input
                 name="phone"
                 type="tel"
                 autoComplete="tel"
                 maxLength={30}
-                placeholder="Your number"
+                placeholder={copy("Your number")}
               />
             </label>
             <label>
               Service
               <select required name="service" defaultValue="">
                 <option value="" disabled>
-                  Choose a service
+                  {copy("Choose a service")}
                 </option>
                 {[
-                  "Personal tax",
-                  "Business tax",
-                  "Corporate tax",
-                  "Bookkeeping",
+                  copy("Personal tax"),
+                  copy("Business tax"),
+                  copy("Corporate tax"),
+                  copy("Bookkeeping"),
                   "DriveTax",
-                  "CRA support",
-                  "GST/HST",
-                  "General question",
+                  copy("CRA support"),
+                  copy("GST/HST"),
+                  copy("General question"),
                 ].map((item) => (
                   <option key={item}>{item}</option>
                 ))}
@@ -132,23 +137,23 @@ export default function PaperPlane({ to }) {
               required
               maxLength={650}
               rows={3}
-              placeholder="How can we help?"
+              placeholder={copy("How can we help?")}
               aria-describedby="privacy"
               onChange={(e) =>
-                e.target.setCustomValidity(e.target.value.trim() ? "" : "Enter a message.")
+                e.target.setCustomValidity(e.target.value.trim() ? "" : copy("Enter a message."))
               }
             />
           </label>
-          <p id="privacy">Leave out your SIN, banking details and tax documents.</p>
+          <p id="privacy">{copy("Leave out your SIN, banking details and tax documents.")}</p>
           <button className={s.action} type="submit">
-            Prepare email <Send size={18} />
+            {copy("Prepare email")} <Send size={18} />
           </button>
-          <p>Review your draft, then send it from your email app.</p>
+          <p>{copy("Review your draft, then send it from your email app.")}</p>
         </form>
         {draft && (
           <div className={s.review}>
             <p ref={review} tabIndex={-1}>
-              Open your email app and press Send to deliver your message to {to}.
+              {copy("Open your email app and press Send to deliver your message to")} {to}.
             </p>
             <strong>{draft.subject}</strong>
             <pre tabIndex={0}>{draft.body}</pre>
@@ -156,7 +161,7 @@ export default function PaperPlane({ to }) {
               className={s.action}
               href={`mailto:${to}?subject=${encodeURIComponent(draft.subject)}&body=${encodeURIComponent(draft.body)}`}
             >
-              Open email app <ArrowUpRight size={20} />
+              {copy("Open email app")} <ArrowUpRight size={20} />
             </a>
             <div className={s.tools}>
               <button
@@ -166,21 +171,21 @@ export default function PaperPlane({ to }) {
                   requestAnimationFrame(() => edit.current?.focus());
                 }}
               >
-                Edit message
+                {copy("Edit message")}
               </button>
               <button
                 aria-live="polite"
                 onClick={async () => {
                   try {
                     await navigator.clipboard.writeText(draft.body);
-                    setCopied("Copied");
+                    setCopied(copy("Copied"));
                   } catch {
-                    setCopied("Select text to copy");
+                    setCopied(copy("Select text to copy"));
                   }
                 }}
               >
                 <Copy size={15} />
-                {copied || "Copy message"}
+                {copied || copy("Copy message")}
               </button>
             </div>
           </div>
@@ -195,7 +200,7 @@ export default function PaperPlane({ to }) {
             requestAnimationFrame(() => edit.current?.focus());
           }}
         >
-          Cancel animation
+          {copy("Cancel animation")}
         </button>
       )}
     </div>

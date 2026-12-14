@@ -1,4 +1,5 @@
 "use client";
+import { useCopy } from "@/i18n/copy";
 
 import { useEffect, useRef, useState, useSyncExternalStore } from "react";
 import gsap from "gsap";
@@ -46,6 +47,8 @@ function useMedia(query) {
  * available. Reduced motion shows each scene's complete static state.
  */
 export default function ExperienceStory({ ctaHref, ctaLabel }) {
+  const copy = useCopy();
+
   const root = useRef(null);
   const stage = useRef(null);
   const timelines = useRef([]);
@@ -222,7 +225,7 @@ export default function ExperienceStory({ ctaHref, ctaLabel }) {
     }
   };
 
-  const scene = SCENES[index];
+  const scene = copy(SCENES)[index];
   const playLabel =
     mode === "playing"
       ? "Pause story"
@@ -243,7 +246,7 @@ export default function ExperienceStory({ ctaHref, ctaLabel }) {
           data-mode={mode}
           role="group"
           aria-roledescription="carousel"
-          aria-label="The WadoTax experience story"
+          aria-label={copy("The WadoTax experience story")}
           aria-describedby="experience-story-instructions"
           tabIndex={0}
           onKeyDown={onStageKeyDown}
@@ -255,10 +258,10 @@ export default function ExperienceStory({ ctaHref, ctaLabel }) {
         >
           <div className={styles.stageBar} aria-hidden="true">
             <span className={styles.stageScene}>{scene.label}</span>
-            <span className={styles.stageTag}>Illustrative</span>
+            <span className={styles.stageTag}>{copy("Illustrative")}</span>
           </div>
           <div className={styles.art}>
-            {SCENES.map((s, i) => {
+            {copy(SCENES).map((s, i) => {
               const Art = ART[s.id];
               const active = i === index;
               return (
@@ -270,7 +273,7 @@ export default function ExperienceStory({ ctaHref, ctaLabel }) {
                   aria-hidden={!active}
                   role="group"
                   aria-roledescription="slide"
-                  aria-label={`${s.title}, scene ${i + 1} of ${SCENES.length}`}
+                  aria-label={`${s.title}, ${copy("scene")} ${i + 1} / ${SCENES.length}`}
                 >
                   <Art compact={compact} />
                 </div>
@@ -278,21 +281,25 @@ export default function ExperienceStory({ ctaHref, ctaLabel }) {
             })}
           </div>
         </div>
-        <div className={styles.scenePicker} role="group" aria-label="Explore the experience">
-          {SCENES.map((s, i) => (
+        <div
+          className={styles.scenePicker}
+          role="group"
+          aria-label={copy("Explore the experience")}
+        >
+          {copy(SCENES).map((s, i) => (
             <button
               key={s.id}
               type="button"
               className={styles.sceneDot}
               aria-pressed={i === index}
-              aria-label={`Show scene: ${s.title}`}
+              aria-label={`${copy("Show scene")} ${s.title}`}
               title={s.title}
               onClick={() => choose(i)}
             />
           ))}
         </div>
         <p id="experience-story-instructions" className="sr-only">
-          Choose a scene below, swipe, or use the left and right arrow keys to explore.
+          {copy("Choose a scene below, swipe, or use the left and right arrow keys to explore.")}
         </p>
       </div>
 
@@ -309,16 +316,16 @@ export default function ExperienceStory({ ctaHref, ctaLabel }) {
               className={styles.play}
               onClick={toggle}
               aria-pressed={mode === "playing"}
-              aria-label={playLabel}
+              aria-label={copy(playLabel)}
             >
               <PlayIcon aria-hidden="true" className={styles.controlIcon} />
-              {playLabel.replace(" story", "")}
+              {copy(playLabel.replace(" story", ""))}
             </button>
           )}
           <a href={ctaHref} target="_blank" rel="noopener noreferrer" className={styles.cta}>
             <span className={styles.ctaFill} aria-hidden="true" />
             <span className={styles.ctaLabel}>{ctaLabel}</span>
-            <span className="sr-only"> (opens WhatsApp in a new tab)</span>
+            <span className="sr-only"> {copy("(opens WhatsApp in a new tab)")}</span>
           </a>
         </div>
       </div>

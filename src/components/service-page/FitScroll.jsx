@@ -1,4 +1,5 @@
 "use client";
+import { useCopy } from "@/i18n/copy";
 
 import { useRef, useState } from "react";
 import Image from "next/image";
@@ -25,6 +26,8 @@ const MOTION = "(prefers-reduced-motion: no-preference)";
  * smaller photo beside the title with the description below.
  */
 export default function FitScroll({ cards, children }) {
+  const copy = useCopy();
+
   const root = useRef(null);
   const track = useRef(null);
   const trigger = useRef(null);
@@ -99,7 +102,7 @@ export default function FitScroll({ cards, children }) {
           {children}
           <div className={styles.stage}>
             {enhanced ? (
-              <ol className={styles.list} aria-label="Who this service is for">
+              <ol className={styles.list} aria-label={copy("Who this service is for")}>
                 {cards.map((card, i) => (
                   <li key={card.title}>
                     <button

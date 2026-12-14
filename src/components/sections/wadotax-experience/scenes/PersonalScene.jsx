@@ -1,13 +1,16 @@
+import { useCopy } from "@/i18n/copy";
 import { Card, Check, Icon, Lines, Orbit } from "./parts";
 import SceneSvg from "./SceneSvg";
 import s from "./Scenes.module.css";
 
 function Box({ x, y, label }) {
+  const copy = useCopy();
+
   return (
     <g>
       <rect x={x} y={y} width={58} height={34} rx={6} className={s.hair} />
       <text x={x + 7} y={y + 13} fontSize="9" className={s.tm}>
-        {label}
+        {copy(label)}
       </text>
       <rect x={x + 7} y={y + 20} width={40} height={6} rx={3} className={s.faint} />
     </g>
@@ -15,6 +18,8 @@ function Box({ x, y, label }) {
 }
 
 function Slip({ x, y, rot, title, lines, boxes, target }) {
+  const copy = useCopy();
+
   const cx = x + 73;
   const cy = y + 92;
   return (
@@ -28,10 +33,10 @@ function Slip({ x, y, rot, title, lines, boxes, target }) {
           </text>
           <text fontSize="10" className={s.tm}>
             <tspan x={x + 12} y={y + 62}>
-              {lines[0]}
+              {copy(lines[0])}
             </tspan>
             <tspan x={x + 12} y={y + 75}>
-              {lines[1]}
+              {copy(lines[1])}
             </tspan>
           </text>
           <Box x={x + 12} y={y + 86} label={boxes[0]} />
@@ -58,13 +63,17 @@ const FOLDER = [320, 330];
 
 /** Scene 3: T4, T2202 and a receipt float in, then file into a secure upload. */
 export default function PersonalScene({ compact }) {
+  const copy = useCopy();
+
   const rx = 408;
   const ry = 40;
   return (
     <SceneSvg
       compact={compact}
       mobileBox="80 0 480 460"
-      label="Illustration: a T4 slip, a T2202 tuition form and a receipt are collected into a secure upload, three of three documents"
+      label={copy(
+        "Illustration: a T4 slip, a T2202 tuition form and a receipt are collected into a secure upload, three of three documents",
+      )}
     >
       <Orbit />
       <Slip
@@ -90,7 +99,7 @@ export default function PersonalScene({ compact }) {
           <g transform={`rotate(7 ${rx + 67} ${ry + 90})`}>
             <path d={receiptPath(rx, ry, 134, 180)} className={s.card} filter="url(#wtx-soft)" />
             <text x={rx + 16} y={ry + 32} fontSize="18" className={s.tb}>
-              Receipt
+              {copy("Receipt")}
             </text>
             <Lines x={rx + 16} y={ry + 50} widths={[100, 74, 88, 64, 92]} gap={13} />
             <rect x={rx + 16} y={ry + 124} width={102} height={1.5} className={s.faint} />
@@ -108,10 +117,10 @@ export default function PersonalScene({ compact }) {
           <rect x={172} y={284} width={56} height={56} rx={14} className={s.navy} />
           <Icon name="lock" x={185} y={297} size={30} className={s.iconYellow} />
           <text x={244} y={306} fontSize="19" className={s.tb}>
-            Secure upload
+            {copy("Secure upload")}
           </text>
           <text data-wtx="count" x={244} y={328} fontSize="12" className={s.tm}>
-            3 of 3 documents
+            {copy("3 of 3 documents")}
           </text>
           <Check data-wtx="done" cx={460} cy={298} r={14} />
           <rect x={172} y={356} width={296} height={10} rx={5} className={s.alt} />
@@ -138,7 +147,7 @@ export default function PersonalScene({ compact }) {
                 textAnchor="middle"
                 className={s.t}
               >
-                {chip.label}
+                {copy(chip.label)}
               </text>
             </g>
           ))}

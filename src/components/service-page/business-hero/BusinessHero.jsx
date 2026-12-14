@@ -1,8 +1,12 @@
+import { Decor } from "@/components/seasonal/Seasonal";
+import { useCopy } from "@/i18n/copy";
 import BusinessHeroAnimator from "./BusinessHeroAnimator";
 import styles from "./BusinessHero.module.css";
 
 /** An original paper-and-folder illustration, built in the brand's line style. */
 export default function BusinessHero() {
+  const copy = useCopy();
+
   return (
     <BusinessHeroAnimator>
       <div className={styles.composition} aria-hidden="true">
@@ -38,7 +42,7 @@ export default function BusinessHero() {
             />
             <path d="M20 8V1H43V8" className={styles.line} />
             <text x="25" y="39" className={styles.smallLabel}>
-              INVOICE
+              {copy("INVOICE")}
             </text>
             <path d="M26 56H96M26 69H84M26 82H91" className={styles.fineLine} />
             <path d="M26 103H96" className={styles.line} />
@@ -56,7 +60,7 @@ export default function BusinessHero() {
             />
             <path d="M94 7V22H108" className={styles.line} />
             <text x="18" y="49" className={styles.smallLabel}>
-              RECEIPTS
+              {copy("RECEIPTS")}
             </text>
             <path d="M19 66H89M19 80H74M19 94H84" className={styles.fineLine} />
             <path d="M19 112H52" className={styles.line} />
@@ -65,6 +69,7 @@ export default function BusinessHero() {
         </div>
 
         <div className={styles.folder} data-folder>
+          <Decor slot="business.folder" />
           <svg viewBox="0 0 320 340">
             <path
               d="M20 100V77Q20 65 32 65H111L133 85H293Q306 85 306 98V317Q306 330 292 330H33Q20 330 20 317Z"
@@ -81,10 +86,10 @@ export default function BusinessHero() {
             />
             <rect x="39" y="19" width="231" height="278" rx="10" className={styles.paper} />
             <text x="59" y="60" className={styles.fileTitle}>
-              Business tax
+              {copy("Business tax")}
             </text>
             <text x="59" y="81" className={styles.fileSubtitle}>
-              THE EVERYDAY, ORGANIZED.
+              {copy("THE EVERYDAY, ORGANIZED.")}
             </text>
             <path d="M59 101H250" className={styles.rule} />
 
@@ -95,7 +100,7 @@ export default function BusinessHero() {
             ].map(({ label, y, width }) => (
               <g key={label}>
                 <text x="60" y={y} className={styles.rowLabel}>
-                  {label}
+                  {copy(label)}
                 </text>
                 <rect
                   x="60"
@@ -124,7 +129,7 @@ export default function BusinessHero() {
             />
             <image href="/brand/wadotax-logo.svg" x="32" y="270" width="36" height="40" />
             <text x="85" y="294" className={styles.folderLabel}>
-              YOUR TAX FILE
+              {copy("YOUR TAX FILE")}
             </text>
             <g data-seal>
               <circle cx="266" cy="288" r="23" className={styles.navy} />

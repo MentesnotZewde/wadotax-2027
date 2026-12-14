@@ -1,4 +1,4 @@
-import Link from "next/link";
+import { LanguageLink } from "@/components/site-header/LanguageSwitch";
 import styles from "./LegalPage.module.css";
 
 const UI = {
@@ -46,16 +46,15 @@ export default function LegalPage({ doc, languages }) {
             {languages.map((l) => {
               const current = l.lang === doc.lang;
               return (
-                <Link
+                <LanguageLink
                   key={l.lang}
                   href={l.href}
-                  lang={l.lang}
-                  hrefLang={l.lang}
+                  target={l.lang.split("-")[0]}
                   aria-current={current ? "page" : undefined}
                   className={styles.switchLink}
                 >
                   {l.label}
-                </Link>
+                </LanguageLink>
               );
             })}
           </nav>

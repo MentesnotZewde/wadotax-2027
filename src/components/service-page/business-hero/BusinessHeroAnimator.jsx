@@ -1,4 +1,5 @@
 "use client";
+import { useCopy } from "@/i18n/copy";
 
 import { useRef } from "react";
 import gsap from "gsap";
@@ -11,6 +12,8 @@ gsap.registerPlugin(useGSAP, DrawSVGPlugin);
 
 /** One entrance, followed by a calm, automatic paper-and-checkmark loop. */
 export default function BusinessHeroAnimator({ children }) {
+  const copy = useCopy();
+
   const root = useRef(null);
   const ready = useLoaderDone();
 
@@ -137,8 +140,9 @@ export default function BusinessHeroAnimator({ children }) {
     <figure ref={root} className={styles.figure} data-business-art>
       {children}
       <figcaption className="sr-only">
-        Illustration: invoices and receipts come together in a business tax folder beside a
-        calculator.
+        {copy(
+          "Illustration: invoices and receipts come together in a business tax folder beside a calculator.",
+        )}
       </figcaption>
     </figure>
   );

@@ -1,3 +1,4 @@
+import { useCopy } from "@/i18n/copy";
 import { Card, Check, Lines, Orbit } from "./parts";
 import SceneSvg from "./SceneSvg";
 import s from "./Scenes.module.css";
@@ -14,11 +15,15 @@ const money = (n) => `$${n.toLocaleString("en-CA")}`;
 
 /** Scene 4: invoices, expenses, bookkeeping and GST/HST assemble into a dashboard. */
 export default function BusinessScene({ compact }) {
+  const copy = useCopy();
+
   const trend = BARS.map((h, i) => `${i ? "L" : "M"}${161 + i * 36} ${BASE - h - 14}`).join(" ");
   return (
     <SceneSvg
       compact={compact}
-      label="Illustration: invoices, expenses, bookkeeping and GST/HST records come together in a business overview dashboard with sample figures"
+      label={copy(
+        "Illustration: invoices, expenses, bookkeeping and GST/HST records come together in a business overview dashboard with sample figures",
+      )}
     >
       <Orbit />
 
@@ -27,10 +32,10 @@ export default function BusinessScene({ compact }) {
           <g transform="rotate(-8 74 306)">
             <Card x={18} y={236} w={112} h={140} r={12} />
             <text x={32} y={262} fontSize="14" className={s.tb}>
-              Invoice
+              {copy("Invoice")}
             </text>
             <text x={32} y={278} fontSize="10" className={s.tm}>
-              No. 1042
+              {copy("No. 1042")}
             </text>
             <Lines x={32} y={292} widths={[80, 62, 72, 50]} />
             <rect x={32} y={348} width={46} height={8} rx={4} className={s.yellow} />
@@ -41,7 +46,7 @@ export default function BusinessScene({ compact }) {
             <rect x={520} y={70} width={112} height={72} rx={12} className={s.navy} />
             <rect x={534} y={84} width={22} height={16} rx={4} className={s.yellow} />
             <text x={534} y={120} fontSize="11" className={s.twb}>
-              Expense card
+              {copy("Expense card")}
             </text>
             <text x={534} y={134} fontSize="10" className={s.tl}>
               •••• 4821
@@ -57,11 +62,11 @@ export default function BusinessScene({ compact }) {
             <circle key={cx} cx={cx} cy={62} r={4} className={s.faint} />
           ))}
           <text x={134} y={96} fontSize="18" className={s.tb}>
-            Business overview
+            {copy("Business overview")}
           </text>
           <rect x={426} y={80} width={84} height={24} rx={12} className={s.alt} />
           <text x={468} y={96} fontSize="10" textAnchor="middle" className={s.t}>
-            Sample data
+            {copy("Sample data")}
           </text>
           <rect x={134} y={112} width={374} height={1.5} className={s.faint} />
         </g>
@@ -72,7 +77,7 @@ export default function BusinessScene({ compact }) {
             <g key={kpi.label} data-wtx="tile" data-from={i - 1}>
               <rect x={x} y={124} width={118} height={62} rx={12} className={s.surface} />
               <text x={x + 12} y={144} fontSize="10" className={s.tm}>
-                {kpi.label}
+                {copy(kpi.label)}
               </text>
               <text
                 data-wtx="kpi"
@@ -91,7 +96,7 @@ export default function BusinessScene({ compact }) {
         <g data-wtx="tile" data-from="-1">
           <rect x={134} y={202} width={240} height={160} rx={12} className={s.surface} />
           <text x={146} y={222} fontSize="11" className={s.tm}>
-            Monthly income
+            {copy("Monthly income")}
           </text>
           <rect x={146} y={BASE} width={216} height={1.5} className={s.faint} />
           {BARS.map((h, i) => (
@@ -112,12 +117,12 @@ export default function BusinessScene({ compact }) {
         <g data-wtx="tile" data-from="1">
           <rect x={386} y={202} width={122} height={160} rx={12} className={s.surface} />
           <text x={398} y={222} fontSize="12" className={s.tb}>
-            Bookkeeping
+            {copy("Bookkeeping")}
           </text>
-          {["Invoices", "Expenses", "GST/HST"].map((row, i) => (
+          {[copy("Invoices"), "Expenses", copy("GST/HST")].map((row, i) => (
             <g key={row} data-wtx="row">
               <text x={398} y={256 + i * 34} fontSize="11" className={s.t}>
-                {row}
+                {copy(row)}
               </text>
               <Check data-wtx="tick" cx={490} cy={252 + i * 34} r={9} />
             </g>
