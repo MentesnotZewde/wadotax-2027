@@ -11,6 +11,7 @@ import styles from "./decor.module.css";
 gsap.registerPlugin(useGSAP);
 const Gestures = dynamic(() => import("./Gestures"));
 const WinterCharacter = dynamic(() => import("./WinterCharacter"));
+const Garland = dynamic(() => import("./Garland"));
 const serverMatch = () => false;
 function useMedia(query) {
   const subscribe = useCallback(
@@ -107,6 +108,9 @@ function Artwork({ name, slot, paused, options, layout, reduced, phone }) {
   const src = art.file ? "/seasonal/" + art.file : null;
   if (name === "host" || name === "guide") {
     return <span {...shared}>{near && <WinterCharacter name={name} src={src} />}</span>;
+  }
+  if (name === "garland" || name === "hangers") {
+    return <span {...shared}>{near && <Garland phone={phone} part={name} />}</span>;
   }
   if (layout.svg) {
     // Coordinates are local to the original animated SVG group.

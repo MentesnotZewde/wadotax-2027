@@ -11,6 +11,7 @@ export const settings = {
     swing: true,
     peek: true,
     invite: true,
+    twinkle: true,
     santaWave: false,
     snowmanWave: false,
     blink: false,
@@ -21,11 +22,13 @@ export const settings = {
 
 // Inclusive, in priority order. Use full YYYY-MM-DD pairs for approved annual
 // Ramadan and Ethiopian New Year dates. Neither is inferred from the visitor's clock.
+// Christmas runs December 1 to January 31 (owner request 2026-12-14), with
+// New Year taking priority on December 31 and January 1.
 export const schedule = [
   ["12-31", "01-01", "new-year"],
-  ["12-01", "12-25", "christmas"],
+  ["12-01", "01-31", "christmas"],
   // Inclusive month/day comparison covers the 29th only in leap years.
-  ["12-26", "02-29", "winter"],
+  ["02-01", "02-29", "winter"],
 ];
 
 const toronto = new Intl.DateTimeFormat("en-CA", {

@@ -54,6 +54,7 @@ function AboutPage() {
       </div>
       <AboutTabs mission={<Mission />} journey={<Story />} approach={<Approach />} />
       <section id="watch" className={styles.watch}>
+        <Decor slot="about.snowman" />
         <h2>{copy("Beyond tax season.")}</h2>
         <p>{copy("Join Mustefa behind the mic, on the road and at our Toronto office.")}</p>
         <VideoFan />
@@ -64,6 +65,7 @@ function AboutPage() {
           rel="noopener noreferrer"
         >
           {copy("See all videos")} <ArrowUpRight size={17} />
+          <Decor slot="about.link" />
         </a>
       </section>
       <Milestones />

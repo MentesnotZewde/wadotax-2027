@@ -15,13 +15,13 @@ test("Toronto midnights, inclusive ranges and New Year priority", () => {
   for (const [iso, expected] of Object.entries({
     "2026-12-01T04:59:59Z": "none",
     "2026-12-01T05:00:00Z": "christmas",
-    "2026-12-26T04:59:59Z": "christmas",
-    "2026-12-26T05:00:00Z": "winter",
-    "2026-12-31T04:59:59Z": "winter",
+    "2026-12-26T05:00:00Z": "christmas",
+    "2026-12-31T04:59:59Z": "christmas",
     "2026-12-31T05:00:00Z": "new-year",
     "2027-01-02T04:59:59Z": "new-year",
-    "2027-01-02T05:00:00Z": "winter",
-    "2027-01-06T05:00:00Z": "winter",
+    "2027-01-02T05:00:00Z": "christmas",
+    "2027-02-01T04:59:59Z": "christmas",
+    "2027-02-01T05:00:00Z": "winter",
     "2027-03-01T04:59:59Z": "winter",
     "2027-03-01T05:00:00Z": "none",
     "2028-02-29T12:00:00Z": "winter",
@@ -71,7 +71,9 @@ test("the winter landscape and Santa placements can be switched independently", 
     assert.equal(asset(season, "home.ground"), "snowfield");
     assert.equal(asset(season, "footer.ground"), "snowbank");
     assert.equal(asset(season, "footer.sky", ["footer.ground"]), "snow");
-    assert.equal(Object.values(themes[season]).filter((art) => art === "snowman").length, 1);
+    // One snowman on the home page; other pages may have their own.
+    const home = Object.entries(themes[season]).filter(([slot]) => slot.startsWith("home."));
+    assert.equal(home.filter(([, art]) => art === "snowman").length, 1);
   }
 });
 test("the logo hat plays during the Christmas intro independently of the heading", () => {
@@ -95,6 +97,7 @@ test("scheduled themes, named slots and local artwork resolve", () => {
         assert.ok(positions[slot].flakes > 0);
         continue;
       }
+      if (!artwork[name].file) continue; // drawn inline
       assert.ok(
         readFileSync(new URL("../public/seasonal/" + fileFor(name), import.meta.url)).length,
       );

@@ -11,6 +11,7 @@ const effectNames = {
   swing: "Ornament sway",
   peek: "Santa entrance",
   invite: "Santa’s booking gesture",
+  twinkle: "Garland lights",
   santaWave: "Santa wave",
   snowmanWave: "Snowman wave",
   blink: "Snowman blink",

@@ -1,5 +1,6 @@
 "use client";
 import { useCopy } from "@/i18n/copy";
+import { Decor } from "@/components/seasonal/Seasonal";
 import { useState, useRef, useEffect } from "react";
 import Image from "next/image";
 import { ArrowLeft, ArrowRight, Play, X } from "lucide-react";
@@ -64,6 +65,8 @@ export default function VideoFan() {
           start.current = null;
         }}
       >
+        <Decor slot="about.hangers" />
+        <Decor slot="about.garland" />
         {videos.map(({ id, title, image, width, height, crop }, i) => {
           const pos = ((i - index + count + 3) % count) - 3,
             d = Math.abs(pos);
