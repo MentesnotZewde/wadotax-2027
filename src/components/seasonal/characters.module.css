@@ -80,6 +80,9 @@
   .words > span:first-child {
     display: none;
   }
+  .words[data-one] > span:first-child {
+    display: inline;
+  }
   .words > span + span {
     display: inline;
   }

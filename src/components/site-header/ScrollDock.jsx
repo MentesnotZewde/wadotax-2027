@@ -303,7 +303,12 @@ export default function ScrollDock() {
   }, []);
 
   return (
-    <nav ref={dockRef} aria-label={copy("Quick navigation")} className={styles.dock}>
+    <nav
+      ref={dockRef}
+      aria-label={copy("Quick navigation")}
+      className={styles.dock}
+      suppressHydrationWarning
+    >
       <ul>
         {copy(NAV_ITEMS).map((item) => (
           <li key={item.href}>

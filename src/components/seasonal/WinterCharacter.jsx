@@ -43,13 +43,18 @@ const sleeve = `M425 464 Q241 537 285 667 Q255 726 320 762
 // The patch underneath the moving mitten uses the adjacent red fabric.
 const coat = "M427 566 Q375 690 391 777 L465 787 L465 594Z";
 
+// Santa appears as the booking host (header button) and as the presenter in
+// the service pages' "Is it right for you?" story. Both reuse one image.
+const SANTA = { host: 128, presenter: 160 };
+
 export default function WinterCharacter({ name, src }) {
   const id = useId().replace(/[^a-zA-Z0-9]/g, "");
   const [ready, setReady] = useState(false);
   const fr = useLocale() === "fr";
+  const santa = Object.hasOwn(SANTA, name);
   const host = name === "host";
-  const masks = host ? { body, coat, sleeve } : { guide };
-  const size = host ? 128 : 256;
+  const masks = santa ? { body, coat, sleeve } : { guide };
+  const size = santa ? SANTA[name] : 256;
   return (
     <>
       <svg className={styles.defs} width="0" height="0" focusable="false">
@@ -76,6 +81,11 @@ export default function WinterCharacter({ name, src }) {
             </span>
           ))}
         </span>
+        {name === "presenter" && (
+          <span className={styles.words} data-one="">
+            <span>{fr ? "Vous vous reconnaissez ?" : "Sound like you?"}</span>
+          </span>
+        )}
         {host && (
           <>
             <span className={styles.words}>

@@ -4,6 +4,10 @@ export const artwork = {
   hat: { file: "hat.webp", width: 590, height: 410, motion: "settle" },
   santa: { file: "santa.webp", width: 620, height: 490, motion: "peek" },
   host: { file: "booking-santa.png", width: 1254, height: 1254, motion: "invite" },
+  // The same Santa cut-out presents the service pages' fit story.
+  presenter: { file: "booking-santa.png", width: 1254, height: 1254 },
+  // Composite scene drawn by FitScene.jsx (tree, gifts and presenter).
+  fitScene: { width: 300, height: 150, motion: "invite" },
   guide: { file: "route-snowman.png", width: 1254, height: 1254 },
   snowman: { file: "snowman.webp", width: 510, height: 626 },
   tree: { file: "tree.webp", width: 452, height: 626 },
@@ -45,6 +49,8 @@ export const positions = {
   "about.hangers": { label: "Ornaments on the garland" },
   "about.link": { label: "See all videos holly" },
   "service.checklist": { label: "Checklist Santa" },
+  "service.fit": { label: "Fit story Santa and tree", media: "(min-width: 1100px)" },
+  "service.fitStage": { label: "Fit story Santa (compact)", media: "(max-width: 1099px)" },
   "service.booking": { label: "Booking card Santa" },
   "service.sky": { label: "Booking card snow", flakes: 19 },
   "personal.sky": { label: "Toronto street", flakes: 34 },
@@ -112,6 +118,8 @@ export const themes = {
     "home.friend": "snowman",
     "home.service": "santa",
     "service.checklist": "santa",
+    "service.fit": "fitScene",
+    "service.fitStage": "fitScene",
     "service.booking": "santa",
     "about.wordmark": "hat",
     "about.frame": "holly",

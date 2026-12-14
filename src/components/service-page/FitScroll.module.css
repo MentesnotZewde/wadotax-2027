@@ -664,3 +664,12 @@
     row-gap: 14px;
   }
 }
+
+/* Seasonal scene anchors (see components/seasonal). */
+.pin,
+.stage {
+  position: relative;
+}
+.root[data-enhanced] .pin {
+  position: sticky;
+}

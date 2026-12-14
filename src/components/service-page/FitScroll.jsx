@@ -10,6 +10,7 @@ import { Check } from "lucide-react";
 import { IMAGE_BLURS } from "@/data/image-blurs";
 import { FIT_ICONS } from "./icons";
 import styles from "./FitScroll.module.css";
+import { Decor } from "@/components/seasonal/Seasonal";
 
 gsap.registerPlugin(useGSAP, ScrollTrigger);
 
@@ -100,6 +101,7 @@ export default function FitScroll({ cards, children }) {
         <div ref={pin} className={styles.pin}>
           {/* The section heading pins with the story and leaves with it. */}
           {children}
+          <Decor slot="service.fit" />
           <div className={styles.stage}>
             {enhanced ? (
               <ol className={styles.list} aria-label={copy("Who this service is for")}>
@@ -191,6 +193,7 @@ export default function FitScroll({ cards, children }) {
               })}
             </div>
 
+            {enhanced ? <Decor slot="service.fitStage" /> : null}
             {enhanced ? (
               <div className={styles.dashes} aria-hidden="true">
                 {cards.map((card, i) => (

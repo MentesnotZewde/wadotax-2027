@@ -148,6 +148,28 @@ span.art {
   transform: translate(-97%, -93%);
 }
 
+/* Service pages, "Is it right for you?": beside the heading on desktop; a
+   compact scene under the progress dashes on tablets and phones. */
+.layer[data-seasonal="service.fit"] {
+  --size: clamp(240px, 20vw, 300px);
+  top: clamp(22px, 5svh, 58px);
+  right: 0;
+}
+/* Below the dashes, where the story has no text; it stays inside the next
+   section's top padding once the story unpins. */
+.layer[data-seasonal="service.fitStage"] {
+  --size: 140px;
+  top: calc(100% + 6px);
+  right: 1%;
+}
+@media (max-width: 767px) {
+  .layer[data-seasonal="service.fitStage"] {
+    --size: 100px;
+    top: calc(100% + 2px);
+    right: 0;
+  }
+}
+
 /* Use the existing illustration's baseline at every size. Negative layers are
    contained by the translated people anchor, behind its untouched parallax. */
 .layer[data-seasonal="home.west"],

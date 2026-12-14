@@ -173,10 +173,14 @@ export default function SiteLoader({ year = 2027 }) {
     </g>
   );
 
+  // suppressHydrationWarning (here, on the mobile menu and on the scroll dock):
+  // some browser extensions add inline styles to fixed elements before React
+  // hydrates. None of these render a style prop, so the difference is harmless.
   return (
     <div
       ref={root}
       data-site-loader
+      suppressHydrationWarning
       role="status"
       aria-label={copy("Loading Wado Tax")}
       className="fixed inset-0 z-9999 grid place-items-center overflow-hidden bg-background-alt"

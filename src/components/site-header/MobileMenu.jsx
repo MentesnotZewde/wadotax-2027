@@ -139,6 +139,7 @@ export default function MobileMenu() {
 
       <div
         id="site-menu"
+        suppressHydrationWarning
         ref={menuRef}
         data-open={open}
         inert={!open}
