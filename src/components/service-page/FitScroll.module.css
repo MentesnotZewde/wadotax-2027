@@ -523,6 +523,31 @@
   background: var(--primary);
 }
 
+/* Large monitors: the story grows with the window height (up to a 368 × 460
+   photo) and the text steps up with it. */
+@media (min-width: 1400px) and (min-height: 880px) {
+  .root[data-enhanced] {
+    --story-h: clamp(480px, calc(100svh - 380px), 610px);
+  }
+  .root[data-enhanced] .stage {
+    grid-template-columns: 230px minmax(0, 1.25fr) minmax(0, 1fr);
+  }
+  .root[data-enhanced] .visual {
+    width: clamp(296px, calc((var(--story-h) - 110px) * 0.8), 368px);
+  }
+  .root[data-enhanced] .title {
+    font-size: 24px;
+  }
+  .root[data-enhanced] .body {
+    font-size: 16px;
+  }
+  .root[data-enhanced] .points,
+  .root[data-enhanced] .caption,
+  .listItem {
+    font-size: 15px;
+  }
+}
+
 /* Tablet: photo left, description right; the name list is dropped. */
 @media (max-width: 1023px) {
   .root[data-enhanced] .list {

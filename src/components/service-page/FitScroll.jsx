@@ -44,42 +44,63 @@ export default function FitScroll({ cards, children }) {
       const mm = gsap.matchMedia();
       mm.add(MOTION, () => {
         setEnhanced(true);
-        // Pin just below a sticky header (phones and tablets). If the block
-        // is taller than the space left, pin it by its bottom edge instead.
-        const measure = () => {
-          const header = document.querySelector("[data-site-header]");
-          const position = header ? getComputedStyle(header).position : "";
-          const offset = position === "sticky" || position === "fixed" ? header.offsetHeight : 0;
-          const height = pin.current?.offsetHeight ?? 0;
-          pinTop.current = Math.round(Math.min(offset, innerHeight - height));
-          root.current?.style.setProperty("--pin-top", `${pinTop.current}px`);
-        };
-        ScrollTrigger.addEventListener("refreshInit", measure);
-        // Wait a frame so the enhanced (taller) layout is in place.
-        const id = requestAnimationFrame(() => {
-          measure();
-          trigger.current = ScrollTrigger.create({
-            trigger: track.current,
-            // The block sticks for exactly the spacer's height.
-            start: () => `top ${pinTop.current}px`,
-            end: () => `+=${spacer.current?.offsetHeight ?? 0}`,
-            invalidateOnRefresh: true,
-            onUpdate: (self) => setActive(Math.min(count - 1, Math.floor(self.progress * count))),
-          });
-          ScrollTrigger.refresh();
-        });
         return () => {
-          ScrollTrigger.removeEventListener("refreshInit", measure);
-          cancelAnimationFrame(id);
-          trigger.current?.kill();
-          trigger.current = null;
           setEnhanced(false);
           setActive(0);
         };
       });
       return () => mm.revert();
     },
-    { scope: root, dependencies: [count] },
+    { scope: root },
+  );
+
+  // Runs after the enhanced layout is committed: measuring the plain cards
+  // instead would pin the story far too high.
+  useGSAP(
+    () => {
+      if (!enhanced) return;
+      let measured = 0;
+      // Pin in the middle of the space below any sticky header, so tall
+      // screens have no empty area under the story. Phones pin just below
+      // the header. If the block is taller than the space left, pin it by
+      // its bottom edge instead.
+      const measure = () => {
+        const header = document.querySelector("[data-site-header]");
+        const position = header ? getComputedStyle(header).position : "";
+        const offset = position === "sticky" || position === "fixed" ? header.offsetHeight : 0;
+        measured = pin.current.offsetHeight;
+        const free = innerHeight - offset - measured;
+        const centre = free > 0 && matchMedia("(min-width: 768px)").matches;
+        // Count the block's own top padding as part of the space above it.
+        const padding = parseFloat(getComputedStyle(pin.current).paddingTop);
+        const shift = centre ? Math.max(0, (free - padding) / 2) : Math.min(0, free);
+        pinTop.current = Math.round(offset + shift);
+        root.current.style.setProperty("--pin-top", `${pinTop.current}px`);
+      };
+      measure();
+      ScrollTrigger.addEventListener("refreshInit", measure);
+      trigger.current = ScrollTrigger.create({
+        trigger: track.current,
+        // The block sticks for exactly the spacer's height.
+        start: () => `top ${pinTop.current}px`,
+        end: () => `+=${spacer.current?.offsetHeight ?? 0}`,
+        invalidateOnRefresh: true,
+        onUpdate: (self) => setActive(Math.min(count - 1, Math.floor(self.progress * count))),
+      });
+      ScrollTrigger.refresh();
+      // Late height changes, such as the web font arriving.
+      const observer = new ResizeObserver(() => {
+        if (pin.current && pin.current.offsetHeight !== measured) ScrollTrigger.refresh();
+      });
+      observer.observe(pin.current);
+      return () => {
+        observer.disconnect();
+        ScrollTrigger.removeEventListener("refreshInit", measure);
+        trigger.current?.kill();
+        trigger.current = null;
+      };
+    },
+    { scope: root, dependencies: [enhanced, count], revertOnUpdate: true },
   );
 
   const jump = (i) => {
@@ -152,7 +173,7 @@ export default function FitScroll({ cards, children }) {
                               fill
                               placeholder={IMAGE_BLURS[card.image] ? "blur" : "empty"}
                               blurDataURL={IMAGE_BLURS[card.image]}
-                              sizes="(min-width: 1024px) 300px, (min-width: 768px) 280px, 86vw"
+                              sizes="(min-width: 1400px) and (min-height: 880px) 368px, (min-width: 1024px) 300px, (min-width: 768px) 280px, 86vw"
                             />
                           ) : (
                             <span className={styles.placeholder} aria-hidden="true">

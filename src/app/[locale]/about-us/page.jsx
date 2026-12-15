@@ -13,7 +13,7 @@ import WordArt from "./WordArt";
 import VideoFan from "./VideoFan";
 import styles from "./about.module.css";
 const FOUNDER_BLUR =
-  "data:image/webp;base64,UklGRmoAAABXRUJQVlA4IF4AAAAwAgCdASoKAAsAA4BaJQBOj+ACg1sq+NFN8AD+6GZ1DN2wTj35SrZh/6o0Z8Ig+8/nPKckJ0YRUuMsU/8/DG3Yj9JN2vQFb61Qk5sQn/YhjV1qRC+29OuTkh58oAAA";
+  "data:image/webp;base64,UklGRmgAAABXRUJQVlA4IFwAAADwAQCdASoKAAsAAsBMJYwCw7DbpBGyswAA/sp34JBwH6WlNph2/b399yLGimwhXGyHvL59IxGIffrctvQht4XVnRSfc2oufwt0yI6vu4QN6U2v84MDtcZXZgAAAA==";
 
 const english = {
   title: "About WadoTax",
@@ -81,13 +81,13 @@ function Mission() {
       <PhotoReveal className={styles.founder}>
         <Decor slot="about.frame" />
         <Image
-          src="/about/founder-desk.webp"
+          src="/about/founder-portrait.webp"
           width={800}
           height={914}
           sizes="(max-width: 767px) 280px, 396px"
           placeholder="blur"
           blurDataURL={FOUNDER_BLUR}
-          alt={copy("Mustefa Wado at his desk in the WadoTax office")}
+          alt={copy("Mustefa Wado in a navy suit and tie")}
         />
         <figcaption>
           Mustefa Wado <span>{copy("Founder")}</span>

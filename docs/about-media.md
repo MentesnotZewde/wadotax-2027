@@ -10,12 +10,12 @@ All files are in `public/about/`. The shared site logo and footer stay in the ex
 
 Each letter photo is pre-cropped to its letter's 170 × 225 (A) or 178 × 225 (O) box and exported at about 2.2× that size as WebP (quality 80), so the SVG needs no offsets. The three letter photos are preloaded with high priority; the founder photo goes through next/image (responsive WebP/AVIF, lazy, blurred preview) and unveils upward once when it scrolls into view.
 
-| File                                                               | Pixels    | Size  | Used in          | Source crop                                                                           |
-| ------------------------------------------------------------------ | --------- | ----- | ---------------- | ------------------------------------------------------------------------------------- |
-| [letter-a-green.webp](../public/about/letter-a-green.webp)         | 374 × 495 | 12 KB | First A          | Smiling woman, green top: x 59, y 15, 837 × 1108 of 1024 × 1536                       |
-| [letter-o-pinstripe.webp](../public/about/letter-o-pinstripe.webp) | 392 × 495 | 16 KB | O                | Mustefa Wado, black-and-white pinstripe suit: x 284, y 81, 554 × 701 of 1122 × 1402   |
-| [letter-a-blue.webp](../public/about/letter-a-blue.webp)           | 374 × 495 | 14 KB | Second A         | Smiling woman, brown top on blue: x 136, y 0, 728 × 963 of 1023 × 1537                |
-| [founder-desk.webp](../public/about/founder-desk.webp)             | 800 × 914 | 50 KB | Mission portrait | Mustefa Wado at his desk in the WadoTax office: x 0, y 40, 1131 × 1293 of 1131 × 1391 |
+| File                                                               | Pixels    | Size  | Used in          | Source crop                                                                                                |
+| ------------------------------------------------------------------ | --------- | ----- | ---------------- | ---------------------------------------------------------------------------------------------------------- |
+| [letter-a-green.webp](../public/about/letter-a-green.webp)         | 374 × 495 | 12 KB | First A          | Smiling woman, green top: x 59, y 15, 837 × 1108 of 1024 × 1536                                            |
+| [letter-o-pinstripe.webp](../public/about/letter-o-pinstripe.webp) | 392 × 495 | 16 KB | O                | Mustefa Wado, black-and-white pinstripe suit: x 284, y 81, 554 × 701 of 1122 × 1402                        |
+| [letter-a-blue.webp](../public/about/letter-a-blue.webp)           | 374 × 495 | 14 KB | Second A         | Smiling woman, brown top on blue: x 136, y 0, 728 × 963 of 1023 × 1537                                     |
+| [founder-portrait.webp](../public/about/founder-portrait.webp)     | 800 × 914 | 41 KB | Mission portrait | Mustefa Wado, navy suit and tie on grey (owner-supplied 2026-12-15): x 0, y 12, 1122 × 1282 of 1122 × 1402 |
 
 To replace a letter photo, crop the source to the letter's aspect ratio (A 170:225, O 178:225) with the face in the upper half, export at 374 × 495 (A) or 392 × 495 (O) and keep the file name. For the founder photo, keep a 7:8 crop and update its `blurDataURL` in page.jsx.
 

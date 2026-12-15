@@ -20,8 +20,8 @@ export const WHO_ILLUSTRATION = {
   height: 941,
 };
 
-// Card photos supplied by the owner (2026-12-09) in /public/who-we-help/,
-// cropped to 16:10 by CSS. image: null falls back to the service icon.
+// Card illustrations supplied by the owner (2026-12-15) in /public/who-we-help/,
+// pre-cropped to 16:10. image: null falls back to the service icon.
 export const WHO_CARDS = [
   {
     id: "individuals",
@@ -33,8 +33,8 @@ export const WHO_CARDS = [
     outcome:
       "A return filed correctly and on time, with a clear picture of your refund or balance.",
     href: `/our-services/personal-tax-returns`,
-    image: "/who-we-help/individuals.jpg",
-    imageAlt: "A tax advisor talking through a return with a smiling couple and their baby",
+    image: "/who-we-help/individuals-art.webp",
+    imageAlt: "Illustration of a tax advisor talking with a couple and their young son at a table",
   },
   {
     id: "self-employed",
@@ -45,9 +45,9 @@ export const WHO_CARDS = [
     help: "We organize your books, prepare your business return and handle GST/HST filing, so the numbers line up.",
     outcome: "Organized records all year and fewer surprises when it’s time to file.",
     href: `/our-services/business-tax-returns`,
-    image: "/who-we-help/self-employed.jpg",
+    image: "/who-we-help/self-employed-art.webp",
     imageAlt:
-      "A couple at their kitchen table working through business tax papers with a calculator and laptop",
+      "Illustration of two small business owners working through papers with a calculator and laptop",
   },
   {
     id: "corporations",
@@ -58,8 +58,9 @@ export const WHO_CARDS = [
     help: "We prepare your corporate return and year-end reporting, and help you respond to CRA notices and reviews.",
     outcome: "Compliance handled on schedule, with support when the CRA has questions.",
     href: `/our-services/corporate-tax-returns`,
-    image: "/who-we-help/corporations.jpg",
-    imageAlt: "Corporate tax documents with charts, a checklist and a calculator on a desk",
+    image: "/who-we-help/corporations-art.webp",
+    imageAlt:
+      "Illustration of an advisor presenting a corporate tax checklist to two business people outside an office building",
   },
 ];
 
