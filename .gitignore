@@ -15,6 +15,7 @@
 
 # local preview screenshots and temporary verification files
 /artifacts/
+/.contact-local/
 
 # next.js
 /.next/

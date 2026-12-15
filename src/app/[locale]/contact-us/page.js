@@ -14,6 +14,7 @@ import {
 import { CONTACT } from "@/components/layout/footer/content";
 import { BOOKING, WHATSAPP } from "@/components/sections/hero/content";
 import PaperPlane from "@/components/ui/paper-plane";
+import { submitContact } from "./actions";
 import OfficeMap from "./OfficeMap";
 import s from "./contact.module.css";
 
@@ -50,10 +51,11 @@ export async function generateMetadata({ params }) {
   );
 }
 export default async function Page({ params }) {
-  setRequestLocale((await params).locale);
-  return <ContactPage />;
+  const { locale } = await params;
+  setRequestLocale(locale);
+  return <ContactPage locale={locale} />;
 }
-function ContactPage() {
+function ContactPage({ locale }) {
   const copy = useCopy();
 
   return (
@@ -94,7 +96,11 @@ function ContactPage() {
                 {copy("Book a 30-minute call")}
               </a>
             </div>
-            <PaperPlane to={copy(CONTACT).email} />
+            <PaperPlane
+              to={copy(CONTACT).email}
+              locale={locale}
+              action={submitContact.bind(null, locale)}
+            />
           </div>
         </div>
       </section>

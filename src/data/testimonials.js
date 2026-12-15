@@ -47,11 +47,11 @@ export const testimonials = [
   },
 ];
 
-// Summary figures as published on the old site's testimonials section
-// (2026-12-09). They are the client's own claims; confirm before launch.
+// The rating is the old site's published figure (2026-12-09); confirm before launch.
+// The customer count was updated by the owner (2026-12-15) to match About us.
 export const testimonialSummary = {
   rating: "4.9",
   ratingLabel: "Average rating",
-  customers: "500+",
+  customers: "1000+",
   customersLabel: "Happy customers",
 };

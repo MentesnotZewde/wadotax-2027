@@ -68,6 +68,51 @@
   font-size: 13px;
   font-weight: 500;
 }
+.service {
+  grid-column: 2;
+  grid-row: 2;
+}
+.sms {
+  grid-column: 1 / -1;
+}
+.sms label {
+  display: grid;
+  grid-template-columns: 20px minmax(0, 1fr);
+  gap: 10px;
+  font-weight: 400;
+  line-height: 1.55;
+  cursor: pointer;
+}
+.paper .sms input[type="checkbox"] {
+  appearance: auto;
+  accent-color: var(--primary);
+  width: 18px;
+  height: 18px;
+  min-height: 0;
+  margin: 2px 0 0;
+  padding: 0;
+}
+.policies {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 18px;
+  margin: 6px 0 0 30px;
+  font-size: 13px;
+}
+.policies a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 26px;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.trap {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+}
 .paper :is(input, select, textarea) {
   display: block;
   width: 100%;
@@ -78,6 +123,10 @@
   border-bottom: 1px solid #8b94a5;
   border-radius: 0;
   padding: 8px 0;
+}
+/* Keep the focus ring clear of the label above the field. */
+.stage .paper :is(input, select, textarea):focus-visible {
+  outline-offset: -1px;
 }
 .paper textarea {
   resize: vertical;
@@ -94,6 +143,16 @@
   color: var(--muted-foreground);
   line-height: 1.5;
   margin-top: 12px;
+}
+.paper .error {
+  color: var(--primary);
+  font-weight: 600;
+  border-inline-start: 3px solid var(--accent);
+  padding-inline-start: 10px;
+}
+.action:disabled {
+  cursor: progress;
+  opacity: 0.7;
 }
 .paper button,
 .skip {
@@ -120,31 +179,6 @@
 }
 .action + p {
   text-align: center;
-}
-.review strong {
-  display: block;
-  margin: 24px 0 12px;
-}
-.review pre {
-  white-space: pre-wrap;
-  overflow-wrap: anywhere;
-  font: inherit;
-  font-size: 15px;
-  background: var(--background-secondary);
-  padding: 16px;
-  max-height: 240px;
-  overflow: auto;
-}
-.tools,
-.tools button {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-  justify-content: space-between;
-  font-size: 14px;
-  min-height: 44px;
-  text-decoration: underline;
-  text-underline-offset: 4px;
 }
 .skip {
   position: absolute;
@@ -173,7 +207,8 @@
     padding: 5px;
     font-size: 8px;
   }
-  .tools button {
-    font-size: 12px;
+  .service {
+    grid-column: auto;
+    grid-row: auto;
   }
 }

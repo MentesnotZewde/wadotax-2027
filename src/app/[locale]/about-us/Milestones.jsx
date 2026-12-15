@@ -11,7 +11,7 @@ gsap.registerPlugin(useGSAP);
 
 const milestones = [
   [CalendarDays, 2023, "", "Founded"],
-  [Users, 500, "+", "Clients by 2025"],
+  [Users, 1000, "+", "Clients"],
   [Languages, 5, "", "Languages"],
   [MonitorSmartphone, 2, "", "Ways to file · Online or in person"],
 ];

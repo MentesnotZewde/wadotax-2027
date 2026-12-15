@@ -42,6 +42,23 @@ test("dated windows in daylight time do not repeat the next year", () => {
   ])
     assert.equal(seasonAt(new Date(iso), sample), key);
 });
+test("snow spans every day of Toronto’s meteorological winter, including the holiday themes", () => {
+  for (const year of [2026, 2027]) {
+    for (
+      let day = Date.UTC(year, 10, 30, 12);
+      day <= Date.UTC(year + 1, 2, 1, 12);
+      day += 86400000
+    ) {
+      const date = new Date(day);
+      const month = date.getUTCMonth();
+      assert.equal(
+        asset(seasonAt(date), "home.sky"),
+        [11, 0, 1].includes(month) ? "snow" : null,
+        date.toISOString(),
+      );
+    }
+  }
+});
 test("only development accepts known preview names", () => {
   for (const name of [...Object.keys(themes), "none"]) {
     assert.equal(selectSeason("none", name, true), name);

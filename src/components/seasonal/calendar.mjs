@@ -27,8 +27,9 @@ export const settings = {
 export const schedule = [
   ["12-31", "01-01", "new-year"],
   ["12-01", "01-31", "christmas"],
-  // Inclusive month/day comparison covers the 29th only in leap years.
-  ["02-01", "02-29", "winter"],
+  // Meteorological winter in Toronto. 02-29 includes the entire last day of
+  // February every year. The holiday themes above also include the winter sky.
+  ["12-01", "02-29", "winter"],
 ];
 
 const toronto = new Intl.DateTimeFormat("en-CA", {
