@@ -33,10 +33,18 @@ function ContactLetter({ to, locale, action, again, focusName }) {
   const letter = useRef(null);
   const submissionKey = useRef(null);
   const cancel = useRef(null);
+  const chat = useRef(null);
 
   useEffect(() => {
     if (focusName) nameInput.current?.focus();
   }, [focusName]);
+  // Send the tab opened by capture() to WhatsApp, or close it if the form needs a fix.
+  useEffect(() => {
+    if (!chat.current || (!result.whatsapp && !result.error)) return;
+    if (result.whatsapp) chat.current.location.replace(result.whatsapp);
+    else chat.current.close();
+    chat.current = null;
+  }, [result]);
   useEffect(() => {
     if (result.error) {
       const field = form.current?.elements.namedItem(result.field);
@@ -45,7 +53,7 @@ function ContactLetter({ to, locale, action, again, focusName }) {
   }, [result]);
 
   useEffect(() => {
-    if (!result.receipt) return;
+    if (!result.whatsapp) return;
     const finish = () => {
       setFolding(false);
       requestAnimationFrame(() => confirm.current?.focus());
@@ -87,16 +95,26 @@ function ContactLetter({ to, locale, action, again, focusName }) {
       cancelAnimationFrame(frame);
       stop?.();
     };
-  }, [result.receipt]);
+  }, [result.whatsapp]);
 
   function capture(event) {
     const key = event.currentTarget.elements.submissionKey;
     submissionKey.current ??= crypto.randomUUID();
     key.value = submissionKey.current;
+    // Extensions and autofill can fill the hidden spam trap. Empty it for anyone who
+    // submits through the page; bots that post the form directly are still caught.
+    event.currentTarget.elements.leaveEmpty.value = "";
     letter.current = {
       rect: card.current.getBoundingClientRect(),
       data: { name: values.name, message: values.message },
     };
+    // Browsers block tabs opened after a server reply, so open it on the click.
+    chat.current = window.open("", "_blank");
+    if (chat.current) {
+      chat.current.opener = null;
+      chat.current.document.title = "WhatsApp";
+      chat.current.document.body.textContent = copy("Opening WhatsApp…");
+    }
   }
   function change(event) {
     const { name, type, checked, value } = event.target;
@@ -121,8 +139,8 @@ function ContactLetter({ to, locale, action, again, focusName }) {
             <span>
               {copy("To ·")} {to}
             </span>
-            <h2 ref={confirm} tabIndex={result.receipt ? -1 : undefined}>
-              {copy(result.receipt ? "Message received" : "Write to us")}
+            <h2 ref={confirm} tabIndex={result.whatsapp ? -1 : undefined}>
+              {copy(result.whatsapp ? "Press send in WhatsApp" : "Write to us")}
             </h2>
           </div>
           <div className={s.stamp} aria-hidden="true">
@@ -130,11 +148,24 @@ function ContactLetter({ to, locale, action, again, focusName }) {
             <b>CANADA</b>
           </div>
         </div>
-        {result.receipt ? (
+        {result.whatsapp ? (
           <div>
-            <p>{copy("Thank you for contacting WadoTax. Our team has received your message.")}</p>
-            <button type="button" className={s.action} onClick={again}>
-              {copy("Send another message")}
+            <p>
+              {copy(
+                "Your message is written and ready. Press send in WhatsApp to deliver it to our team. If WhatsApp didn’t open, use the button below.",
+              )}
+            </p>
+            <a
+              className={s.action}
+              href={result.whatsapp}
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              {copy("Open WhatsApp")}
+              <span className="sr-only"> {copy("(opens in a new tab)")}</span>
+            </a>
+            <button type="button" className={s.again} onClick={again}>
+              {copy("Write another message")}
             </button>
           </div>
         ) : (
@@ -150,10 +181,11 @@ function ContactLetter({ to, locale, action, again, focusName }) {
           >
             <input type="hidden" name="consentVersion" value={consentVersion} />
             <input type="hidden" name="submissionKey" />
+            {/* Spam trap, emptied by capture() for real visitors. */}
             <div className={s.trap} aria-hidden="true">
               <label>
-                Website
-                <input name="website" tabIndex={-1} autoComplete="off" />
+                Leave empty
+                <input name="leaveEmpty" tabIndex={-1} autoComplete="off" readOnly />
               </label>
             </div>
             <div className={s.fields}>
@@ -241,7 +273,7 @@ function ContactLetter({ to, locale, action, again, focusName }) {
               </p>
             )}
             <button className={s.action} type="submit" disabled={pending}>
-              {copy(pending ? "Sending…" : "Send message")} <Send size={18} />
+              {copy(pending ? "Opening WhatsApp…" : "Send on WhatsApp")} <Send size={18} />
             </button>
           </form>
         )}

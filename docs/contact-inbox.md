@@ -1,6 +1,8 @@
 # Contact form and SMS consent
 
-The English and French Contact Us forms save each enquiry and its SMS choice together. Staff can read production enquiries in a private Microsoft List. A receipt means the inbox confirmed storage. Submitting the form does not send a text or subscribe the visitor to marketing.
+The English and French Contact Us forms save each enquiry and its SMS choice together. Staff can read production enquiries in a private Microsoft List. Submitting the form does not send a text or subscribe the visitor to marketing.
+
+Submitting also opens WhatsApp in a new tab, in a chat with the WadoTax number (`WHATSAPP` in `src/components/sections/hero/content.js`), with the whole enquiry already written (`src/lib/contact/whatsapp.mjs`). WhatsApp does not send it by itself: the visitor must press send. The form therefore works without the Microsoft List, but then an enquiry the visitor never sends is lost and the only record of SMS consent is the WhatsApp message. Connect the list before relying on SMS consent.
 
 ## Connect the production inbox
 
@@ -30,7 +32,7 @@ The English and French Contact Us forms save each enquiry and its SMS choice tog
 
 ## Local verification
 
-Run `npm run dev` and open [Contact Us](http://localhost:3000/contact-us) or [Nous joindre](http://localhost:3000/fr/contact-us). With all five settings absent, development saves synthetic test enquiries as AES-256-GCM files in the git-ignored `.contact-local/` directory. The development key is in that same directory. Keep it private to the local OS user and use synthetic data for testing. Production requires the Microsoft List. If the inbox cannot confirm storage, the visitor gets a retry message.
+Run `npm run dev` and open [Contact Us](http://localhost:3000/contact-us) or [Nous joindre](http://localhost:3000/fr/contact-us). With all five settings absent, development saves synthetic test enquiries as AES-256-GCM files in the git-ignored `.contact-local/` directory. The development key is in that same directory. Keep it private to the local OS user and use synthetic data for testing. Production requires the Microsoft List. If the inbox cannot confirm storage, the server logs the submission identifier and the visitor still continues to WhatsApp.
 
 Run `node --test scripts/contact.test.mjs` to check the two consent paths, phone validation, audit fields, encrypted local storage, retries and Microsoft Graph responses with a test double.
 

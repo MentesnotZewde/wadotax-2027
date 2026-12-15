@@ -19,9 +19,9 @@ import OfficeMap from "./OfficeMap";
 import s from "./contact.module.css";
 
 const english = {
-  title: "Contact us | Wado Tax Services",
+  title: "Contact Us | Wado Tax Services",
   description:
-    "Call, email or message WadoTax. Find our Toronto office on Danforth Avenue, view office hours or book a consultation.",
+    "Contact Wado Tax Services in Toronto by phone, WhatsApp or email for personal, business and corporate tax filing, bookkeeping and CRA support.",
 };
 
 const channels = [
@@ -91,13 +91,14 @@ function ContactPage({ locale }) {
                   </a>
                 ))}
               </div>
-              <a className={s.book} href={BOOKING}>
+              <a className={s.book} href={BOOKING} target="_blank" rel="noopener noreferrer">
                 <CalendarDays size={20} />
                 {copy("Book a 30-minute call")}
+                <span className="sr-only"> {copy("(opens in a new tab)")}</span>
               </a>
             </div>
             <PaperPlane
-              to={copy(CONTACT).email}
+              to={`WhatsApp ${CONTACT.phone}`}
               locale={locale}
               action={submitContact.bind(null, locale)}
             />

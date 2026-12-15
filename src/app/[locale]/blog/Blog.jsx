@@ -4,7 +4,7 @@ import { useCopy } from "@/i18n/copy";
 import { useRef, useState, useEffect, useEffectEvent } from "react";
 import { gsap } from "gsap";
 import Link from "next/link";
-import { ArrowRight, ArrowUpRight, Pause, Play, Search, X } from "lucide-react";
+import { ArrowRight, Pause, Play, Search, X } from "lucide-react";
 import useLoaderDone from "@/hooks/use-loader-done";
 import frBlog from "@/i18n/blog-fr.json";
 import { translate } from "@/i18n/copy";
@@ -153,7 +153,7 @@ export default function Blog({ children }) {
       </div>
       <div className={s.grid}>
         {shown.map((a) => {
-          const Tag = a.href ? "a" : "button";
+          const Tag = a.href ? Link : "button";
           return (
             <Tag
               key={a.title}
@@ -175,7 +175,9 @@ export default function Blog({ children }) {
               <p>{a.description}</p>
               <span className={s.more}>
                 {copy("Read article")}{" "}
-                <i>{a.href ? <ArrowUpRight size={18} /> : <ArrowRight size={18} />}</i>
+                <i>
+                  <ArrowRight size={18} />
+                </i>
               </span>
             </Tag>
           );

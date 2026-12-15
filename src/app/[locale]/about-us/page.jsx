@@ -16,9 +16,9 @@ const FOUNDER_BLUR =
   "data:image/webp;base64,UklGRmgAAABXRUJQVlA4IFwAAADwAQCdASoKAAsAAsBMJYwCw7DbpBGyswAA/sp34JBwH6WlNph2/b399yLGimwhXGyHvL59IxGIffrctvQht4XVnRSfc2oufwt0yI6vu4QN6U2v84MDtcZXZgAAAA==";
 
 const english = {
-  title: "About WadoTax",
+  title: "About Us | Wado Tax Services",
   description:
-    "Meet Mustefa Wado and see how WadoTax helps newcomers, rideshare drivers and business owners file their taxes in Toronto and online.",
+    "Learn about Wado Tax Services, a Toronto tax preparation and bookkeeping firm helping individuals and businesses across Canada file accurately and on time.",
 };
 export async function generateMetadata({ params }) {
   const { locale } = await params;

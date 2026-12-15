@@ -10,9 +10,10 @@ import Testimonials from "@/components/home/Testimonials";
 import Faq from "@/components/home/Faq";
 
 const english = {
-  title: "Wado Tax Services",
+  // The old site's title and description, kept for its search rankings.
+  title: "Tax Filing & Tax Consultant Services in Canada | Wado Tax Services",
   description:
-    "Tax preparation, bookkeeping and CRA support for individuals and businesses in Toronto and across Canada.",
+    "Wado Tax Services provides personal tax filing, business taxes, GST/HST, bookkeeping, and CRA support across Canada. Book a consultation with our tax experts today.",
 };
 export async function generateMetadata({ params }) {
   const { locale } = await params;

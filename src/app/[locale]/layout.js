@@ -8,6 +8,7 @@ import SiteLoader from "@/components/site-loader/SiteLoader";
 import { INTRO_SCRIPT } from "@/components/site-loader/constants";
 import Footer from "@/components/layout/footer/Footer";
 import SiteHeader from "@/components/site-header/SiteHeader";
+import { BUSINESS } from "@/data/business";
 import "../globals.css";
 
 // Variable font: all weights 100–900 ship in a single file.
@@ -22,6 +23,7 @@ export const metadata = {
   metadataBase: new URL("https://www.wadotax.ca"),
   title: "Wado Tax Services",
   description: "Wado Tax Service Inc. — professional tax preparation and accounting services.",
+  robots: { index: true, follow: true, "max-image-preview": "large", "max-snippet": -1 },
 };
 
 export const dynamicParams = false;
@@ -41,6 +43,10 @@ export default async function RootLayout({ children, params }) {
       <head>
         {/* Marks <html> before paint when the intro already played this visit. */}
         <script dangerouslySetInnerHTML={{ __html: INTRO_SCRIPT }} />
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(BUSINESS).replace(/</g, "\\u003c") }}
+        />
       </head>
       <body id="top" className="flex min-h-full flex-col font-sans">
         <noscript>

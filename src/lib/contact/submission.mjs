@@ -5,7 +5,7 @@ import { consentVersion, consentWording, services } from "./consent.mjs";
 const limits = { name: 80, email: 120, phone: 30, service: 40, message: 650 };
 
 export async function receiveContact(locale, form, save) {
-  if (!Object.hasOwn(consentWording, locale) || form.get("website")) {
+  if (!Object.hasOwn(consentWording, locale) || form.get("leaveEmpty")) {
     return { error: "We couldn’t submit this form. Please reload the page and try again." };
   }
   const values = {};
@@ -66,11 +66,11 @@ export async function receiveContact(locale, form, save) {
     .slice(0, 32);
   try {
     await save({ id, receivedAt: new Date().toISOString(), ...details });
-    return { receipt: id };
+    return { receipt: id, details };
   } catch {
-    return {
-      values,
-      error: "We couldn’t confirm receipt. Please try again or contact us by email or phone.",
-    };
+    // The visitor still sends the enquiry on WhatsApp, so a missing or
+    // unavailable inbox must not stop them. No receipt: nothing was stored.
+    console.error("Contact inbox did not store enquiry " + id);
+    return { details };
   }
 }

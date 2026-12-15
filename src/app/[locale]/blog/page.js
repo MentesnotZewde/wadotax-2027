@@ -3,9 +3,9 @@ import { setRequestLocale } from "next-intl/server";
 import Blog from "./Blog";
 import Skyline from "./Skyline";
 const english = {
-  title: "Canadian tax guides and insights",
+  title: "Tax Tips & Guides Blog | Wado Tax Services",
   description:
-    "Explore Canadian tax filing deadlines, personal taxes, self-employment and GST/HST guides from WadoTax.",
+    "Plain-language guides on Canadian taxes for newcomers, employees, rideshare and delivery drivers, and small business owners from Wado Tax Services.",
 };
 export async function generateMetadata({ params }) {
   const { locale } = await params;

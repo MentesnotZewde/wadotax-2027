@@ -49,7 +49,7 @@ export const articles = [
     heading: "Filing as a newcomer",
     description: "What to gather before you file your first Canadian tax return.",
     image: 4,
-    href: "https://www.wadotax.ca/blog/newcomer-taxes",
+    href: "/blog/newcomer-taxes",
   },
   {
     category: "Small business",
@@ -57,7 +57,7 @@ export const articles = [
     heading: "Small business deductions",
     description: "Review everyday business costs and the records you need to support a claim.",
     image: 5,
-    href: "https://www.wadotax.ca/blog/small-business-deductions",
+    href: "/blog/small-business-deductions",
   },
   {
     category: "Drivers",
@@ -65,7 +65,7 @@ export const articles = [
     heading: "Delivery driver taxes",
     description: "Organize earnings from Uber Eats, DoorDash and Skip before you file.",
     image: 6,
-    href: "https://www.wadotax.ca/blog/delivery-driver-taxes",
+    href: "/blog/delivery-driver-taxes",
   },
   {
     category: "Personal tax",
@@ -73,7 +73,7 @@ export const articles = [
     heading: "Employee expenses",
     description: "Learn which work expenses may qualify and what to ask your employer for.",
     image: 7,
-    href: "https://www.wadotax.ca/blog/employee-expenses-canada",
+    href: "/blog/employee-expenses-canada",
   },
   {
     category: "Drivers",
@@ -81,7 +81,7 @@ export const articles = [
     heading: "Uber driver taxes",
     description: "Get your trip records, platform statements and vehicle expenses ready.",
     image: 8,
-    href: "https://www.wadotax.ca/blog/rideshare-uber",
+    href: "/blog/rideshare-uber",
   },
   {
     category: "2027 filing",

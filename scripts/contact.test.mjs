@@ -7,6 +7,7 @@ import path from "node:path";
 import { consentVersion, consentWording } from "../src/lib/contact/consent.mjs";
 import { receiveContact } from "../src/lib/contact/submission.mjs";
 import { saveContact, saveLocal, saveToList } from "../src/lib/contact/inbox.mjs";
+import { whatsappLink } from "../src/lib/contact/whatsapp.mjs";
 
 function enquiry(fields = {}) {
   const form = new FormData();
@@ -68,7 +69,7 @@ test("invalid submissions never reach the inbox", async () => {
     ["name", { name: " " }],
     ["message", { message: "x".repeat(651) }],
     [undefined, { consentVersion: "old", smsConsent: "yes", phone: "+14165550123" }],
-    [undefined, { website: "bot" }],
+    [undefined, { leaveEmpty: "bot" }],
   ]) {
     let called = false;
     const result = await receiveContact("en", enquiry(fields), async () => {
@@ -84,7 +85,7 @@ test("invalid submissions never reach the inbox", async () => {
   assert.equal((await receiveContact("en", duplicate, assert.fail)).field, "smsConsent");
 });
 
-test("an unconfirmed write does not return a receipt and the form can be retried", async () => {
+test("an unconfirmed write returns no receipt but the enquiry can still go to WhatsApp", async () => {
   const form = enquiry();
   let attempts = 0;
   const first = await receiveContact("en", form, async () => {
@@ -93,8 +94,9 @@ test("an unconfirmed write does not return a receipt and the form can be retried
   });
   assert.equal(attempts, 1);
   assert.equal(first.receipt, undefined);
-  assert.equal(first.values.email, form.get("email"));
-  assert.doesNotMatch(first.error, /private details/);
+  assert.equal(first.error, undefined);
+  assert.equal(first.details.email, form.get("email"));
+  assert.doesNotMatch(JSON.stringify(first), /private details/);
   const saved = [];
   for (const request of [form, form, enquiry({ smsConsent: "yes", phone: "+14165550123" })]) {
     await receiveContact("en", request, async (record) => saved.push(record.id));
@@ -188,4 +190,17 @@ test("Microsoft Lists records the required evidence once and only confirms an ex
 test("production and partial credentials never fall back to local disk", async () => {
   await assert.rejects(saveContact({}, { NODE_ENV: "production" }));
   await assert.rejects(saveContact({}, { NODE_ENV: "development", CONTACT_LIST_ID: "only-one" }));
+});
+
+test("the WhatsApp link carries the whole enquiry to the WadoTax number", async () => {
+  const message = "Line one & two\nAccents: été #1?";
+  const form = enquiry({ message, smsConsent: "yes", phone: "(416) 555-0123" });
+  const { details } = await receiveContact("en", form, async () => {});
+  const url = new URL(whatsappLink(details));
+  assert.equal(url.origin + url.pathname, "https://wa.me/14377477271");
+  const text = url.searchParams.get("text");
+  for (const part of ["Test Visitor", "contact-test@example.invalid", "+14165550123", message])
+    assert.ok(text.includes(part), part);
+  assert.ok(text.includes("SMS consent: Yes (" + consentVersion + ")"));
+  assert.ok(!whatsappLink({ ...details, phone: "" }).includes("Phone"));
 });
